@@ -50,7 +50,7 @@ function okalma_js_config() {
 		'cartUrl'    => function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : '',
 		'shopUrl'    => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '',
 		'cofanUrl'   => $get( 'okalma_cofan_url' ),
-		'whatsapp'   => $get( 'okalma_whatsapp', '34931648603' ),
+		'whatsapp'   => okalma_wa_numero(),
 		'festivos'   => class_exists( 'Okalma_Settings' ) ? Okalma_Settings::festivos() : [],
 		'iva'        => 0.21,
 		'envioGratis' => class_exists( 'Okalma_Envios' ) ? Okalma_Envios::gratis_desde() : 100,
@@ -58,6 +58,29 @@ function okalma_js_config() {
 		'assets'     => okalma_asset( '' ),
 		'home'       => home_url( '/' ),
 	];
+}
+
+/** Número de WhatsApp de la tienda (con prefijo 34, sin espacios). */
+function okalma_wa_numero() {
+	$n = class_exists( 'Okalma_Settings' ) ? preg_replace( '/\D/', '', (string) Okalma_Settings::get( 'okalma_whatsapp' ) ) : '';
+	$n = $n ?: '34695681627';
+	return strlen( $n ) === 9 ? '34' . $n : $n;
+}
+
+/** Enlace que abre WhatsApp (app en el móvil, WhatsApp Web en el ordenador) con el mensaje ya escrito. */
+function okalma_wa_url( $texto = '' ) {
+	return 'https://wa.me/' . okalma_wa_numero() . ( $texto !== '' ? '?text=' . rawurlencode( $texto ) : '' );
+}
+
+/** El número para leerlo: 695 68 16 27. */
+function okalma_wa_bonito() {
+	$n = substr( okalma_wa_numero(), -9 );
+	return substr( $n, 0, 3 ) . ' ' . substr( $n, 3, 2 ) . ' ' . substr( $n, 5, 2 ) . ' ' . substr( $n, 7, 2 );
+}
+
+/** Correo de la tienda para los clientes. */
+function okalma_email_tienda() {
+	return class_exists( 'Okalma_Settings' ) ? Okalma_Settings::get( 'okalma_email_mostrador' ) : 'okalmainfo@gmail.com';
 }
 
 /** ¿Cuenta de empresa con sesión iniciada? (precios de tarifa sin IVA, área de empresa). */
@@ -173,8 +196,15 @@ add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	$unidad = $product->get_meta( '_okalma_unidad' ) ?: 'ud';
 	$caja   = (int) $product->get_meta( '_okalma_caja' );
-	echo '<p class="pd-unit">Precio por ' . esc_html( $unidad ) . ', IVA incluido' . ( $caja > 1 ? ' · caja de ' . $caja : '' ) . '.</p>';
+	echo '<p class="pd-unit">Precio por ' . esc_html( $unidad ) . ( okalma_es_empresa() ? ', sin IVA (tu tarifa)' : ', IVA incluido' ) . ( $caja > 1 ? ' · caja de ' . $caja : '' ) . '.</p>';
 }, 11 );
+
+/** Ficha de producto: preguntar por este artículo por WhatsApp, con su nombre y referencia ya escritos. */
+add_action( 'woocommerce_single_product_summary', function () {
+	global $product;
+	$txt = 'Hola OKALMA, tengo una pregunta sobre este artículo: ' . $product->get_name() . ( $product->get_sku() ? ' (ref. ' . $product->get_sku() . ')' : '' ) . ' ' . get_permalink( $product->get_id() );
+	echo '<p class="pd-wa"><a class="btn btn-wa" href="' . esc_url( okalma_wa_url( $txt ) ) . '" target="_blank" rel="noopener">' . okalma_icon( 'wa' ) . 'Preguntar por WhatsApp</a><span>Te contestamos en horario de tienda.</span></p>';
+}, 36 );
 
 /** Sin stock: en lugar de «Añadir», ofrecer la búsqueda por el Mostrador Exprés. */
 add_action( 'woocommerce_single_product_summary', function () {

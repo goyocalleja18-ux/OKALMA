@@ -194,6 +194,7 @@ class Okalma_Area_Empresa {
 				<h3>Otras formas de pedir</h3>
 				<div class="b2b-ways">
 					<a href="tel:+34931648603"><b>Por teléfono</b><span>93 164 86 03 · lo apuntamos al momento y te llega el número de pedido por correo</span></a>
+					<?php if ( Okalma_Settings::wa_url() ) : ?><a href="<?php echo esc_url( Okalma_Settings::wa_url( 'Hola OKALMA, soy ' . $c->nombre . ' (cliente ' . $c->codigo . '). Os paso un pedido: ' ) ); ?>" target="_blank" rel="noopener"><b>Por WhatsApp</b><span><?php echo esc_html( Okalma_Settings::wa_bonito() ); ?> · escríbenos o manda una foto de la lista</span></a><?php endif; ?>
 					<a href="<?php echo esc_url( home_url( '/empresas/#lista' ) ); ?>"><b>Lista en foto</b><span>Haz una foto a tu hoja de pedido y te lo preparamos</span></a>
 					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><b>Tienda con tu tarifa</b><span>Todo el stock con tus precios netos</span></a>
 				</div>
@@ -341,7 +342,7 @@ class Okalma_Area_Empresa {
 			return;
 		}
 		$filas = self::alquileres_cliente( $c->codigo );
-		$wa    = Okalma_Settings::get( 'okalma_whatsapp' );
+		$wa    = Okalma_Settings::wa_url( 'Hola OKALMA, soy ' . $c->nombre . ' y quiero ampliar un alquiler.' );
 		echo '<div class="b2b-panel"><div class="b2b-head"><div><p class="eyebrow">Área Empresas y Profesionales</p><h2>Alquileres</h2><p class="b2b-sub">Las máquinas que tienes alquiladas o reservadas con nosotros. Te avisamos por correo el día antes de la devolución.</p></div>';
 		echo '<a class="btn btn-blue" href="' . esc_url( home_url( '/#alquiler' ) ) . '">Reservar otra máquina</a></div>';
 		if ( ! $filas ) {
@@ -352,7 +353,7 @@ class Okalma_Area_Empresa {
 		} else {
 			echo '<section class="b2b-box">';
 			self::tabla_alquileres( $filas );
-			echo '<p class="b2b-sub" style="margin-top:14px">¿Necesitas la máquina más días? Llámanos al <a href="tel:+34931648603">93 164 86 03</a>' . ( $wa ? ' o escríbenos por <a target="_blank" rel="noopener" href="https://wa.me/' . esc_attr( $wa ) . '?text=' . rawurlencode( 'Hola OKALMA, soy ' . $c->nombre . ' y quiero ampliar un alquiler.' ) . '">WhatsApp</a>' : '' ) . ' y te lo ampliamos.</p>';
+			echo '<p class="b2b-sub" style="margin-top:14px">¿Necesitas la máquina más días? Llámanos al <a href="tel:+34931648603">93 164 86 03</a>' . ( $wa ? ' o escríbenos por <a target="_blank" rel="noopener" href="' . esc_url( $wa ) . '">WhatsApp</a>' : '' ) . ' y te lo ampliamos.</p>';
 			echo '</section>';
 		}
 		echo '</div>';

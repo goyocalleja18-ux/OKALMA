@@ -185,12 +185,29 @@ con el botón «Pasarla a pedido».
 ## 5. Permisos del personal
 
 Crear un usuario para cada persona con el rol **Gestor de la tienda** (Shop manager): ve OKALMA,
-pedidos y productos, pero no puede tocar plugins ni ajustes de WordPress.
+pedidos y productos, pero no puede tocar plugins ni ajustes de WordPress. **Nunca un usuario compartido.**
+
+Seguridad que ya trae el plugin:
+
+- Contraseña del personal y administradores: mínimo 12 caracteres, con letras y números (la web no deja
+  guardar una más floja).
+- 5 intentos fallidos desde la misma conexión → 15 minutos bloqueado, también con la contraseña buena.
+- El error de acceso no dice si el usuario existe. XML-RPC desactivado.
+- Artículos: el personal no puede crear ni importar artículos en la web, ni cambiar referencia, precio o
+  stock (vienen de SQL Pyme). Solo fotos y descripción.
+
+Recomendado además: verificación en dos pasos con el plugin gratuito **Two Factor** (código en el móvil)
+para los administradores y el personal, y que el administrador no se llame «admin».
+
+Las contraseñas que salen en la web de demostración (`mostrador`, `reformas`) son solo de la demo y se
+ven en su barra superior a propósito; en okalma.es no existen.
 
 ## 6. Comprobaciones antes de abrir
 
 - [ ] Dominio renovado y SSL activo.
-- [ ] Correo de prueba recibido (hacer un pedido de 1 €).
+- [ ] Correos: OKALMA → Ajustes y conexión → **Correos: comprobar que llegan** → «Enviar un correo de
+      prueba» y «Enviar una muestra de los avisos al cliente». Si no llegan o van a spam, configurar el
+      envío por SMTP del hosting (p. ej. con el plugin WP Mail SMTP) y un remitente `@okalma.es`.
 - [ ] Conector sincronizando: OKALMA → Ajustes y conexión muestra la última sincronización.
 - [ ] Pedido por teléfono de prueba → pasar por todo el tablero → ver el seguimiento desde el móvil.
 - [ ] Reserva de alquiler de prueba en un día con la máquina fuera (debe impedirlo).

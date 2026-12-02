@@ -83,6 +83,9 @@ jobs:
       - name: "Prueba 5: recordatorios de alquiler"
         run: php tests/avisos.php
 
+      - name: "Prueba 6: WhatsApp, correos de prueba y seguridad del acceso (la última: bloquea el acceso 15 min)"
+        run: node tests/contacto.js
+
       - name: Errores de PHP durante las pruebas
         if: always()
         run: |

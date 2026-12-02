@@ -36,6 +36,11 @@
 .single-product .product .summary{width:100%!important;float:none!important}
 .single-product .product_title{font-family:var(--f-display);font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;font-weight:800;margin-bottom:12px}
 .single-product .summary .price{font-family:var(--f-display);font-size:2.4rem!important;font-weight:800;color:var(--text)!important;margin:0}
+.pd-wa{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.pd-wa span{color:var(--muted);font-size:.88rem}
+.btn-wa{background:#25d366;color:#0b2a17;border-color:#25d366}
+.btn-wa:hover{background:#1ebe5a;color:#0b2a17}
+.btn-wa .ico{width:20px;height:20px}
 .pd-unit{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
 .single-product form.cart{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .single-product form.cart .qty{height:48px;width:80px;border:1px solid var(--line-2);border-radius:var(--r);text-align:center}

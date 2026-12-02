@@ -382,7 +382,7 @@ class Okalma_Empresas {
 			'remember'      => ! empty( $_POST['recordar'] ),
 		] );
 		if ( is_wp_error( $user ) ) {
-			wp_safe_redirect( add_query_arg( 'acceso', 'error', home_url( '/empresas/' ) ) . '#acceso' );
+			wp_safe_redirect( add_query_arg( 'acceso', $user->get_error_code() === 'okalma_bloqueado' ? 'bloqueado' : 'error', home_url( '/empresas/' ) ) . '#acceso' );
 			exit;
 		}
 		if ( self::es_empresa( $user->ID ) ) {

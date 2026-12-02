@@ -13,3 +13,9 @@ $c->save();
 update_user_meta( $id, 'billing_nif', 'B12345678' );
 update_user_meta( $id, 'okalma_codigo', '004217' ); // cliente de empresa en SQL Pyme (datos de ejemplo del conector)
 echo "cliente $id\n";
+
+// Usuario del personal de prueba (rol «Gestor de la tienda»): "mostrador" / "Okalma-Mostrador-2026".
+if ( ! username_exists( 'mostrador' ) ) {
+	wp_insert_user( [ 'user_login' => 'mostrador', 'user_pass' => 'Okalma-Mostrador-2026', 'user_email' => 'mostrador@okalma.test', 'role' => 'shop_manager', 'first_name' => 'Mostrador' ] );
+}
+echo "personal mostrador\n";

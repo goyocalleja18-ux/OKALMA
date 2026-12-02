@@ -203,7 +203,8 @@ class Okalma_Seguimiento {
 				$h .= '<li><span>' . esc_html( $item->get_name() ) . '</span><span>× ' . esc_html( wc_stock_amount( $item->get_quantity() ) ) . '</span></li>';
 			}
 			$h .= '</ul><p class="trk-total">Total: ' . wp_kses_post( $order->get_formatted_order_total() ) . '</p></div>';
-			$h .= '<p class="trk-help">¿Algo no cuadra? Llámanos al <a href="tel:+34931648603">93 164 86 03</a> con el número de pedido a mano.</p>';
+			$wa = Okalma_Settings::wa_url( 'Hola OKALMA, tengo una pregunta sobre mi pedido nº ' . $order->get_order_number() . ': ' );
+			$h .= '<p class="trk-help">¿Algo no cuadra? Llámanos al <a href="tel:+34931648603">93 164 86 03</a>' . ( $wa ? ' o <a href="' . esc_url( $wa ) . '" target="_blank" rel="noopener">escríbenos por WhatsApp</a>' : '' ) . ' con el número de pedido a mano.</p>';
 		}
 		$h .= '</section>';
 		return $h;

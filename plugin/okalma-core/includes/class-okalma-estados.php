@@ -142,8 +142,8 @@ class Okalma_Estados {
 		return [ '', '' ];
 	}
 
-	public static function send_status_email( WC_Order $order, $estado ) {
-		$to = $order->get_billing_email();
+	public static function send_status_email( WC_Order $order, $estado, $prueba_a = '' ) {
+		$to = $prueba_a ?: $order->get_billing_email();
 		if ( ! $to ) {
 			return;
 		}
@@ -158,8 +158,11 @@ class Okalma_Estados {
 			. '<table style="width:100%;border-collapse:collapse;margin:0 0 16px">' . $lineas . '</table>'
 			. self::boton( $url, 'Ver por dónde va mi pedido' );
 		$mailer = WC()->mailer();
-		$mailer->send( $to, $titulo . ' · pedido nº ' . $order->get_order_number(), $mailer->wrap_message( $titulo, $body ), "Content-Type: text/html\r\n" );
-		$order->add_order_note( 'Aviso enviado al cliente: «' . $titulo . '».' );
+		$ok = $mailer->send( $to, ( $prueba_a ? '[PRUEBA] ' : '' ) . $titulo . ' · pedido nº ' . $order->get_order_number(), $mailer->wrap_message( $titulo, $body ), "Content-Type: text/html\r\n" );
+		if ( ! $prueba_a ) {
+			$order->add_order_note( 'Aviso enviado al cliente: «' . $titulo . '».' );
+		}
+		return $ok;
 	}
 
 	public static function boton( $url, $texto ) {

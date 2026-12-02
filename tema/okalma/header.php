@@ -33,6 +33,7 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 		<div class="topbar-info">
 			<a class="tb-item tb-track" href="<?php echo esc_url( okalma_tracking_url() ); ?>"><?php echo okalma_icon( 'truck' ); ?>¿Dónde está mi pedido?</a>
 			<a class="tb-item tb-phone" href="tel:+34931648603"><?php echo okalma_icon( 'phone' ); ?>93 164 86 03</a>
+			<a class="tb-item tb-phone tb-wa" href="<?php echo esc_url( okalma_wa_url( 'Hola OKALMA, ' ) ); ?>" target="_blank" rel="noopener" aria-label="WhatsApp <?php echo esc_attr( okalma_wa_bonito() ); ?>"><?php echo okalma_icon( 'wa' ); ?><?php echo esc_html( okalma_wa_bonito() ); ?></a>
 			<span class="tb-item open-state" data-open-state>L–V 08:00–13:00 · 15:00–19:00</span>
 		</div>
 	</div>

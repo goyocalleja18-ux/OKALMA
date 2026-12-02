@@ -21,6 +21,24 @@ class Okalma_Settings {
 		];
 	}
 
+	/** Número de WhatsApp con prefijo (34…), aunque se haya guardado sin él. */
+	public static function wa_numero() {
+		$n = preg_replace( '/\D/', '', (string) self::get( 'okalma_whatsapp' ) );
+		return strlen( $n ) === 9 ? '34' . $n : $n;
+	}
+
+	/** Enlace que abre un chat de WhatsApp con la tienda y el mensaje ya escrito. */
+	public static function wa_url( $texto = '' ) {
+		$n = self::wa_numero();
+		return $n ? 'https://wa.me/' . $n . ( $texto !== '' ? '?text=' . rawurlencode( $texto ) : '' ) : '';
+	}
+
+	/** 695 68 16 27 */
+	public static function wa_bonito() {
+		$n = substr( self::wa_numero(), -9 );
+		return $n ? substr( $n, 0, 3 ) . ' ' . substr( $n, 3, 2 ) . ' ' . substr( $n, 5, 2 ) . ' ' . substr( $n, 7, 2 ) : '';
+	}
+
 	public static function get( $key ) {
 		$defaults = self::defaults();
 		return get_option( $key, $defaults[ $key ] ?? '' );

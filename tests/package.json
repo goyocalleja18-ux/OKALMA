@@ -5,7 +5,8 @@
   "scripts": {
     "vacia": "node vacia.js",
     "e2e": "node e2e.js",
-    "envios": "node envios.js"
+    "envios": "node envios.js",
+    "contacto": "node contacto.js"
   },
   "devDependencies": {
     "playwright": "1.63.0"

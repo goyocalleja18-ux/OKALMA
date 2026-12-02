@@ -17,9 +17,25 @@ class Okalma_Avisos {
 
 	public static function init() {
 		add_action( self::HOOK, [ __CLASS__, 'run' ] );
+		add_filter( 'woocommerce_email_footer_text', [ __CLASS__, 'pie_correo' ] );
+		foreach ( [ 'customer_processing_order', 'customer_on_hold_order', 'customer_completed_order', 'customer_new_account', 'customer_reset_password', 'customer_invoice', 'customer_note', 'customer_refunded_order' ] as $id ) {
+			add_filter( 'woocommerce_email_additional_content_' . $id, [ __CLASS__, 'texto_final' ], 20 );
+		}
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			self::schedule();
 		}
+	}
+
+	/** Pie de todos los correos: cómo contactar con la tienda. */
+	public static function pie_correo( $texto ) {
+		$wa = Okalma_Settings::wa_bonito();
+		return 'OKALMA · Avda de Castellbisbal, 60 · 08191 Rubí · Tel. 93 164 86 03' . ( $wa ? ' · WhatsApp ' . $wa : '' ) . '<br>L–V de 08:00 a 13:00 y de 15:00 a 19:00 · okalma.es';
+	}
+
+	/** Al final de los correos al cliente: cómo hablar con la tienda (en lugar del texto genérico de WooCommerce). */
+	public static function texto_final() {
+		$wa = Okalma_Settings::wa_bonito();
+		return '¿Alguna duda? Llámanos al 93 164 86 03' . ( $wa ? ' o escríbenos por WhatsApp al ' . $wa : '' ) . ' y te atendemos.';
 	}
 
 	public static function schedule() {
@@ -109,7 +125,7 @@ class Okalma_Avisos {
 		}
 		$body = '<p>Hola' . ( $r->cliente ? ' ' . esc_html( $r->cliente ) : '' ) . ',</p><p>' . esc_html( $texto ) . '</p>'
 			. ( $r->documento ? '<p><small>Documento: ' . esc_html( $r->documento ) . '</small></p>' : '' )
-			. '<p><strong>OKALMA</strong> · Avda de Castellbisbal, 60 · Rubí · 93 164 86 03</p>';
+			. ( Okalma_Settings::wa_url() ? '<p><a href="' . esc_url( Okalma_Settings::wa_url( 'Hola OKALMA, sobre el alquiler de ' . $maquina . ': ' ) ) . '">Escríbenos por WhatsApp</a> o llámanos al 93 164 86 03.</p>' : '' );
 		$mailer = WC()->mailer();
 		$mailer->send( $r->email, $titulo . ': ' . $maquina . ' · OKALMA', $mailer->wrap_message( $titulo, $body ), "Content-Type: text/html\r\n" );
 	}

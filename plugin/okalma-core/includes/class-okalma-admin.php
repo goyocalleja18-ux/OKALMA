@@ -16,6 +16,7 @@ class Okalma_Admin {
 		add_action( 'admin_post_okalma_zonas', [ __CLASS__, 'zonas' ] );
 		add_action( 'admin_post_okalma_preparar', [ __CLASS__, 'preparar' ] );
 		add_action( 'admin_post_okalma_demo', [ __CLASS__, 'demo' ] );
+		add_action( 'admin_post_okalma_correo_prueba', [ __CLASS__, 'correo_prueba' ] );
 	}
 
 	public static function menu() {
@@ -36,6 +37,57 @@ class Okalma_Admin {
 		update_option( 'okalma_envio_portes', max( 0, (float) str_replace( ',', '.', wp_unslash( $_POST['okalma_envio_portes'] ?? 8 ) ) ) );
 		Okalma_Envios::actualizar_tarifas();
 		wp_safe_redirect( add_query_arg( [ 'page' => self::SLUG, 'guardado' => 1 ], admin_url( 'admin.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Prueba de correo: envía a la dirección indicada un correo de prueba o una muestra de los avisos que recibe
+	 * el cliente (pedido recibido, preparado, en reparto, entregado), con los datos del último pedido.
+	 * Sirve para comprobar que el hosting envía correos y que no llegan a spam.
+	 */
+	public static function correo_prueba() {
+		check_admin_referer( 'okalma_correo_prueba' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Sin permiso.' );
+		}
+		$dest  = sanitize_email( wp_unslash( $_POST['correo'] ?? '' ) ) ?: Okalma_Settings::get( 'okalma_email_mostrador' );
+		$fallo = '';
+		add_action( 'wp_mail_failed', function ( $e ) use ( &$fallo ) {
+			$fallo = $e->get_error_message();
+		} );
+		$enviados = 0;
+		$mailer   = WC()->mailer();
+		add_filter( 'wp_mail', function ( $a ) use ( &$enviados ) {
+			$enviados++;
+			return $a;
+		} );
+		if ( ( $_POST['que'] ?? '' ) === 'avisos' ) {
+			$ids   = wc_get_orders( [ 'limit' => 1, 'orderby' => 'date', 'order' => 'DESC', 'return' => 'ids', 'type' => 'shop_order' ] );
+			$order = $ids ? wc_get_order( $ids[0] ) : null;
+			if ( ! $order ) {
+				wp_safe_redirect( add_query_arg( [ 'page' => self::SLUG, 'correo' => 'sinpedido' ], admin_url( 'admin.php' ) ) . '#correos' );
+				exit;
+			}
+			$a_prueba = fn() => $dest;
+			$asunto   = fn( $s ) => '[PRUEBA] ' . $s;
+			foreach ( [ 'customer_processing_order' => 'WC_Email_Customer_Processing_Order', 'customer_completed_order' => 'WC_Email_Customer_Completed_Order' ] as $id => $clase ) {
+				$email = $mailer->get_emails()[ $clase ] ?? null;
+				if ( $email ) {
+					add_filter( 'woocommerce_email_recipient_' . $id, $a_prueba, 999 );
+					add_filter( 'woocommerce_email_subject_' . $id, $asunto, 999 );
+					add_filter( 'woocommerce_email_enabled_' . $id, '__return_true', 999 );
+					$email->trigger( $order->get_id(), $order );
+				}
+			}
+			foreach ( [ 'preparado', 'en-reparto' ] as $estado ) {
+				Okalma_Estados::send_status_email( $order, $estado, $dest );
+			}
+		} else {
+			$body = '<p>Este es un correo de prueba de la web de OKALMA.</p><p>Si lo estás leyendo, la web envía correos correctamente. Comprueba que no ha llegado a la carpeta de spam.</p><p>Enviado el ' . esc_html( wp_date( 'd/m/Y \a \l\a\s H:i' ) ) . '.</p>';
+			$mailer->send( $dest, '[PRUEBA] Correo de prueba de la web · OKALMA', $mailer->wrap_message( 'Correo de prueba', $body ), "Content-Type: text/html\r\n" );
+		}
+		set_transient( 'okalma_correo_res_' . get_current_user_id(), [ 'dest' => $dest, 'n' => $enviados, 'fallo' => $fallo ], 5 * MINUTE_IN_SECONDS );
+		wp_safe_redirect( add_query_arg( [ 'page' => self::SLUG, 'correo' => 'ok' ], admin_url( 'admin.php' ) ) . '#correos' );
 		exit;
 	}
 
@@ -162,6 +214,31 @@ class Okalma_Admin {
 				<?php else : ?>
 					<input type="hidden" name="hacer" value="cargar"><?php submit_button( 'Cargar datos de ejemplo', 'secondary', 'submit', false ); ?>
 				<?php endif; ?>
+			</form>
+
+			<h2 style="margin-top:28px" id="correos">Correos: comprobar que llegan</h2>
+			<?php
+			$res = get_transient( 'okalma_correo_res_' . get_current_user_id() );
+			delete_transient( 'okalma_correo_res_' . get_current_user_id() );
+			if ( ( $_GET['correo'] ?? '' ) === 'sinpedido' ) {
+				echo '<div class="notice notice-warning inline"><p>Todavía no hay ningún pedido para usar de ejemplo. Haz un pedido de prueba en la tienda y vuelve a probar.</p></div>';
+			} elseif ( $res ) {
+				if ( $res['n'] > 0 && ! $res['fallo'] ) {
+					echo '<div class="notice notice-success inline"><p><b>Enviado' . ( $res['n'] > 1 ? 's ' . (int) $res['n'] . ' correos' : '' ) . ' a ' . esc_html( $res['dest'] ) . '.</b> Si en 5 minutos no ha llegado, mira en spam. Si tampoco está, el hosting no está enviando correos: hay que configurar el envío por SMTP (ver la guía del técnico).</p></div>';
+				} else {
+					echo '<div class="notice notice-error inline"><p><b>No se ha podido enviar.</b> ' . esc_html( $res['fallo'] ?: 'El servidor no acepta el envío.' ) . ' Hay que configurar el envío por SMTP (ver la guía del técnico).</p></div>';
+				}
+			}
+			?>
+			<p>La web envía correos al cliente (pedido recibido, preparado, en reparto, entregado, recordatorios de alquiler) y a la tienda (pedidos nuevos, solicitudes, resumen de alquileres). Con estos botones se comprueba que llegan bien.</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<?php wp_nonce_field( 'okalma_correo_prueba' ); ?><input type="hidden" name="action" value="okalma_correo_prueba">
+				<p><label for="okalma-correo">Enviar a </label><input type="email" class="regular-text" id="okalma-correo" name="correo" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_mostrador' ) ); ?>"></p>
+				<p>
+					<button class="button button-primary" name="que" value="prueba">Enviar un correo de prueba</button>
+					<button class="button" name="que" value="avisos">Enviar una muestra de los avisos al cliente</button>
+				</p>
+				<p class="description">La muestra usa el último pedido de la web y se envía solo a esta dirección, no al cliente. Los asuntos llevan «[PRUEBA]».</p>
 			</form>
 
 			<h2 style="margin-top:28px">Zonas de envío</h2>

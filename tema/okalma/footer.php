@@ -62,7 +62,9 @@ $legal = [
 			<h4>Contacto</h4>
 			<ul>
 				<li>Avda de Castellbisbal, 60<br>08191 Rubí, España</li>
-				<li><a href="tel:+34931648603" style="color:#fff;font-weight:600">93 164 86 03</a></li>
+				<li><a href="tel:+34931648603" style="color:#fff;font-weight:600">Tel. 93 164 86 03</a></li>
+				<li><a href="<?php echo esc_url( okalma_wa_url( 'Hola OKALMA, ' ) ); ?>" target="_blank" rel="noopener" style="color:#fff;font-weight:600">WhatsApp <?php echo esc_html( okalma_wa_bonito() ); ?></a></li>
+				<li><a href="mailto:<?php echo esc_attr( okalma_email_tienda() ); ?>"><?php echo esc_html( okalma_email_tienda() ); ?></a></li>
 				<li>Lunes a Viernes<br>08:00 - 13:00 y 15:00 - 19:00</li>
 				<li class="open-state" data-open-state></li>
 			</ul>
@@ -83,6 +85,7 @@ $legal = [
 		</div>
 	</div>
 </div>
+<a class="wa-float" href="<?php echo esc_url( okalma_wa_url( 'Hola OKALMA, ' ) ); ?>" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><?php echo okalma_icon( 'wa' ); ?><span>WhatsApp</span></a>
 <button class="totop" id="totop" type="button" aria-label="Ir arriba"><?php echo okalma_icon( 'up' ); ?></button>
 <div class="toast" id="toast" role="status" hidden></div>
 <?php wp_footer(); ?>

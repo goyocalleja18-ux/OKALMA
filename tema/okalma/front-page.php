@@ -8,7 +8,6 @@ get_header();
 $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'meta_key' => 'okalma_familia', 'orderby' => 'meta_value_num', 'order' => 'ASC' ] );
 $maquinas = class_exists( 'Okalma_Alquiler' ) ? array_values( Okalma_Alquiler::maquinas() ) : [];
 $cofan    = class_exists( 'Okalma_Settings' ) ? Okalma_Settings::get( 'okalma_cofan_url' ) : '';
-$wa       = class_exists( 'Okalma_Settings' ) ? Okalma_Settings::get( 'okalma_whatsapp' ) : '34931648603';
 $brands   = [ 'Makita', 'Fischer', 'Heller', 'Sika', 'JBM', 'Metrica', 'Pegaso', 'Cofan', 'Matel', 'EDM', 'Vatton', 'Ambro-sol' ];
 ?>
 <main>
@@ -33,7 +32,7 @@ $brands   = [ 'Makita', 'Fischer', 'Heller', 'Sika', 'JBM', 'Metrica', 'Pegaso',
 				<p class="side-status open-state" data-open-state>Horario L–V</p>
 				<div class="side-actions">
 					<a class="btn btn-orange btn-sm" href="tel:+34931648603"><?php echo okalma_icon( 'phone' ); ?>Llamar</a>
-					<a class="btn btn-ghost-d btn-sm" href="https://wa.me/<?php echo esc_attr( $wa ); ?>?text=<?php echo rawurlencode( 'Hola OKALMA, busco una pieza: ' ); ?>" target="_blank" rel="noopener"><?php echo okalma_icon( 'wa' ); ?>WhatsApp</a>
+					<a class="btn btn-ghost-d btn-sm" href="<?php echo esc_url( okalma_wa_url( 'Hola OKALMA, busco una pieza: ' ) ); ?>" target="_blank" rel="noopener"><?php echo okalma_icon( 'wa' ); ?>WhatsApp</a>
 				</div>
 			</div>
 		</aside>
@@ -75,7 +74,7 @@ $brands   = [ 'Makita', 'Fischer', 'Heller', 'Sika', 'JBM', 'Metrica', 'Pegaso',
 			<figure class="express-photo" style="margin-inline:0;margin-bottom:0"><img src="<?php echo esc_url( okalma_asset( 'img/mostrador-detalle.jpg' ) ); ?>" alt="Mostrador de OKALMA con producto en exposición" width="900" height="1350" loading="lazy"><figcaption>Nuestro mostrador en Rubí</figcaption></figure>
 			<div class="direct">
 				<a href="tel:+34931648603"><?php echo okalma_icon( 'phone' ); ?><span><small>Llamar al mostrador</small><b>93 164 86 03</b></span></a>
-				<a href="https://wa.me/<?php echo esc_attr( $wa ); ?>?text=<?php echo rawurlencode( 'Hola OKALMA, busco una pieza: ' ); ?>" target="_blank" rel="noopener"><?php echo okalma_icon( 'wa' ); ?><span><small>WhatsApp de mostrador</small><b>Enviar foto</b></span></a>
+				<a href="<?php echo esc_url( okalma_wa_url( 'Hola OKALMA, busco una pieza: ' ) ); ?>" target="_blank" rel="noopener"><?php echo okalma_icon( 'wa' ); ?><span><small>WhatsApp de mostrador</small><b>Enviar foto</b></span></a>
 			</div>
 		</div>
 		<?php get_template_part( 'parts/form-mostrador' ); ?>
