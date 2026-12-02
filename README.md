@@ -6,13 +6,13 @@ con disponibilidad real y envíos a la península.
 
 ## Probarla sin instalar nada
 
-**[Abrir la web de prueba en el navegador](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/PROPIETARIO/REPOSITORIO/main/playground/blueprint.json)**
+**[Abrir la web de prueba en el navegador](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/goyocalleja18-ux/OKALMA/main/playground/blueprint.json)**
 
 Monta en tu navegador un WordPress con WooCommerce, el plugin y el tema de este repositorio, y datos de
 ejemplo (58 artículos y 6 máquinas). Tarda 1-2 minutos en arrancar. Nada de lo que se haga ahí es real ni
 se guarda. Entra como administrador; para ver la zona de cliente: usuario `reformas`, clave `cliente-prueba`.
 
-> Solo funciona si el repositorio es público (Playground no puede leer repositorios privados).
+> Funciona porque el repositorio es público (Playground no puede leer repositorios privados).
 
 ## Qué hay en cada carpeta
 
