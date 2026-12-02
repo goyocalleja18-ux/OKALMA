@@ -29,7 +29,10 @@ $ventajas = [
 			</div>
 			<div class="b2b-login" id="acceso">
 				<h2>Entra en tu área</h2>
-				<?php if ( is_user_logged_in() ) : ?>
+				<?php if ( okalma_es_empresa() ) : ?>
+					<p>Ya estás dentro con la cuenta de <b><?php echo esc_html( Okalma_Empresas::cliente()->nombre ); ?></b>.</p>
+					<a class="btn btn-blue btn-block" href="<?php echo esc_url( wc_get_account_endpoint_url( 'panel-empresa' ) ); ?>">Ir a mi panel de empresa</a>
+				<?php elseif ( is_user_logged_in() ) : ?>
 					<p>Has entrado con una cuenta de particular. Si tu empresa ya es cliente de OKALMA, <a href="#alta">pide que la pasemos a cuenta de empresa</a>.</p>
 					<a class="btn btn-ghost btn-block" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">Ir a Mi cuenta</a>
 				<?php else : ?>
