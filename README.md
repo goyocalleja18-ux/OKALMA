@@ -6,7 +6,7 @@ con disponibilidad real y envíos a la península.
 
 ## Probarla sin instalar nada
 
-**[Abrir la web de demostración en el navegador](https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/goyocalleja18-ux/OKALMA/main/playground/blueprint.json)**
+**[Abrir la web de demostración en el navegador](https://playground.wordpress.net/?mode=seamless&login=no&blueprint-url=https://raw.githubusercontent.com/goyocalleja18-ux/OKALMA/main/playground/blueprint.json)**
 
 Monta en tu navegador la web completa con datos de ejemplo: 58 artículos, 6 máquinas de alquiler,
 pedidos en cada estado y reservas de la web por confirmar. Tarda 1-2 minutos en arrancar. Nada de lo que
