@@ -154,7 +154,17 @@ class Okalma_Telefono {
 			if ( ! $p ) {
 				return new WP_Error( 'okalma_articulo', 'Un artículo ya no existe en la web. Quítalo y vuelve a buscarlo.', [ 'status' => 400 ] );
 			}
-			$order->add_product( $p, $qty );
+			$item_id = $order->add_product( $p, $qty );
+			// Cliente de empresa: su tarifa de SQL Pyme (el personal ve precios de particular).
+			$dto = $uid ? Okalma_Empresas::descuento( $p, $uid ) : 0;
+			if ( $dto && $item_id ) {
+				$item  = $order->get_item( $item_id );
+				$total = (float) wc_get_price_excluding_tax( $p, [ 'qty' => $qty ] ) * ( 1 - $dto );
+				$item->set_subtotal( $total );
+				$item->set_total( $total );
+				$item->add_meta_data( '_okalma_dto', round( $dto * 100 ), true );
+				$item->save();
+			}
 		}
 
 		$reparto  = ( $d['entrega'] ?? 'recogida' ) === 'reparto';

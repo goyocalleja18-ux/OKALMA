@@ -37,6 +37,7 @@ class Okalma_Alquiler {
 			cliente varchar(120) NULL,
 			email varchar(120) NULL,
 			documento varchar(40) NULL,
+			codigo varchar(32) NULL,
 			creado datetime NOT NULL,
 			PRIMARY KEY  (id),
 			KEY ref_fechas (ref, desde, hasta)
@@ -108,6 +109,7 @@ class Okalma_Alquiler {
 				'cliente'   => sanitize_text_field( $o['cliente'] ?? '' ) ?: null,
 				'email'     => sanitize_email( $o['email'] ?? '' ) ?: null,
 				'documento' => sanitize_text_field( $o['documento'] ?? '' ) ?: null,
+				'codigo'    => sanitize_text_field( (string) ( $o['codigo'] ?? '' ) ) ?: null,
 			];
 		}
 

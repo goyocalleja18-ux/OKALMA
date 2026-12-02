@@ -30,6 +30,8 @@ require_once OKALMA_DIR . '/includes/class-okalma-consultas.php';
 require_once OKALMA_DIR . '/includes/class-okalma-envios.php';
 require_once OKALMA_DIR . '/includes/class-okalma-demo.php';
 require_once OKALMA_DIR . '/includes/class-okalma-panel.php';
+require_once OKALMA_DIR . '/includes/class-okalma-empresas.php';
+require_once OKALMA_DIR . '/includes/class-okalma-area-empresa.php';
 require_once OKALMA_DIR . '/includes/class-okalma-instalar.php';
 require_once OKALMA_DIR . '/includes/class-okalma-admin.php';
 
@@ -40,12 +42,15 @@ register_deactivation_hook( __FILE__, [ 'Okalma_Avisos', 'unschedule' ] );
 function okalma_activate() {
 	okalma_create_familias();
 	Okalma_Alquiler::create_table();
+	Okalma_Empresas::create_tables();
+	update_option( 'okalma_db_version', Okalma_Empresas::DB_VERSION );
 	foreach ( Okalma_Settings::defaults() as $key => $value ) {
 		add_option( $key, $value );
 	}
 	// La tienda online vende lo que hay en stock; lo agotado se ofrece por el Mostrador Exprés.
 	update_option( 'woocommerce_hide_out_of_stock_items', 'yes' );
 	Okalma_Seguimiento::create_page();
+	Okalma_Area_Empresa::create_page();
 	// Las zonas de envío se crean en la siguiente carga, con WooCommerce ya arrancado del todo.
 	update_option( 'okalma_crear_zonas', 1, false );
 	Okalma_Consultas::register_post_type();
@@ -69,6 +74,8 @@ add_action( 'plugins_loaded', function () {
 	Okalma_Consultas::init();
 	Okalma_Envios::init();
 	Okalma_Panel::init();
+	Okalma_Empresas::init();
+	Okalma_Area_Empresa::init();
 	// Los avisos de WooCommerce para la tienda (pedido nuevo, cancelado, fallido) llegan también al correo del mostrador.
 	foreach ( [ 'new_order', 'cancelled_order', 'failed_order' ] as $email_id ) {
 		add_filter( 'woocommerce_email_recipient_' . $email_id, function ( $to ) {

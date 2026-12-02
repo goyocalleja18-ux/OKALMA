@@ -134,6 +134,7 @@ class Okalma_Staff {
 			'email'     => $c->get_billing_email() ?: $c->get_email(),
 			'telefono'  => $c->get_billing_phone(),
 			'nif'       => (string) get_user_meta( $uid, 'billing_nif', true ),
+			'tarifa'    => ( $emp = Okalma_Empresas::cliente( $uid ) ) ? ( ( $emp->datos['tarifa'] ?? '' ) ?: 'Cuenta de empresa' ) . ' · nº ' . $emp->codigo : '',
 			'direccion' => $c->get_billing_address_1(),
 			'cp'        => $c->get_billing_postcode(),
 			'poblacion' => $c->get_billing_city(),

@@ -1,6 +1,6 @@
 <?php
 /**
- * Datos de ejemplo (58 artículos y 6 máquinas de alquiler) para ver la web funcionando antes de conectar SQL Pyme.
+ * Datos de ejemplo (58 artículos, 6 máquinas de alquiler y un cliente de empresa con albaranes y facturas) para ver la web funcionando antes de conectar SQL Pyme.
  *
  * - Se cargan desde OKALMA → Ajustes y conexión → «Cargar datos de ejemplo».
  * - Mientras están cargados, la tienda avisa «Datos de ejemplo» en lugar de la hora de sincronización.
@@ -50,14 +50,31 @@ class Okalma_Demo {
 		// La ocupación del ejemplo va en días desde hoy, para que siempre haya máquinas fuera y libres.
 		$hoy       = current_time( 'Y-m-d' );
 		$ocupacion = array_map( fn( $o ) => [
-			'ref'   => $o['ref'],
 			'desde' => gmdate( 'Y-m-d', strtotime( "$hoy {$o['desde']} days UTC" ) ),
 			'hasta' => gmdate( 'Y-m-d', strtotime( "$hoy {$o['hasta']} days UTC" ) ),
-		], $alq['ocupacion_dias'] ?? [] );
+		] + $o, $alq['ocupacion_dias'] ?? [] );
 		$req = new WP_REST_Request( 'POST' );
 		$req->set_header( 'Content-Type', 'application/json' );
 		$req->set_body( wp_json_encode( [ 'maquinas' => $alq['maquinas'] ?? [], 'ocupacion' => $ocupacion ] ) );
 		Okalma_Alquiler::post_alquiler( $req );
+
+		// Cliente de empresa de ejemplo con sus albaranes y facturas.
+		$emp  = json_decode( (string) file_get_contents( $dir . 'empresas.json' ), true ) ?: [];
+		$docs = array_map( function ( $d ) use ( $hoy, $emp ) {
+			$d['cliente'] = $emp['clientes'][0]['codigo'];
+			$d['fecha']   = gmdate( 'Y-m-d', strtotime( "$hoy {$d['dias']} days UTC" ) );
+			if ( isset( $d['venc'] ) ) {
+				$d['vencimiento'] = gmdate( 'Y-m-d', strtotime( "$hoy {$d['venc']} days UTC" ) );
+			}
+			return $d;
+		}, $emp['documentos_dias'] ?? [] );
+		foreach ( [ 'post_clientes' => [ 'clientes' => $emp['clientes'] ?? [] ], 'post_documentos' => [ 'documentos' => $docs ] ] as $fn => $body ) {
+			$req = new WP_REST_Request( 'POST' );
+			$req->set_header( 'Content-Type', 'application/json' );
+			$req->set_body( wp_json_encode( $body ) );
+			Okalma_Empresas::$fn( $req );
+		}
+		update_option( 'okalma_demo_clientes', wp_list_pluck( $emp['clientes'] ?? [], 'codigo' ), false );
 
 		update_option( self::OPTION, time(), false );
 		self::$cargando = false;
@@ -75,6 +92,11 @@ class Okalma_Demo {
 		}
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . Okalma_Alquiler::table() . ' WHERE origen = %s', 'erp' ) );
 		delete_option( 'okalma_maquinas' );
+		foreach ( (array) get_option( 'okalma_demo_clientes', [] ) as $codigo ) {
+			$wpdb->delete( Okalma_Empresas::t_clientes(), [ 'codigo' => $codigo ] );
+			$wpdb->delete( Okalma_Empresas::t_documentos(), [ 'cliente' => $codigo ] );
+		}
+		delete_option( 'okalma_demo_clientes' );
 		delete_option( self::OPTION );
 		return count( $ids );
 	}

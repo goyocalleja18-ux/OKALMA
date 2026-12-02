@@ -12,6 +12,20 @@ $legal = [
 	'cookies'                => 'Cookies',
 ];
 ?>
+<?php if ( ! is_user_logged_in() ) : ?>
+<dialog class="acceso-dlg" id="acceso-empresa" aria-labelledby="acceso-tit">
+	<button class="dlg-x" type="button" data-cerrar aria-label="Cerrar">×</button>
+	<p class="eyebrow">Empresas y profesionales</p>
+	<h2 id="acceso-tit">Entra en tu área de empresa</h2>
+	<p class="dlg-sub">Tus precios de tarifa, pedidos, albaranes, facturas y máquinas alquiladas.</p>
+	<?php get_template_part( 'parts/form-acceso' ); ?>
+	<div class="dlg-alt">
+		<span>¿Aún no tienes cuenta de empresa?</span>
+		<a class="btn btn-ghost btn-sm" href="<?php echo esc_url( home_url( '/empresas/#alta' ) ); ?>">Solicitar alta</a>
+		<a class="link-sec" href="<?php echo esc_url( home_url( '/empresas/?ver=1' ) ); ?>">Ver qué incluye</a>
+	</div>
+</dialog>
+<?php endif; ?>
 <footer class="foot">
 	<div class="wrap foot-grid">
 		<div>
@@ -30,7 +44,7 @@ $legal = [
 				<li><a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">Artículos en stock</a></li>
 				<li><a href="<?php echo esc_url( okalma_tracking_url() ); ?>">¿Dónde está mi pedido?</a></li>
 				<li><a href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>">Mis pedidos</a></li>
-				<li><a href="<?php echo esc_url( home_url( '/#empresas' ) ); ?>">Empresas y profesionales</a></li>
+				<li><a href="<?php echo esc_url( okalma_url_empresas() ); ?>">Empresas y profesionales</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/#alquiler' ) ); ?>">Alquiler de maquinaria</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/#mostrador' ) ); ?>">Mostrador Exprés</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/#comprar' ) ); ?>">Compra online Cofan</a></li>

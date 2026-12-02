@@ -56,18 +56,12 @@ $brands   = [ 'Makita', 'Fischer', 'Heller', 'Sika', 'JBM', 'Metrica', 'Pegaso',
 	<div class="wrap" id="assist-out"></div>
 </section>
 
-<section class="biz sec" id="empresas">
-	<div class="wrap">
-		<div class="sec-head"><div><p class="eyebrow">Empresas y profesionales</p><h2>Pide sin esperar al teléfono</h2><p class="sub">Todo lo que más nos preguntáis, a un clic: por dónde va vuestro pedido, repetir lo de siempre o mandarnos la lista en una foto.</p></div></div>
-		<div class="biz-grid">
-			<a class="biz-card" href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>"><?php echo okalma_icon( 'file' ); ?><b>Mis pedidos</b><span>Todos vuestros pedidos, con el botón «Ver por dónde va» y la opción de volver a pedir lo mismo.</span><em>Entrar en mi cuenta →</em></a>
-			<a class="biz-card" href="<?php echo esc_url( okalma_tracking_url() ); ?>"><?php echo okalma_icon( 'truck' ); ?><b>¿Dónde está mi pedido?</b><span>Recibido, en preparación, preparado, en reparto o entregado. Sin cuenta: solo el número y vuestro correo o teléfono.</span><em>Consultar un pedido →</em></a>
-			<a class="biz-card" href="#lista"><?php echo okalma_icon( 'upload' ); ?><b>Envía tu lista en foto</b><span>Haz una foto a la lista de material y nos la mandas. La pasamos a pedido y os confirmamos precio y entrega.</span><em>Enviar lista →</em></a>
-			<a class="biz-card" href="tel:+34931648603"><?php echo okalma_icon( 'phone' ); ?><b>Pedido por teléfono</b><span>Llámanos al 93 164 86 03: lo apuntamos al momento y os llega por correo el número de pedido para seguirlo.</span><em>93 164 86 03 →</em></a>
-		</div>
-		<div class="biz-lista" id="lista">
-			<div><h3>Envía tu lista de material</h3><p>Una foto de la lista, del albarán anterior o del presupuesto. Si es para entregar en obra, dinos la dirección y el día.</p></div>
-			<?php get_template_part( 'parts/form-lista' ); ?>
+<section class="b2b-band" id="empresas">
+	<div class="wrap b2b-band-in">
+		<div><b>¿Eres empresa o profesional?</b><span>Precios de tu tarifa sin IVA, pedido rápido, albaranes, facturas y máquinas alquiladas en tu área de empresa.</span></div>
+		<div class="b2b-band-act">
+			<a class="btn btn-blue" href="<?php echo esc_url( okalma_url_empresas() ); ?>"<?php echo okalma_es_empresa() ? '' : ' data-acceso'; ?>><?php echo okalma_es_empresa() ? 'Ir a mi panel de empresa' : 'Entrar al área de empresa'; ?></a>
+			<?php if ( ! okalma_es_empresa() ) : ?><a class="btn btn-ghost-d" href="<?php echo esc_url( home_url( '/empresas/' ) ); ?>">Qué incluye y alta</a><?php endif; ?>
 		</div>
 	</div>
 </section>

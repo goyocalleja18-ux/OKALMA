@@ -1,0 +1,221 @@
+{
+ "clientes": [
+  {
+   "codigo": "004217",
+   "nif": "B12345678",
+   "nombre": "Reformas Vallès SL",
+   "email": "obras@ejemplo.test",
+   "telefono": "612345678",
+   "tarifa": "Tarifa B",
+   "descuentos": {
+    "14": 25,
+    "8": 22,
+    "4": 18,
+    "10": 15,
+    "9": 15,
+    "5": 12,
+    "16": 8,
+    "3": 8,
+    "otras": 12
+   },
+   "forma_pago": "Giro 60 días",
+   "vencimientos": "Vencimientos días 10 y 25",
+   "riesgo_concedido": 12000,
+   "riesgo_dispuesto": 6529.25
+  }
+ ],
+ "documentos_dias": [
+  {
+   "tipo": "albaran",
+   "numero": "AL-26/04871",
+   "dias": -6,
+   "obra": "Obra Rubí centro",
+   "estado": "Entregado",
+   "lineas": [
+    {
+     "ref": "TOR-2105",
+     "nombre": "Tornillo hexagonal DIN 933 M10 × 40 zincado 8.8",
+     "cantidad": 400,
+     "precio": 0.12,
+     "importe": 48.0
+    },
+    {
+     "ref": "TOR-2140",
+     "nombre": "Varilla roscada DIN 976 M10 × 1 m zincada",
+     "cantidad": 60,
+     "precio": 1.48,
+     "importe": 88.8
+    },
+    {
+     "ref": "FIJ-1110",
+     "nombre": "Anclaje químico resina viniléster 300 ml",
+     "cantidad": 12,
+     "precio": 10.76,
+     "importe": 129.12
+    },
+    {
+     "ref": "ACT-3120",
+     "nombre": "Broca SDS-plus Ø 12 × 160 mm",
+     "cantidad": 6,
+     "precio": 5.66,
+     "importe": 33.96
+    }
+   ],
+   "base": 299.88,
+   "total": 362.85
+  },
+  {
+   "tipo": "albaran",
+   "numero": "AL-26/04802",
+   "dias": -12,
+   "obra": "Almacén propio",
+   "estado": "Entregado",
+   "lineas": [
+    {
+     "ref": "SEG-9001",
+     "nombre": "Bota de seguridad S3 SRC impermeable",
+     "cantidad": 6,
+     "precio": 49.3,
+     "importe": 295.8
+    },
+    {
+     "ref": "SEG-9105",
+     "nombre": "Guante de nitrilo con recubrimiento en palma",
+     "cantidad": 48,
+     "precio": 2.42,
+     "importe": 116.16
+    },
+    {
+     "ref": "SEG-9024",
+     "nombre": "Parka impermeable alta visibilidad EN 343",
+     "cantidad": 6,
+     "precio": 39.1,
+     "importe": 234.6
+    },
+    {
+     "ref": "SEG-9110",
+     "nombre": "Gafas de protección EN 166 · antivaho",
+     "cantidad": 12,
+     "precio": 5.02,
+     "importe": 60.24
+    }
+   ],
+   "base": 706.8,
+   "total": 855.23
+  },
+  {
+   "tipo": "albaran",
+   "numero": "AL-26/04755",
+   "dias": -18,
+   "obra": "Nave Castellbisbal",
+   "estado": "Facturado",
+   "lineas": [
+    {
+     "ref": "ELE-7130",
+     "nombre": "Cable H07V-K 2,5 mm² · rollo 100 m",
+     "cantidad": 3,
+     "precio": 40.48,
+     "importe": 121.44
+    },
+    {
+     "ref": "ELE-7101",
+     "nombre": "Base de enchufe Schuko 16 A",
+     "cantidad": 20,
+     "precio": 3.61,
+     "importe": 72.2
+    }
+   ],
+   "base": 193.64,
+   "total": 234.3
+  },
+  {
+   "tipo": "albaran",
+   "numero": "AL-26/04690",
+   "dias": -26,
+   "obra": "Obra Rubí centro",
+   "estado": "Facturado",
+   "lineas": [
+    {
+     "ref": "PQA-4210",
+     "nombre": "Pintura plástica mate blanca interior · 15 L",
+     "cantidad": 20,
+     "precio": 42.24,
+     "importe": 844.8
+    },
+    {
+     "ref": "PQA-4230",
+     "nombre": "Rodillo antigota 22 cm con mango",
+     "cantidad": 12,
+     "precio": 7.83,
+     "importe": 93.96
+    },
+    {
+     "ref": "PQA-4251",
+     "nombre": "Cinta de carrocero 48 mm × 45 m",
+     "cantidad": 48,
+     "precio": 3.78,
+     "importe": 181.44
+    },
+    {
+     "ref": "PQA-4300",
+     "nombre": "Silicona neutra transparente 300 ml",
+     "cantidad": 36,
+     "precio": 4.75,
+     "importe": 171.0
+    }
+   ],
+   "base": 1291.2,
+   "total": 1562.35
+  },
+  {
+   "tipo": "factura",
+   "numero": "FV-26/02101",
+   "dias": -2,
+   "venc": 58,
+   "obra": "Noviembre 2026",
+   "estado": "Pendiente",
+   "base": 2932.4,
+   "total": 3548.2
+  },
+  {
+   "tipo": "factura",
+   "numero": "FV-26/01944",
+   "dias": -32,
+   "venc": 28,
+   "obra": "Octubre 2026",
+   "estado": "Giro pendiente",
+   "base": 2463.68,
+   "total": 2981.05
+  },
+  {
+   "tipo": "factura",
+   "numero": "FV-26/01788",
+   "dias": -63,
+   "venc": -3,
+   "obra": "Septiembre 2026",
+   "estado": "Pendiente",
+   "base": 1215.3,
+   "total": 1470.51
+  },
+  {
+   "tipo": "factura",
+   "numero": "FV-26/01620",
+   "dias": -94,
+   "venc": -34,
+   "obra": "Agosto 2026",
+   "estado": "Pagada",
+   "base": 3398.96,
+   "total": 4112.74
+  },
+  {
+   "tipo": "factura",
+   "numero": "FV-26/01455",
+   "dias": -125,
+   "venc": -65,
+   "obra": "Julio 2026",
+   "estado": "Pagada",
+   "base": 2871.15,
+   "total": 3474.09
+  }
+ ]
+}

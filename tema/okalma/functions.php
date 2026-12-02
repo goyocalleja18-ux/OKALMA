@@ -60,6 +60,28 @@ function okalma_js_config() {
 	];
 }
 
+/** ¿Cuenta de empresa con sesión iniciada? (precios de tarifa sin IVA, área de empresa). */
+function okalma_es_empresa() {
+	return class_exists( 'Okalma_Empresas' ) && Okalma_Empresas::es_empresa();
+}
+
+/** ¿Estamos en la parte de empresas? (página /empresas/, área de empresa o cuenta de empresa). */
+function okalma_modo_empresa() {
+	return okalma_es_empresa() || is_page( 'empresas' );
+}
+
+/** Dirección de la parte de empresas: el panel si ya ha entrado, si no la página /empresas/. */
+function okalma_url_empresas() {
+	return okalma_es_empresa() ? wc_get_account_endpoint_url( 'panel-empresa' ) : home_url( '/empresas/' );
+}
+
+add_filter( 'body_class', function ( $c ) {
+	if ( okalma_modo_empresa() ) {
+		$c[] = 'b2b';
+	}
+	return $c;
+} );
+
 /** Iconos de trazo técnico (24×24) usados en categorías, botones y servicios. */
 function okalma_icon( $name, $class = '' ) {
 	static $icons = null;

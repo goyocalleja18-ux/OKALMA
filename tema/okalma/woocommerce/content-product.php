@@ -22,7 +22,7 @@ $link   = $product->get_permalink();
 	<div class="pbody">
 		<?php if ( $cat ) : ?><span class="pcat"><?php echo esc_html( $cat->name ); ?></span><?php endif; ?>
 		<h2 class="pname"><a href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h2>
-		<div class="price"><b><?php echo wc_price( wc_get_price_to_display( $product ) ); ?></b><small>/<?php echo esc_html( $unidad ); ?> · IVA incl.</small></div>
+		<div class="price"><b><?php echo wc_price( wc_get_price_to_display( $product ) ); ?></b><small>/<?php echo esc_html( $unidad ); ?> · <?php echo okalma_es_empresa() ? 'sin IVA, tu tarifa' : 'IVA incl.'; ?></small></div>
 		<?php if ( $product->is_in_stock() ) : ?>
 			<?php woocommerce_template_loop_add_to_cart( [ 'class' => 'btn btn-orange btn-block js-add button product_type_simple add_to_cart_button ajax_add_to_cart' ] ); ?>
 		<?php else : ?>

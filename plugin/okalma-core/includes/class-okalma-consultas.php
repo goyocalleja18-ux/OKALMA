@@ -19,7 +19,7 @@ class Okalma_Consultas {
 	const MAX_FILES = 4;
 	const MAX_BYTES = 8 * MB_IN_BYTES;
 	const ESTADOS   = [ 'nueva' => 'Nueva', 'en_curso' => 'En curso', 'resuelta' => 'Resuelta' ];
-	const TIPOS     = [ 'pieza' => 'Pieza', 'contacto' => 'Contacto', 'reserva' => 'Reserva de alquiler', 'lista' => 'Lista de pedido' ];
+	const TIPOS     = [ 'pieza' => 'Pieza', 'contacto' => 'Contacto', 'reserva' => 'Reserva de alquiler', 'lista' => 'Lista de pedido', 'alta' => 'Alta de empresa' ];
 
 	public static function init() {
 		add_action( 'init', [ __CLASS__, 'register_post_type' ] );
@@ -73,6 +73,18 @@ class Okalma_Consultas {
 			}
 			$busca = sprintf( 'Reserva de %s del %s al %s (%d días facturables).', $reserva['nombre'], wp_date( 'd/m/Y', strtotime( $reserva['desde'] ) ), wp_date( 'd/m/Y', strtotime( $reserva['hasta'] ) ), $reserva['dias'] ) . ( $busca ? "\n" . $busca : '' );
 		}
+		$alta = [];
+		if ( $tipo === 'alta' ) {
+			foreach ( [ 'empresa', 'nif', 'email', 'telefono', 'codigo' ] as $k ) {
+				$alta[ $k ] = sanitize_text_field( (string) $request->get_param( $k ) );
+			}
+			$alta['email'] = sanitize_email( $alta['email'] );
+			if ( mb_strlen( $alta['empresa'] ) < 2 || mb_strlen( $alta['nif'] ) < 8 || ! is_email( $alta['email'] ) ) {
+				return new WP_Error( 'okalma_alta', 'Para darte de alta necesitamos la razón social, el NIF/CIF y un correo.', [ 'status' => 400 ] );
+			}
+			$contacto = $contacto ?: $alta['email'];
+			$busca    = sprintf( "Solicitud de cuenta de empresa: %s (NIF %s).%s%s", $alta['empresa'], strtoupper( $alta['nif'] ), $alta['codigo'] ? ' Dice que ya es cliente: código ' . $alta['codigo'] . '.' : '', $busca ? "\n" . $busca : '' );
+		}
 		if ( $tipo === 'lista' && mb_strlen( $busca ) < 5 ) {
 			$busca = 'Lista de pedido enviada en foto.';
 		}
@@ -96,7 +108,7 @@ class Okalma_Consultas {
 			'post_status' => 'private',
 			'post_title'  => $reserva
 				? 'Alquiler: ' . $reserva['nombre'] . ' · ' . wp_date( 'd/m', strtotime( $reserva['desde'] ) ) . ' → ' . wp_date( 'd/m', strtotime( $reserva['hasta'] ) )
-				: ( $tipo === 'pieza' ? '' : self::TIPOS[ $tipo ] . ': ' ) . wp_trim_words( $busca, 12, '…' ),
+				: ( $tipo === 'alta' ? 'Alta de empresa: ' . $alta['empresa'] : ( $tipo === 'pieza' ? '' : self::TIPOS[ $tipo ] . ': ' ) . wp_trim_words( $busca, 12, '…' ) ),
 		], true );
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;
@@ -113,7 +125,7 @@ class Okalma_Consultas {
 			'estado'     => 'nueva',
 			'tipo'       => $tipo,
 		];
-		foreach ( $meta as $k => $v ) {
+		foreach ( $meta + $alta as $k => $v ) {
 			update_post_meta( $post_id, '_okalma_' . $k, $v );
 		}
 
@@ -216,7 +228,11 @@ class Okalma_Consultas {
 		$g = fn( $k ) => get_post_meta( $post->ID, '_okalma_' . $k, true );
 		wp_nonce_field( 'okalma_estado', 'okalma_estado_nonce' );
 		echo '<table class="form-table"><tbody>';
-		foreach ( [ 'numero' => 'Número', 'tipo' => 'Tipo', 'busca' => 'Mensaje', 'referencia' => 'Referencia o asunto', 'urgencia' => 'Para cuándo', 'nombre' => 'Nombre', 'via' => 'Contestar por', 'contacto' => 'Teléfono o correo' ] as $k => $label ) {
+		$campos = [ 'numero' => 'Número', 'tipo' => 'Tipo', 'busca' => 'Mensaje', 'referencia' => 'Referencia o asunto', 'urgencia' => 'Para cuándo', 'nombre' => 'Nombre', 'via' => 'Contestar por', 'contacto' => 'Teléfono o correo' ];
+		if ( $g( 'tipo' ) === 'alta' ) {
+			$campos = [ 'numero' => 'Número', 'tipo' => 'Tipo', 'empresa' => 'Empresa', 'nif' => 'NIF / CIF', 'nombre' => 'Persona de contacto', 'email' => 'Correo', 'telefono' => 'Teléfono', 'codigo' => 'Código de cliente que indica', 'busca' => 'Mensaje' ];
+		}
+		foreach ( $campos as $k => $label ) {
 			$v = $k === 'tipo' ? ( self::TIPOS[ $g( $k ) ] ?? 'Pieza' ) : $g( $k );
 			echo '<tr><th>' . esc_html( $label ) . '</th><td>' . nl2br( esc_html( $v ?: '—' ) ) . '</td></tr>';
 		}
@@ -236,6 +252,12 @@ class Okalma_Consultas {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $g( 'estado' ), $k, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
+		if ( $g( 'tipo' ) === 'alta' ) {
+			$uid = (int) $g( 'usuario' );
+			echo $uid
+				? ' <a class="button" href="' . esc_url( get_edit_user_link( $uid ) ) . '">Ver la cuenta creada</a>'
+				: ' <a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=okalma_crear_empresa&consulta=' . $post->ID ), 'okalma_crear_empresa_' . $post->ID ) ) . '">Crear cuenta de empresa</a><p class="description">Crea la cuenta con su correo (le llega un enlace para poner su contraseña) y te lleva a su ficha para poner el código de cliente de SQL Pyme.</p>';
+		}
 		if ( $g( 'tipo' ) === 'lista' ) {
 			echo ' <a class="button" href="' . esc_url( admin_url( 'admin.php?page=okalma-telefono' ) ) . '">Pasarla a pedido</a>';
 		}

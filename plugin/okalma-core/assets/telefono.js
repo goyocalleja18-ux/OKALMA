@@ -41,6 +41,7 @@
     $('#tf-nuevo').open = false;
     $('#tf-cliente-sel').innerHTML = `<div class="ok-cli"><b>${esc(c.empresa || c.nombre)}</b>
       <span class="meta">${esc([c.empresa ? c.nombre : '', c.telefono, c.email, c.nif].filter(Boolean).join(' · '))}</span>
+      ${c.tarifa ? `<span class="ok-tag tel">Empresa · ${esc(c.tarifa)}</span><span class="meta">El pedido se crea con sus precios de tarifa (aquí ves los de particular).</span>` : ''}
       <span class="meta">${esc([c.direccion, c.cp, c.poblacion].filter(Boolean).join(', '))}</span>
       ${c.pedidos.length ? `<div class="last"><span class="meta">Últimos pedidos</span>${c.pedidos.map(p => `<div><span>Nº ${esc(p.numero)} · ${esc(p.fecha)} · ${p.lineas} líneas · ${esc(p.total)} · ${esc(p.estado)}</span><button type="button" class="button button-small" data-repetir="${p.id}">Repetir</button></div>`).join('')}</div>` : ''}
       <button type="button" class="button-link" id="tf-quitar-cli">Cambiar de cliente</button></div>`;

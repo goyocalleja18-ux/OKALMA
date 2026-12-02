@@ -122,3 +122,52 @@
 .demo-bar .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:8px}
 .demo-bar a{color:#8A3200;font-weight:700}
 .demo-bar code{background:#fff;padding:1px 6px;border-radius:3px;font-size:.85rem}
+
+/* ---------- Particulares / Empresas ---------- */
+.b2b-ribbon .rb-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.b2b-ribbon .rb-actions a{color:var(--white);border:1px solid rgba(255,255,255,.55);border-radius:var(--r);padding:4px 10px;font-size:.84rem;font-weight:600}
+.b2b-ribbon .rb-actions a:hover{background:rgba(255,255,255,.12)}
+body.b2b .woocommerce-MyAccount-navigation .is-active a{background:var(--blue);border-color:var(--blue)}
+/* Recuadro de acceso */
+.acceso-dlg{border:0;border-top:5px solid var(--blue);border-radius:6px;padding:30px 30px 24px;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.acceso-dlg::backdrop{background:rgba(20,22,25,.72)}
+.acceso-dlg h2{font-size:1.8rem;text-transform:uppercase;margin:4px 0 6px}
+.acceso-dlg .eyebrow{color:var(--blue)}
+.dlg-sub{color:var(--muted);margin:0 0 18px}
+.dlg-x{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.8rem;line-height:1;color:var(--muted);cursor:pointer}
+.dlg-alt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem}
+.dlg-alt .link-sec{color:var(--muted)}
+.acceso-form{display:grid;gap:14px}
+.acceso-form .form-msg{color:#8a1f1f;margin:0}
+.acceso-row{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:.9rem}
+.acceso-row a{color:var(--blue)}
+/* Franja de empresas en la portada */
+.b2b-band{background:var(--blue);color:var(--white)}
+.b2b-band-in{display:flex;justify-content:space-between;align-items:center;gap:16px 28px;flex-wrap:wrap;padding-block:26px}
+.b2b-band b{display:block;font-family:var(--f-display);font-size:1.7rem;text-transform:uppercase}
+.b2b-band span{opacity:.9}
+.b2b-band-act{display:flex;gap:10px;flex-wrap:wrap}
+.b2b-band .btn-blue{background:var(--white)!important;color:var(--blue)!important}
+.b2b-band .btn-ghost-d{border-color:rgba(255,255,255,.6);color:var(--white)}
+/* Página /empresas/ */
+.b2b-hero{background:var(--ink);color:var(--on-dark)}
+.b2b-hero-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:start}
+.b2b-hero h1{font-size:clamp(2.2rem,5vw,3.6rem);text-transform:uppercase;line-height:1;margin:8px 0 14px;color:var(--white)}
+.b2b-hero .eyebrow{color:var(--blue-on-dark)}
+.b2b-hero .sub{color:var(--on-dark-muted);max-width:60ch}
+.b2b-ventajas{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+.b2b-ventajas li{display:flex;gap:12px;align-items:flex-start}
+.b2b-ventajas .ico{width:28px;height:28px;color:var(--blue-on-dark);flex:none;margin-top:2px}
+.b2b-ventajas b{display:block;color:var(--white);font-family:var(--f-display);font-size:1.15rem;text-transform:uppercase;letter-spacing:.02em}
+.b2b-ventajas span{color:var(--on-dark-muted);font-size:.93rem}
+.b2b-login{background:var(--white);color:var(--text);border-top:5px solid var(--blue);border-radius:4px;padding:26px}
+.b2b-login h2{font-size:1.7rem;text-transform:uppercase;margin:0 0 16px}
+.b2b-login-alt{font-size:.9rem;color:var(--muted);margin:16px 0 0}
+.b2b-login-alt a,.b2b-login p a{color:var(--blue)}
+.b2b-alta-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.b2b-alta h2{font-size:clamp(1.8rem,3.5vw,2.6rem);text-transform:uppercase;margin:6px 0 10px}
+.b2b-alta .eyebrow{color:var(--blue)}
+.b2b-pasos{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.b2b-pasos li{display:flex;gap:12px;align-items:center}
+.b2b-pasos b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:var(--white);flex:none}
+@media (max-width:900px){.b2b-hero-in,.b2b-alta-in{grid-template-columns:1fr}.b2b-ventajas{grid-template-columns:1fr}}

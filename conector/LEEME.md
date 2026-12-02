@@ -6,7 +6,10 @@ Programa pequeño que se instala en **un ordenador de la tienda** que vea el ser
 1. **Artículos y stock** → los lee de SQL Pyme y los manda a la web. La web solo vende lo que tiene stock.
 2. **Alquiler** → manda el parque de máquinas y qué unidades están fuera. La web no deja reservar
    fechas sin máquina libre, ni días cerrados, y avisa al cliente el día antes de devolver.
-3. **Pedidos** → recoge los pedidos nuevos de la web (y los tomados por teléfono) y los deja en la
+3. **Clientes de empresa, albaranes y facturas** → tarifa, descuentos, riesgo y forma de pago de cada
+   cliente de empresa, y sus documentos (con el PDF original si SQL Pyme lo guarda en una carpeta).
+   Es lo que ve cada empresa en su **Área de empresa** de la web.
+4. **Pedidos** → recoge los pedidos nuevos de la web (y los tomados por teléfono) y los deja en la
    carpeta `pedidos_web` (un `.json` y un `.csv` por pedido) para pasarlos a SQL Pyme.
 
 **Nunca escribe en SQL Pyme**: abre la base de datos en modo solo lectura.
@@ -41,7 +44,9 @@ La contraseña de la base de datos se escribe **solo** en `config.ini` de este o
 |---|---|
 | articulos.csv | ref; nombre; precio_neto (sin IVA); stock; familia (1-17 o código); marca; unidad; caja; ean |
 | maquinas.csv | ref; nombre; unidades; precio_dia (sin IVA); fianza |
-| ocupacion.csv | ref; desde; hasta; cliente; email; documento (los tres últimos, opcionales) |
+| ocupacion.csv | ref; desde; hasta; cliente; email; documento; codigo (cliente) — los cuatro últimos, opcionales |
+| clientes.csv | codigo; nif; nombre; email; telefono; tarifa; forma_pago; vencimientos; riesgo_concedido; riesgo_dispuesto; bloqueado; dto_1 … dto_17; dto_otras (descuento % por familia de la web) |
+| documentos.csv | tipo (Albarán/Factura); numero; cliente; fecha; vencimiento; obra; base; total; estado; y si se quieren líneas: ref; articulo; cantidad; precio; importe (una fila por línea) |
 
 Separador `;`, decimales con coma, fechas `dd/mm/aaaa`, codificación Windows (la que usa Excel).
 

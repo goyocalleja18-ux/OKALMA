@@ -1,0 +1,9 @@
+tipo;numero;cliente;fecha;vencimiento;obra;base;total;estado;ref;articulo;cantidad;precio;importe
+Albarán;AL-26/04871;004217;26/11/2026;;Obra Rubí centro;177,12;214,32;Entregado;TOR-2105;Tornillo hexagonal DIN 933 M10 × 40;400;0,12;48,0
+Albarán;AL-26/04871;004217;26/11/2026;;Obra Rubí centro;177,12;214,32;Entregado;FIJ-1110;Anclaje químico resina viniléster 300 ml;12;10,76;129,12
+Albarán;AL-26/04802;004217;20/11/2026;;Almacén propio;411,96;498,47;Entregado;SEG-9001;Bota de seguridad S3 SRC impermeable;6;49,3;295,8
+Albarán;AL-26/04802;004217;20/11/2026;;Almacén propio;411,96;498,47;Entregado;SEG-9105;Guante de nitrilo con recubrimiento;48;2,42;116,16
+Factura;FV-26/02101;004217;30/11/2026;29/01/2027;Noviembre 2026;2932,40;3548,20;Pendiente;;;;;
+Factura;FV-26/01944;004217;31/10/2026;30/12/2026;Octubre 2026;2463,68;2981,05;Giro pendiente;;;;;
+Factura;FV-26/01620;004217;30/08/2026;29/10/2026;Agosto 2026;3398,96;4112,74;Pagada;;;;;
+Factura;FV-26/02088;005120;27/11/2026;27/12/2026;Noviembre 2026;702,48;850,00;Pendiente;;;;;

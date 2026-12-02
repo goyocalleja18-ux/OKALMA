@@ -26,8 +26,9 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 <div class="topbar">
 	<div class="wrap topbar-in">
 		<div class="mode-tabs">
-			<a class="mode-tab is-on" href="<?php echo esc_url( $home ); ?>"><span class="mt-k">Particulares</span><span class="mt-s">Tienda abierta · precios con IVA</span></a>
-			<a class="mode-tab" data-mode="b2b" href="<?php echo esc_url( $home . '#empresas' ); ?>"><span class="mt-k">Empresas y Profesionales</span><span class="mt-s">Pedidos, seguimiento y cuenta</span></a>
+			<?php $b2b = okalma_modo_empresa(); ?>
+			<a class="mode-tab<?php echo $b2b ? '' : ' is-on'; ?>" data-mode="b2c" href="<?php echo esc_url( $home ); ?>"<?php echo $b2b ? '' : ' aria-current="page"'; ?>><span class="mt-k">Particulares</span><span class="mt-s">Compra sin cuenta · precios con IVA</span></a>
+			<a class="mode-tab<?php echo $b2b ? ' is-on' : ''; ?>" data-mode="b2b" href="<?php echo esc_url( okalma_url_empresas() ); ?>"<?php echo okalma_es_empresa() ? '' : ' data-acceso'; ?><?php echo $b2b ? ' aria-current="page"' : ''; ?>><span class="mt-k">Empresas y Profesionales</span><span class="mt-s"><?php echo okalma_es_empresa() ? 'Tu área · precios de tarifa' : 'Accede con tu cuenta de empresa'; ?></span></a>
 		</div>
 		<div class="topbar-info">
 			<a class="tb-item tb-track" href="<?php echo esc_url( okalma_tracking_url() ); ?>"><?php echo okalma_icon( 'truck' ); ?>¿Dónde está mi pedido?</a>
@@ -47,7 +48,7 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 			<button class="nav-cats" id="btn-mega" aria-expanded="false" aria-controls="mega"><?php echo okalma_icon( 'menu' ); ?>Categorías</button>
 			<a href="<?php echo esc_url( $home ); ?>">Inicio</a>
 			<a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : $home ); ?>">Tienda</a>
-			<a href="<?php echo esc_url( $home . '#empresas' ); ?>">Empresas</a>
+			<a href="<?php echo esc_url( okalma_url_empresas() ); ?>"<?php echo okalma_es_empresa() ? '' : ' data-acceso'; ?>>Empresas</a>
 			<a href="<?php echo esc_url( $home . '#alquiler' ); ?>">Alquiler</a>
 			<a href="<?php echo esc_url( $home . '#comprar' ); ?>">Cofan</a>
 			<a href="<?php echo esc_url( $home . '#servicios' ); ?>">Servicios</a>
@@ -55,7 +56,7 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 		</nav>
 		<div class="hdr-actions">
 			<a class="hdr-btn hdr-track" href="<?php echo esc_url( okalma_tracking_url() ); ?>"><?php echo okalma_icon( 'truck' ); ?><span class="lbl">Mi pedido</span></a>
-			<a class="hdr-btn" id="btn-account" href="<?php echo esc_url( $cuenta ); ?>"><?php echo okalma_icon( 'user' ); ?><span class="lbl">Mi cuenta</span></a>
+			<a class="hdr-btn" id="btn-account" href="<?php echo esc_url( okalma_es_empresa() ? okalma_url_empresas() : $cuenta ); ?>"><?php echo okalma_icon( 'user' ); ?><span class="lbl"><?php echo okalma_es_empresa() ? 'Mi empresa' : 'Mi cuenta'; ?></span></a>
 			<a class="hdr-btn" id="btn-cart" href="<?php echo esc_url( function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : $home ); ?>"><?php echo okalma_icon( 'cart' ); ?><span class="lbl">Cesta</span><b class="cart-count" id="cart-count"><?php echo (int) $cart; ?></b></a>
 			<button class="hdr-btn hdr-burger" id="btn-burger" aria-expanded="false" aria-controls="mainnav"><?php echo okalma_icon( 'menu' ); ?><span class="sr">Abrir menú</span></button>
 		</div>
@@ -73,4 +74,15 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 			</div>
 		</div>
 	</div>
+	<?php if ( okalma_es_empresa() ) : $cli = Okalma_Empresas::cliente(); ?>
+		<div class="b2b-ribbon"><div class="wrap">
+			<b>Área Empresas</b><span><?php echo esc_html( $cli->nombre ); ?></span><span class="sep">·</span><span><?php echo esc_html( ( $cli->datos['tarifa'] ?? 'Tu tarifa' ) . ' · precios sin IVA' ); ?></span>
+			<span class="rb-actions">
+				<a href="<?php echo esc_url( wc_get_account_endpoint_url( 'panel-empresa' ) ); ?>">Panel de empresa</a>
+				<a href="<?php echo esc_url( wc_get_account_endpoint_url( 'pedido-rapido' ) ); ?>">Pedido rápido</a>
+				<a href="<?php echo esc_url( wc_get_account_endpoint_url( 'facturas' ) ); ?>">Facturas</a>
+				<a href="<?php echo esc_url( wc_logout_url( home_url( '/' ) ) ); ?>">Salir</a>
+			</span>
+		</div></div>
+	<?php endif; ?>
 </header>

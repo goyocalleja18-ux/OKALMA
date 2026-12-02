@@ -7,6 +7,7 @@ SQL Pyme directamente (base de datos Firebird) necesita además el paquete fdb y
 
 Uso:
     python okalma_conector.py                 # sincroniza todo
+    python okalma_conector.py clientes documentos   # clientes de empresa, albaranes y facturas
     python okalma_conector.py articulos       # solo artículos y stock
     python okalma_conector.py alquiler        # solo parque y ocupación del alquiler
     python okalma_conector.py pedidos         # solo recoger pedidos de la web
@@ -44,7 +45,7 @@ class Web:
         req = urllib.request.Request(self.url + ruta, data=cuerpo, method=metodo, headers={
             "X-Okalma-Key": self.clave,
             "Content-Type": "application/json",
-            "User-Agent": "okalma-conector/0.2",
+            "User-Agent": "okalma-conector/0.3",
         })
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -57,6 +58,13 @@ class Web:
 
     def get(self, ruta):
         return self._req("GET", ruta)
+
+    def subir_pdf(self, tipo, numero, contenido):
+        from urllib.parse import urlencode
+        req = urllib.request.Request(f"{self.url}/documentos/pdf?{urlencode({'tipo': tipo, 'numero': numero})}", data=contenido, method="POST",
+                                     headers={"X-Okalma-Key": self.clave, "Content-Type": "application/pdf", "User-Agent": "okalma-conector/0.3"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.loads(r.read().decode("utf-8"))
 
     def post(self, ruta, datos):
         if self.prueba:
@@ -89,6 +97,10 @@ class OrigenCSV:
         with open(ruta, newline="", encoding=self.codificacion) as f:
             return [{k.strip().lower(): (v or "").strip() for k, v in fila.items() if k} for fila in csv.DictReader(f, delimiter=self.sep)]
 
+    def leer(self, nombre):
+        """Lee el CSV configurado para «nombre» (articulos, maquinas, ocupacion, clientes, documentos)."""
+        return self.filas(nombre)
+
     def articulos(self):
         return self.filas("articulos")
 
@@ -119,6 +131,9 @@ class OrigenSQL:
             cur.execute(sql)
             cols = [c[0].lower() for c in cur.description]
             return [{c: ("" if v is None else str(v).strip()) for c, v in zip(cols, fila)} for fila in cur.fetchall()]
+
+    def leer(self, nombre):
+        return self._consulta(self.cfg.get(f"consulta_{nombre}", f"{nombre}.sql"))
 
     def articulos(self):
         return self._consulta(self.cfg.get("consulta_articulos", "articulos.sql"))
@@ -178,6 +193,9 @@ class OrigenFirebird:
 
     def _fichero(self, clave, defecto):
         return self.consulta((self.carpeta / self.cfg.get(clave, defecto)).read_text(encoding="utf-8"))
+
+    def leer(self, nombre):
+        return self._fichero(f"consulta_{nombre}", f"{nombre}.sql")
 
     def articulos(self):
         return self._fichero("consulta_articulos", "articulos.sql")
@@ -300,12 +318,76 @@ def sync_alquiler(web, origen):
         if o.get("ref") and desde and hasta:
             fila = {"ref": o["ref"], "desde": desde, "hasta": hasta}
             # Opcional: con el cliente y su correo la web envía el recordatorio de devolución.
-            for extra in ("cliente", "email", "documento"):
+            for extra in ("cliente", "email", "documento", "codigo"):
                 if o.get(extra):
                     fila[extra] = o[extra]
             ocupacion.append(fila)
     r = web.post("/alquiler", {"maquinas": maquinas, "ocupacion": ocupacion})
     log.info("Alquiler: %d máquinas, %d ocupaciones · respuesta: %s", len(maquinas), len(ocupacion), resumen(r))
+
+
+def sync_clientes(web, origen):
+    """Clientes de empresa: tarifa, descuentos por familia, riesgo y forma de pago (para su área de empresa)."""
+    clientes = []
+    for c in origen.leer("clientes"):
+        if not c.get("codigo") or not c.get("nombre"):
+            continue
+        descuentos = {}
+        # Columnas dto_1 … dto_17 (familias de la web) y dto_otras (resto), en %.
+        for k, v in c.items():
+            if k.startswith("dto_") and numero(v) is not None:
+                descuentos[k[4:]] = numero(v)
+        clientes.append({
+            "codigo": c["codigo"], "nif": c.get("nif", ""), "nombre": c["nombre"], "email": c.get("email", ""),
+            "telefono": c.get("telefono", ""), "tarifa": c.get("tarifa", ""), "descuentos": descuentos,
+            "forma_pago": c.get("forma_pago", ""), "vencimientos": c.get("vencimientos", ""),
+            "riesgo_concedido": numero(c.get("riesgo_concedido"), 0), "riesgo_dispuesto": numero(c.get("riesgo_dispuesto"), 0),
+            "bloqueado": str(c.get("bloqueado", "")).lower() in ("1", "s", "si", "sí", "true", "x"),
+        })
+    for i in range(0, len(clientes), LOTE):
+        web.post("/clientes", {"clientes": clientes[i:i + LOTE]})
+    log.info("Clientes de empresa: %d", len(clientes))
+
+
+def sync_documentos(web, origen, carpeta_pdf, prueba):
+    """Albaranes y facturas de los clientes (cabecera y líneas) y, si hay carpeta de PDF, sus PDF originales."""
+    docs = {}
+    for fila in origen.leer("documentos"):
+        tipo = fila.get("tipo", "").lower().replace("á", "a")
+        tipo = "factura" if tipo.startswith("fac") else "albaran" if tipo.startswith("alb") else ""
+        fecha_doc = fecha(fila.get("fecha", ""))
+        if not tipo or not fila.get("numero") or not fila.get("cliente") or not fecha_doc:
+            continue
+        d = docs.setdefault((tipo, fila["numero"]), {
+            "tipo": tipo, "numero": fila["numero"], "cliente": fila["cliente"], "fecha": fecha_doc,
+            "vencimiento": fecha(fila.get("vencimiento", "")) or None, "obra": fila.get("obra", ""),
+            "base": numero(fila.get("base"), 0), "total": numero(fila.get("total"), 0), "estado": fila.get("estado", ""), "lineas": [],
+        })
+        # Una fila por línea del documento (si la consulta trae líneas): ref, articulo, cantidad, precio, importe.
+        if fila.get("ref") or fila.get("articulo"):
+            d["lineas"].append({"ref": fila.get("ref", ""), "nombre": fila.get("articulo", ""), "cantidad": numero(fila.get("cantidad"), 0),
+                                "precio": numero(fila.get("precio"), 0), "importe": numero(fila.get("importe"), 0)})
+    lista = list(docs.values())
+    for d in lista:
+        if not d["lineas"]:
+            del d["lineas"]
+    for i in range(0, len(lista), 200):
+        web.post("/documentos", {"documentos": lista[i:i + 200]})
+    log.info("Albaranes y facturas: %d", len(lista))
+
+    if not carpeta_pdf:
+        return
+    carpeta = (BASE / carpeta_pdf).resolve()
+    if not carpeta.is_dir() or prueba:
+        return
+    subidos = 0
+    for p in web.get("/documentos/pdf/pendientes"):
+        # El PDF se busca por su número, cambiando «/» por «-»: FV-26/01944 -> FV-26-01944.pdf
+        ruta = carpeta / (p["numero"].replace("/", "-").replace("\\", "-") + ".pdf")
+        if ruta.exists():
+            web.subir_pdf(p["tipo"], p["numero"], ruta.read_bytes())
+            subidos += 1
+    log.info("PDF subidos: %d", subidos)
 
 
 def recoger_pedidos(web, carpeta, prueba):
@@ -333,9 +415,17 @@ def recoger_pedidos(web, carpeta, prueba):
 
 # ---------------------------------------------------------------- arranque
 
+def _seccion(cfg, nombre):
+    return nombre if cfg.has_section(nombre) else "origen"
+
+
+def _tipo(cfg, nombre):
+    return cfg[_seccion(cfg, nombre)].get("tipo", "csv")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Conector SQL Pyme <-> web OKALMA")
-    ap.add_argument("tareas", nargs="*", choices=["articulos", "alquiler", "pedidos"], help="por defecto, todas")
+    ap.add_argument("tareas", nargs="*", choices=["articulos", "alquiler", "clientes", "documentos", "pedidos"], help="por defecto, todas")
     ap.add_argument("--config", default=str(BASE / "config.ini"))
     ap.add_argument("--prueba", action="store_true", help="no envía nada a la web")
     ap.add_argument("--explorar", action="store_true", help="guarda la estructura de la base de datos de SQL Pyme (sin datos)")
@@ -379,7 +469,7 @@ def main():
         sys.exit(0 if hechos else 1)
 
     familias = {k.lower(): v for k, v in cfg["familias"].items()} if cfg.has_section("familias") else {}
-    tareas = args.tareas or ["articulos", "alquiler", "pedidos"]
+    tareas = args.tareas or ["articulos", "alquiler", "clientes", "documentos", "pedidos"]
 
     fallos = 0
     for tarea in tareas:
@@ -388,6 +478,16 @@ def main():
                 sync_articulos(web, abrir_origen("origen_articulos"), familias)
             elif tarea == "alquiler":
                 sync_alquiler(web, abrir_origen("origen_alquiler"))
+            elif tarea == "clientes":
+                if not cfg.has_option(_seccion(cfg, "origen_clientes"), "clientes") and _tipo(cfg, "origen_clientes") == "csv":
+                    log.info("clientes: sin fichero configurado, se omite")
+                    continue
+                sync_clientes(web, abrir_origen("origen_clientes"))
+            elif tarea == "documentos":
+                if not cfg.has_option(_seccion(cfg, "origen_clientes"), "documentos") and _tipo(cfg, "origen_clientes") == "csv":
+                    log.info("documentos: sin fichero configurado, se omite")
+                    continue
+                sync_documentos(web, abrir_origen("origen_clientes"), cfg.get("documentos", "carpeta_pdf", fallback=""), args.prueba)
             elif tarea == "pedidos":
                 recoger_pedidos(web, cfg.get("pedidos", "carpeta", fallback="pedidos_web"), args.prueba)
         except Exception as e:  # una tarea fallida no impide las demás

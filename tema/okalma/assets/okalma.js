@@ -146,7 +146,9 @@
       const done = $('.js-done', form);
       if (done) {
         $('.js-fields', form).hidden = true; done.hidden = false;
-        const txt = form.dataset.tipo === 'lista'
+        const txt = form.dataset.tipo === 'alta'
+          ? 'Hemos recibido tu solicitud. La revisamos y te llegará un correo para crear tu contraseña y entrar en tu área de empresa.'
+          : form.dataset.tipo === 'lista'
           ? 'Tenemos tu lista. La pasamos a pedido y te confirmamos precio y entrega. Cuando esté, te llegará el número de pedido para seguirlo.'
           : 'Lo tiene ya el equipo del mostrador de Rubí. Te contestamos lo antes posible en horario de tienda. Si es urgente, llama al 93 164 86 03.';
         done.innerHTML = `<div class="done">${icon(ICO.check)}<h3>Recibido · ${esc(data.numero)}</h3><p>${txt}</p></div>`;
@@ -279,6 +281,15 @@
     if ((el = c('[data-focus-assist]'))) { setTimeout(() => $('#assist-q') && $('#assist-q').focus({ preventScroll: true }), RM ? 0 : 450); }
     if (!c('#mega') && !c('#btn-mega') && $('#mega') && !$('#mega').hidden) { $('#mega').hidden = true; $('#btn-mega').setAttribute('aria-expanded', 'false'); }
   });
+  /* Recuadro de acceso de empresa: se abre desde la pestaña «Empresas y profesionales» y los botones con data-acceso. */
+  const dlg = $('#acceso-empresa');
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-acceso]');
+    if (a && dlg && typeof dlg.showModal === 'function') { e.preventDefault(); dlg.showModal(); const u = $('input[name=usuario]', dlg); if (u) u.focus(); return; }
+    if (dlg && dlg.open && e.target.closest('[data-cerrar]')) { dlg.close(); return; }
+    if (dlg && dlg.open && e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close(); }
+  });
+
   document.addEventListener('submit', async e => {
     const f = e.target;
     if (f.id === 'assist-form') { e.preventDefault(); ask($('#assist-q').value); return; }

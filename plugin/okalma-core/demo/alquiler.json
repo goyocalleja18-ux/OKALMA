@@ -47,7 +47,10 @@
   {
    "ref": "ALQ-DEM16",
    "desde": -2,
-   "hasta": 1
+   "hasta": 1,
+   "cliente": "Reformas Vallès SL",
+   "codigo": "004217",
+   "documento": "AL-26/05012"
   },
   {
    "ref": "ALQ-HIDRO",
@@ -78,6 +81,14 @@
    "ref": "ALQ-GEN55",
    "desde": 10,
    "hasta": 11
+  },
+  {
+   "ref": "ALQ-HORM160",
+   "desde": -1,
+   "hasta": 4,
+   "cliente": "Reformas Vallès SL",
+   "codigo": "004217",
+   "documento": "AL-26/05020"
   }
  ]
 }

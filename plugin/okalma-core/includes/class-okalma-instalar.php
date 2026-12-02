@@ -72,6 +72,7 @@ class Okalma_Instalar {
 		Okalma_Envios::crear_zonas( true );
 		okalma_create_familias();
 		Okalma_Seguimiento::create_page();
+		Okalma_Area_Empresa::create_page();
 		flush_rewrite_rules( false );
 		return true;
 	}

@@ -1,0 +1,3 @@
+codigo;nif;nombre;email;telefono;tarifa;forma_pago;vencimientos;riesgo_concedido;riesgo_dispuesto;bloqueado;dto_14;dto_8;dto_4;dto_10;dto_9;dto_5;dto_16;dto_3;dto_otras
+004217;B12345678;Reformas Vallès SL;obras@ejemplo.test;612345678;Tarifa B;Giro 60 días;Vencimientos días 10 y 25;12000,00;6529,25;;25;22;18;15;15;12;8;8;12
+005120;B87654321;Montajes Sant Cugat SL;laia@ejemplo.test;622333444;Tarifa A;Transferencia 30 días;;5000,00;850,00;;15;15;10;10;10;8;5;5;8
