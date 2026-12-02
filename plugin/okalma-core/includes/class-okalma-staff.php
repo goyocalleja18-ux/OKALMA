@@ -47,6 +47,10 @@ class Okalma_Staff {
 			'admin'      => admin_url(),
 			'almacen'    => admin_url( 'admin.php?page=okalma-almacen' ),
 			'telefono'   => admin_url( 'admin.php?page=okalma-telefono' ),
+			'whatsapp'   => admin_url( 'admin.php?page=okalma-whatsapp' ),
+			'preparar'   => admin_url( 'admin.php?page=okalma-almacen&preparar=' ),
+			'kiosk'      => ! empty( $_GET['pantalla'] ),
+			'tienda_wa'  => Okalma_Settings::wa_numero(),
 			'imprimir'   => admin_url( 'admin.php?page=okalma-almacen&imprimir=' ),
 			'iva'        => 0.21,
 			'portes'     => Okalma_Envios::portes(),
@@ -89,6 +93,9 @@ class Okalma_Staff {
 			'pvp'     => (float) wc_get_price_including_tax( $p ),
 			'stock'   => $p->managing_stock() ? (float) $p->get_stock_quantity() : null,
 			'unidad'  => $p->get_meta( '_okalma_unidad' ) ?: 'ud',
+			'caja'    => max( 1, (int) $p->get_meta( '_okalma_caja' ) ),
+			'foto'    => $p->get_image_id() ? (string) wp_get_attachment_image_url( $p->get_image_id(), 'thumbnail' ) : '',
+			'codigos' => Okalma_Codigos::codigos( $p ),
 		];
 	}
 
@@ -152,6 +159,7 @@ class Okalma_Staff {
 	/** Resumen de un pedido para el almacén y la pantalla de teléfono. */
 	public static function order_array( WC_Order $o ) {
 		$hechas = (array) $o->get_meta( '_okalma_preparado_lineas' );
+		$cogido = (array) $o->get_meta( '_okalma_cogido' );
 		$lineas = [];
 		foreach ( $o->get_items() as $item_id => $item ) {
 			$p        = $item->get_product();
@@ -162,6 +170,12 @@ class Okalma_Staff {
 				'cantidad' => wc_stock_amount( $item->get_quantity() ),
 				'libre'    => ! $p,
 				'hecho'    => ! empty( $hechas[ $item_id ] ),
+				'cogido'   => (float) ( $cogido[ $item_id ] ?? ( ! empty( $hechas[ $item_id ] ) ? $item->get_quantity() : 0 ) ),
+				'producto_id' => $p ? $p->get_id() : 0,
+				'caja'     => $p ? max( 1, (int) $p->get_meta( '_okalma_caja' ) ) : 1,
+				'codigos'  => $p ? Okalma_Codigos::codigos( $p ) : [],
+				'foto'     => $p && $p->get_image_id() ? (string) wp_get_attachment_image_url( $p->get_image_id(), 'thumbnail' ) : '',
+				'stock'    => $p && $p->managing_stock() ? (float) $p->get_stock_quantity() : null,
 			];
 		}
 		$recogida = Okalma_Estados::es_recogida( $o );

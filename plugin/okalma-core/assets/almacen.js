@@ -22,7 +22,7 @@
     const hechas = o.lineas.filter(l => l.hecho).length;
     const tags = [
       `<span class="ok-tag ${o.recogida ? 'recogida' : 'reparto'}">${o.recogida ? 'Recoge' : 'Reparto'}</span>`,
-      o.origen === 'telefono' ? '<span class="ok-tag tel">Teléfono</span>' : '<span class="ok-tag">Web</span>',
+      ({ telefono: '<span class="ok-tag tel">Teléfono</span>', whatsapp: '<span class="ok-tag wa">WhatsApp</span>' })[o.origen] || '<span class="ok-tag">Web</span>',
       o.notas || o.nota_cliente ? '<span class="ok-tag nota">Notas</span>' : '',
       o.entrega_fecha ? `<span class="ok-tag">Entregar ${esc(o.entrega_fecha.split('-').reverse().slice(0, 2).join('/'))}</span>` : '',
     ].join('');
@@ -37,8 +37,9 @@
       h += `<div class="ok-detail">
         ${o.lineas.map(l => `<label class="${l.hecho ? 'is-done' : ''}"><input type="checkbox" data-linea="${l.item_id}"${l.hecho ? ' checked' : ''}${o.estado === 'completed' ? ' disabled' : ''}><span><span class="cant">${esc(l.cantidad)} ×</span>${esc(l.nombre)}${l.ref ? ` <small>(${esc(l.ref)})</small>` : ''}</span></label>`).join('')}
         ${o.notas || o.nota_cliente ? `<div class="notes">${esc([o.notas, o.nota_cliente].filter(Boolean).join('\n'))}</div>` : ''}
-        ${!o.recogida && o.direccion ? `<div class="addr"><b>Entregar en:</b> ${esc(o.direccion)}</div>` : ''}
+        ${!o.recogida && o.direccion ? `<div class="addr"><b>Entregar en:</b> <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.direccion)}" target="_blank" rel="noopener">${esc(o.direccion)} (mapa)</a></div>` : ''}
         <div class="addr">${esc([o.telefono, o.pago, o.total].filter(Boolean).join(' · '))}</div>
+        ${['processing', 'preparando'].includes(o.estado) ? `<a class="button button-primary ok-prep-btn" href="${esc(C.preparar + o.id)}">Preparar con la tablet y la pistola</a>` : ''}
         <div class="ok-actions">${ACCIONES[o.estado](o).map(([to, txt, main]) => `<button type="button" class="button${main ? ' button-primary' : ''}" data-estado="${to}">${esc(txt)}</button>`).join('')}</div>
         <div class="ok-actions"><a class="button" href="${esc(C.imprimir + o.id)}" target="_blank">Imprimir hoja</a>${wa ? `<a class="button" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}<a class="button" href="${esc(o.editar)}">Ficha</a></div>
       </div>`;

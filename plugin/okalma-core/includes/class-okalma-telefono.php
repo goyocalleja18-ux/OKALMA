@@ -203,7 +203,8 @@ class Okalma_Telefono {
 		if ( $notas ) {
 			$order->update_meta_data( '_okalma_notas_llamada', $notas );
 		}
-		$order->update_meta_data( '_okalma_origen', 'telefono' );
+		$origen = ( $d['origen'] ?? '' ) === 'whatsapp' ? 'whatsapp' : 'telefono';
+		$order->update_meta_data( '_okalma_origen', $origen );
 		$order->update_meta_data( '_okalma_tomado_por', wp_get_current_user()->display_name );
 		$order->calculate_totals();
 		$order->save();
@@ -212,9 +213,9 @@ class Okalma_Telefono {
 		if ( ! $avisar ) {
 			add_filter( 'woocommerce_email_enabled_customer_processing_order', '__return_false', 99 );
 		}
-		$order->update_status( 'processing', 'Pedido tomado por teléfono por ' . wp_get_current_user()->display_name . '.' );
+		$order->update_status( 'processing', ( $origen === 'whatsapp' ? 'Pedido de WhatsApp pasado a la web por ' : 'Pedido tomado por teléfono por ' ) . wp_get_current_user()->display_name . '.' );
 		if ( $notas ) {
-			$order->add_order_note( "Notas de la llamada:\n" . $notas );
+			$order->add_order_note( ( $origen === 'whatsapp' ? "Mensaje de WhatsApp:\n" : "Notas de la llamada:\n" ) . $notas );
 		}
 
 		return [

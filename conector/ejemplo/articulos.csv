@@ -1,5 +1,5 @@
 ref;nombre;precio_neto;stock;familia;marca;unidad;caja;ean
-FIJ-1052;Taco basculante metálico para pladur M5 · hasta 25 kg;0,58;640;8;Fischer;ud;50;8401000007919
+FIJ-1052;Taco basculante metálico para pladur M5 · hasta 25 kg;0,58;640;8;Fischer;ud;50;
 FIJ-1031;Taco autoperforante para placa de yeso con tornillo;0,21;1850;8;Fischer;ud;100;8401000015838
 ACT-3108;Broca multimaterial Ø 8 × 120 mm;4,30;86;4;Heller;ud;10;8401000023757
 EPO-7718;Taladro percutor 18 V · 2 baterías 5,0 Ah + cargador;198,00;6;16;Makita;ud;1;8401000031676
@@ -15,7 +15,7 @@ SEG-9001;Bota de seguridad S3 SRC impermeable · puntera composite;58,00;34;10;Pe
 SEG-9020;Chaqueta softshell alta visibilidad EN ISO 20471 clase 2;31,50;40;10;OKALMA Selección;ud;10;8401000110866
 SEG-9024;Parka impermeable alta visibilidad EN 343 · forro desmontable;46,00;22;10;OKALMA Selección;ud;10;8401000118785
 SEG-9030;Pantalón multibolsillos reforzado con rodilleras;27,90;38;10;OKALMA Selección;ud;10;8401000126704
-SEG-9105;Guante de nitrilo con recubrimiento en palma EN 388;2,85;480;10;OKALMA Selección;par;12;8401000134623
+SEG-9105;Guante de nitrilo con recubrimiento en palma EN 388;2,85;480;10;OKALMA Selección;par;12;
 SEG-9110;Gafas de protección EN 166 · antivaho;5,90;120;10;Pegaso;ud;10;8401000142542
 SEG-9114;Orejeras de protección auditiva SNR 31 dB;16,40;44;10;OKALMA Selección;ud;10;8401000150461
 SEG-9118;Mascarilla FFP2 NR con válvula;1,95;600;10;OKALMA Selección;ud;20;8401000158380
@@ -50,7 +50,7 @@ PQA-4210;Pintura plástica mate blanca interior · 15 L;48,00;20;5;OKALMA Selecció
 PQA-4230;Rodillo antigota 22 cm con mango;8,90;40;5;OKALMA Selección;ud;6;8401000388031
 PQA-4251;Cinta de carrocero 48 mm × 45 m;4,30;130;5;OKALMA Selección;ud;24;8401000395950
 PQA-4262;Masilla de reparación lista al uso · 1 kg;7,20;35;5;Sika;ud;12;8401000403869
-PQA-4300;Silicona neutra transparente 300 ml;5,40;90;5;Sika;ud;12;8401000411788
+PQA-4300;Silicona neutra transparente 300 ml;5,40;90;5;Sika;ud;12;
 ASV-0010;Surtido de tacos y tornillos para bricolaje · 60 piezas;7,90;45;15;Fischer;blíster;10;8401000419707
 ASV-0022;Ganchos y escarpias surtidas · 24 piezas;3,20;60;15;OKALMA Selección;blíster;10;8401000427626
 OFI-9901;Rotulador permanente punta biselada;9,60;30;17;OKALMA Selección;caja 12 ud;10;8401000435545

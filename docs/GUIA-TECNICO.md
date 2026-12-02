@@ -81,6 +81,32 @@ Recibido → En preparación → Preparado / Listo para recoger → En reparto �
 - Correos automáticos al cliente: **Recibido** (con número y botón «Ver por dónde va»),
   **Preparado / Listo para recoger**, **En reparto**, **Entregado** (con enlace a reseña de Google).
 
+### Pedidos que llegan por WhatsApp (OKALMA → Pedido de WhatsApp)
+
+El cliente sigue escribiendo como siempre. En la tablet:
+
+1. Copiar el mensaje en WhatsApp (o varios mensajes seguidos) y **pegarlo**. La web saca artículos y
+   cantidades («10 tacos del 8», «silicona x6», «2 cajas de…», «media docena…»), reconoce al cliente por el
+   nombre o teléfono que WhatsApp pone al copiar y entiende «para mañana» o «a la obra».
+2. Revisar: verde = encontrado, amarillo = revisar, rojo = no sé qué es (se prepara leyendo el texto).
+3. **Crear y preparar yo ahora** (una sola persona) o **Crear y dejar para el almacén** (lo prepara otro).
+
+El mensaje original queda guardado en el pedido y se ve al prepararlo.
+
+### Preparar con la tablet y la pistola de códigos de barras
+
+- Almacén → abrir el pedido → **Preparar con la tablet y la pistola** (pantalla completa).
+- Cada lectura suma 1 a su línea (o una caja entera si el pedido va en cajas). Pitido y verde si está bien; rojo
+  si el artículo no es de ese pedido o ya hay de sobra.
+- **Artículo sin código**: al leer un código que la web no conoce, pregunta qué artículo de la lista es y lo
+  guarda. La lista de códigos añadidos sale en Ajustes y conexión (descargable) para pasarlos a SQL Pyme.
+- **Foto**: el botón 📷 de cada línea abre la cámara de la tablet y la foto pasa a la tienda.
+- Al terminar: «Listo para recoger» / «Preparado para el reparto» y un botón que abre WhatsApp con el aviso
+  al cliente ya escrito.
+- La pistola tiene que estar en **modo teclado** (HID), que es lo normal, y terminar cada lectura con **Intro**
+  (también lo normal). Con una tablet: pistola Bluetooth, o USB con adaptador OTG. Probar en la caja «¿Sin pistola?
+  Escribe el código»: si al leer aparece el número, funciona.
+
 ### Dónde lo ve el cliente
 
 - En cualquier página: «¿Dónde está mi pedido?» (barra superior, botón «Mi pedido» y pie).

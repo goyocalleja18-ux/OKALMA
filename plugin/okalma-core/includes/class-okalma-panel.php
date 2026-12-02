@@ -15,7 +15,7 @@ class Okalma_Panel {
 	const PARENT     = 'okalma-resumen';
 	const ALQUILERES = 'okalma-alquileres';
 	/** Orden de las pantallas dentro del menú OKALMA. */
-	const ORDEN = [ 'okalma-resumen', 'okalma-telefono', 'okalma-almacen', 'okalma-alquileres', 'edit.php?post_type=okalma_consulta', 'okalma' ];
+	const ORDEN = [ 'okalma-resumen', 'okalma-whatsapp', 'okalma-telefono', 'okalma-almacen', 'okalma-alquileres', 'edit.php?post_type=okalma_consulta', 'okalma' ];
 
 	public static function init() {
 		add_action( 'admin_menu', [ __CLASS__, 'menu' ], 12 );
@@ -67,7 +67,8 @@ class Okalma_Panel {
 		if ( ! $o ) {
 			return;
 		}
-		$origen = $o->get_meta( '_okalma_origen' ) === 'telefono' ? 'Por teléfono' . ( $o->get_meta( '_okalma_tomado_por' ) ? ' (lo tomó ' . $o->get_meta( '_okalma_tomado_por' ) . ')' : '' ) : 'Web';
+		$via    = $o->get_meta( '_okalma_origen' );
+		$origen = in_array( $via, [ 'telefono', 'whatsapp' ], true ) ? ( $via === 'whatsapp' ? 'Por WhatsApp' : 'Por teléfono' ) . ( $o->get_meta( '_okalma_tomado_por' ) ? ' (lo pasó ' . $o->get_meta( '_okalma_tomado_por' ) . ')' : '' ) : 'Web';
 		$fecha  = $o->get_meta( '_okalma_fecha_entrega' );
 		$notas  = $o->get_meta( '_okalma_notas_llamada' );
 		?>
@@ -199,6 +200,7 @@ class Okalma_Panel {
 			<div class="ok-top">
 				<h1>Resumen del día <small><?php echo esc_html( wp_date( 'l j \d\e F' ) ); ?></small></h1>
 				<div class="ok-quick">
+					<a class="button button-primary ok-wa-btn" href="<?php echo esc_url( admin_url( 'admin.php?page=okalma-whatsapp' ) ); ?>">+ Pedido de WhatsApp</a>
 					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=okalma-telefono' ) ); ?>">+ Pedido por teléfono</a>
 					<a class="button" href="<?php echo esc_url( $alm ); ?>">Almacén</a>
 					<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . self::ALQUILERES ) ); ?>">Alquileres</a>
@@ -228,7 +230,7 @@ class Okalma_Panel {
 								<tr>
 									<td><a href="<?php echo esc_url( $o->get_edit_order_url() ); ?>"><b><?php echo esc_html( $o->get_order_number() ); ?></b></a><small><?php echo esc_html( $o->get_date_created() ? 'hace ' . human_time_diff( $o->get_date_created()->getTimestamp() ) : '' ); ?></small></td>
 									<td><?php echo esc_html( $o->get_billing_company() ?: $o->get_formatted_billing_full_name() ); ?></td>
-									<td><?php echo $o->get_meta( '_okalma_origen' ) === 'telefono' ? '<span class="ok-tag tel">Teléfono</span>' : '<span class="ok-tag">Web</span>'; ?></td>
+									<td><?php echo [ 'telefono' => '<span class="ok-tag tel">Teléfono</span>', 'whatsapp' => '<span class="ok-tag wa">WhatsApp</span>' ][ $o->get_meta( '_okalma_origen' ) ] ?? '<span class="ok-tag">Web</span>'; ?></td>
 									<td><?php echo Okalma_Estados::es_recogida( $o ) ? 'Recoge' : 'Reparto'; ?></td>
 									<td class="r"><?php echo wp_kses_post( wc_price( $o->get_total() ) ); ?></td>
 									<td><span class="ok-st st-<?php echo esc_attr( $o->get_status() ); ?>"><?php echo esc_html( wc_get_order_status_name( $o->get_status() ) ); ?></span></td>

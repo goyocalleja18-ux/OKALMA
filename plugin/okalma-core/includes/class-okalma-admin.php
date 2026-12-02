@@ -216,6 +216,16 @@ class Okalma_Admin {
 				<?php endif; ?>
 			</form>
 
+			<h2 style="margin-top:28px" id="codigos">Códigos de barras añadidos en la tablet</h2>
+			<?php $cods = (array) get_option( 'okalma_codigos_nuevos', [] ); ?>
+			<p>Cuando en el almacén se pasa la pistola por un artículo sin código, se dice qué artículo es y la web lo recuerda. <b><?php echo count( $cods ); ?></b> código<?php echo count( $cods ) === 1 ? '' : 's'; ?> añadido<?php echo count( $cods ) === 1 ? '' : 's'; ?> hasta ahora. Conviene pasarlos también a SQL Pyme (ficha del artículo → código de barras).</p>
+			<?php if ( $cods ) : ?>
+				<table class="widefat striped" style="max-width:820px"><thead><tr><th>Referencia</th><th>Artículo</th><th>Código</th><th>Fecha</th><th>Por</th></tr></thead><tbody>
+				<?php foreach ( array_slice( array_reverse( $cods ), 0, 10 ) as $l ) : ?><tr><td><?php echo esc_html( $l['ref'] ); ?></td><td><?php echo esc_html( $l['nombre'] ); ?></td><td><code><?php echo esc_html( $l['codigo'] ); ?></code></td><td><?php echo esc_html( $l['fecha'] ); ?></td><td><?php echo esc_html( $l['por'] ); ?></td></tr><?php endforeach; ?>
+				</tbody></table>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:10px"><?php wp_nonce_field( 'okalma_codigos_csv' ); ?><input type="hidden" name="action" value="okalma_codigos_csv"><?php submit_button( 'Descargar la lista completa (Excel / CSV)', 'secondary', 'submit', false ); ?></form>
+			<?php endif; ?>
+
 			<h2 style="margin-top:28px" id="correos">Correos: comprobar que llegan</h2>
 			<?php
 			$res = get_transient( 'okalma_correo_res_' . get_current_user_id() );

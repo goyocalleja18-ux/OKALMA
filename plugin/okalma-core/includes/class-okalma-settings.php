@@ -14,7 +14,7 @@ class Okalma_Settings {
 			'okalma_whatsapp'        => '34695681627',
 			'okalma_envio_gratis_desde' => 100,
 			'okalma_envio_portes'    => 8,
-			'okalma_festivos'        => "2026-12-08\n2026-12-25\n2027-01-01\n2027-01-06",
+			'okalma_festivos'        => '', // los pone la tienda en Ajustes cuando los tenga
 			'okalma_resena_url'      => 'https://search.google.com/local/writereview?placeid=ChIJtX-YoX6RpBIR1mevzYaXpHo',
 			'okalma_api_key_hash'    => '',
 			'okalma_sync_log'        => [],

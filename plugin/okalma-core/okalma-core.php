@@ -35,6 +35,8 @@ require_once OKALMA_DIR . '/includes/class-okalma-area-empresa.php';
 require_once OKALMA_DIR . '/includes/class-okalma-instalar.php';
 require_once OKALMA_DIR . '/includes/class-okalma-admin.php';
 require_once OKALMA_DIR . '/includes/class-okalma-seguridad.php';
+require_once OKALMA_DIR . '/includes/class-okalma-whatsapp.php';
+require_once OKALMA_DIR . '/includes/class-okalma-codigos.php';
 require_once OKALMA_DIR . '/includes/class-okalma-productos.php';
 
 register_activation_hook( __FILE__, 'okalma_activate' );
@@ -66,6 +68,8 @@ add_action( 'plugins_loaded', function () {
 	}
 	Okalma_Seguridad::init();
 	Okalma_Productos::init();
+	Okalma_Whatsapp::init();
+	Okalma_Codigos::init();
 	Okalma_Sync::init();
 	Okalma_Alquiler::init();
 	Okalma_Estados::init();

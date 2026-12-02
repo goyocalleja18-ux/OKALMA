@@ -157,3 +157,89 @@ html.wp-toolbar:has(body.okalma-kiosk){padding-top:0}
 .okalma-caja .ok-notas{background:#FCEFD9;border-left:4px solid #93570A;padding:8px 10px}
 .okalma-caja .ok-quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 @media (max-width:900px){.okalma-caja .ok-caja-grid{grid-template-columns:1fr}}
+
+/* Etiqueta WhatsApp y botón de preparar */
+.ok-tag.wa{background:#D9FBE5;color:#0B5A2A}
+.ok-wa-btn{background:#25D366!important;border-color:#1EB457!important;color:#0B2A17!important;font-weight:700!important}
+.ok-prep-btn{display:block!important;text-align:center;margin:10px 0 4px!important;min-height:44px!important;line-height:42px!important;font-size:15px!important;background:var(--k-orange)!important;border-color:var(--k-orange)!important;color:var(--k-ink)!important;font-weight:700!important}
+
+/* Pedido de WhatsApp */
+.ok-wa textarea#wa-texto{width:100%;font-size:16px;line-height:1.5;padding:10px 12px}
+.ok-wa .ok-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ok-wa .ok-actions .ok-go{width:auto;flex:1;min-width:220px}
+.ok-wa-pegar.is-hecho textarea{min-height:0;height:72px;color:var(--k-muted)}
+.ok-go2{width:100%;min-height:46px!important;font-size:15px!important;font-weight:600!important;margin-top:8px!important}
+#wa-otro{margin-top:10px}
+.wa-lineas{display:grid;gap:8px}
+.wa-l{border:1px solid var(--k-line);border-left:5px solid var(--k-ok);border-radius:4px;padding:10px 12px;display:grid;gap:6px}
+.wa-l.is-dudoso{border-left-color:#E8A317;background:#FFFBF0}
+.wa-l.is-sin{border-left-color:#B42318;background:#FFF5F4}
+.wa-orig{font-size:13px;color:var(--k-muted);font-style:italic}
+.wa-est{font-style:normal;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-right:8px;color:var(--k-ok)}
+.is-dudoso .wa-est{color:#93570A}.is-sin .wa-est{color:#B42318}
+.wa-main{display:flex;align-items:center;gap:12px}
+.wa-main > div{flex:1;display:grid;gap:2px}
+.wa-main b{font-size:15px}
+.wa-main small{color:var(--k-muted);font-family:monospace}
+.wa-main img{border-radius:3px;object-fit:cover}
+.wa-cant{display:grid;gap:2px;font-size:11px;font-weight:600;color:var(--k-muted)}
+.wa-cant input{width:84px!important;font-size:18px;text-align:right;min-height:40px}
+.wa-x{font-size:18px;color:#B42318!important;text-decoration:none}
+.wa-alt{display:flex;gap:6px;flex-wrap:wrap}
+.wa-alt:empty{display:none}
+.wa-t-dudoso{color:#93570A;font-weight:600}.wa-t-sin{color:#B42318;font-weight:600}
+.wa-ign ul{margin:6px 0 0 18px;list-style:disc;color:var(--k-muted)}
+
+/* Preparar con la pistola */
+.ok-prep{max-width:1100px;margin:0 auto}
+.prep-head{position:sticky;top:0;z-index:5;background:#F0F0F1;padding:10px 0}
+.prep-head h1{font-size:26px}
+.prep-scan{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--k-ok);font-size:14px}
+.prep-scan .dot{width:12px;height:12px;border-radius:50%;background:var(--k-ok);box-shadow:0 0 0 4px rgba(28,122,59,.18);animation:pp-pulse 1.6s infinite}
+@keyframes pp-pulse{50%{box-shadow:0 0 0 8px rgba(28,122,59,.05)}}
+.prep-aviso{min-height:0;border-radius:4px;font-size:20px;font-weight:700;transition:background .15s}
+.prep-aviso.is-ok{background:#1C7A3B;color:#fff;padding:14px 18px;margin-bottom:10px}
+.prep-aviso.is-mal{background:#B42318;color:#fff;padding:14px 18px;margin-bottom:10px}
+.prep-prog{position:relative;height:30px;background:#E2E4E8;border-radius:4px;overflow:hidden;margin:4px 0 12px}
+.prep-prog i{position:absolute;inset:0 auto 0 0;background:var(--k-ok);transition:width .25s}
+.prep-prog span{position:relative;display:block;text-align:center;line-height:30px;font-weight:700;color:#141619;mix-blend-mode:multiply}
+.prep-notas{white-space:pre-wrap;background:#FFFBEA;border:1px dashed #C9A227;border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:14px;max-height:160px;overflow:auto}
+.prep-lineas{display:grid;gap:10px}
+.pl{display:grid;grid-template-columns:64px 1fr auto auto;align-items:center;gap:14px;background:#fff;border:2px solid var(--k-line);border-radius:6px;padding:10px 12px;transition:border-color .2s,background .2s}
+.pl img,.pl-foto{width:64px;height:64px;border-radius:4px;object-fit:cover}
+.pl-foto{border:2px dashed var(--k-line);background:#FAFAFB;display:grid;place-items:center;font-size:22px;cursor:pointer;line-height:1;padding:0}
+.pl-foto small{display:block;font-size:10px;color:var(--k-muted)}
+.pl-foto.vacio{color:var(--k-muted);cursor:default}
+.pl-txt{display:grid;gap:3px}
+.pl-txt b{font-size:18px;line-height:1.25}
+.pl-txt small{color:var(--k-muted);font-size:13px}
+.pl-cnt{display:flex;align-items:center;gap:8px}
+.pl-cnt span{font-size:20px;min-width:84px;text-align:center}
+.pl-cnt b{font-size:28px}
+.pl-cnt button,.pl-ok{min-width:52px;min-height:52px;border:1px solid var(--k-line);border-radius:6px;background:#fff;font-size:24px;font-weight:700;cursor:pointer}
+.pl-ok{font-size:15px;padding:0 12px;background:#F2F3F5}
+.pl.is-part{border-color:#E8A317}
+.pl.is-done{border-color:var(--k-ok);background:#EEF8F1}
+.pl.is-done .pl-txt b{color:#3d4a40}
+.pl.is-done .pl-ok{background:var(--k-ok);border-color:var(--k-ok);color:#fff;font-size:22px}
+.pl.is-libre{border-style:dashed}
+.pl.is-last{box-shadow:0 0 0 4px rgba(255,90,0,.35)}
+.prep-manual{display:flex;gap:8px;margin:14px 0}
+.prep-manual input{flex:1;min-height:44px;font-size:16px}
+.prep-fin{position:sticky;bottom:0;background:#F0F0F1;padding:12px 0 16px}
+.fin-go{width:100%;min-height:64px!important;font-size:20px!important;font-weight:700!important;background:var(--k-ok)!important;border-color:var(--k-ok)!important}
+.fin-go.is-faltan{background:#5A616B!important;border-color:#5A616B!important}
+.fin-ok{background:#EEF8F1;border:2px solid var(--k-ok);border-radius:6px;padding:14px 16px}
+.fin-ok b{font-size:20px;color:var(--k-ok)}
+.fin-ok .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fin-ok .button{min-height:48px;line-height:46px;font-size:16px}
+.fin-wa{background:#25D366!important;border-color:#1EB457!important;color:#0B2A17!important;font-weight:700!important}
+.prep-dlg{border:0;border-radius:8px;padding:22px;max-width:560px;width:calc(100% - 32px)}
+.prep-dlg::backdrop{background:rgba(20,22,25,.55)}
+.prep-dlg h2{margin:0 0 6px;font-size:20px}
+.dlg-opc{display:grid;gap:8px;margin:14px 0}
+.dlg-opc .button{display:grid;text-align:left;padding:10px 12px;min-height:52px;height:auto;white-space:normal;line-height:1.3}
+.dlg-opc small{color:var(--k-muted)}
+@media (max-width:700px){.pl{grid-template-columns:52px 1fr;}.pl img,.pl-foto{width:52px;height:52px}.pl-cnt,.pl-ok{grid-column:2}.pl-cnt{justify-content:flex-start}.prep-scan{margin-left:0}}
+.okalma-staff [hidden]{display:none!important}
+.pl-cnt span small{display:block;font-size:11px;color:var(--k-muted);font-weight:600}
