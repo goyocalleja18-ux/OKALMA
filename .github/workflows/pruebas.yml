@@ -73,6 +73,9 @@ jobs:
       - name: "Prueba 3: pedido por teléfono → almacén → seguimiento del cliente"
         run: php dev/seed-cliente.php && node tests/e2e.js
 
+      - name: "Prueba 3b: área de empresa (acceso, panel, facturas, pedido rápido, tarifa, alta)"
+        run: node tests/empresa.js
+
       - name: "Prueba 4: envíos y portes"
         run: node tests/envios.js
 
@@ -99,7 +102,7 @@ jobs:
           (cd tema && zip -qr ../paquetes/okalma-tema.zip okalma)
           mkdir -p /tmp/c/okalma-conector && cp -r conector/okalma_conector.py conector/config.ejemplo.ini conector/LEEME.md conector/sql conector/ejemplo /tmp/c/okalma-conector/
           (cd /tmp/c && zip -qr "$GITHUB_WORKSPACE/paquetes/okalma-conector.zip" okalma-conector)
-          cp docs/GUIA-TECNICO.md docs/PREGUNTAS-SQLPYME.md paquetes/
+          cp docs/*.md paquetes/
 
       - uses: actions/upload-artifact@v4
         with:

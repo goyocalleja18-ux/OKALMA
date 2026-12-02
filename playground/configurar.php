@@ -24,6 +24,8 @@ if ( ! $cliente ) {
 	$c->set_billing_postcode( '08191' ); $c->set_billing_city( 'Rubí' ); $c->set_billing_state( 'B' ); $c->set_billing_country( 'ES' );
 	$c->save();
 }
+update_user_meta( $cliente, 'billing_nif', 'B12345678' );
+update_user_meta( $cliente, 'okalma_codigo', '004217' ); // cuenta de empresa: tarifa, albaranes, facturas y alquileres de ejemplo
 
 // Pedidos de ejemplo en cada estado (sin enviar correos).
 add_filter( 'okalma_avisar_cliente', '__return_false' );

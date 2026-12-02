@@ -50,7 +50,7 @@ estados de pedido y la tarea diaria de avisos (08:30).
 
 ## 3. Conector con SQL Pyme (ordenador de la tienda)
 
-Ver `LEEME.md` dentro del conector. Resumen:
+Ver `LEEME.md` dentro del conector y `PUBLICAR.md` (dominio, hosting y Google). Resumen:
 
 1. Python 3 en un PC que vea el servidor `WIN-2CIVAO0JFOM` (por ejemplo OFI3).
 2. `config.ini` con la URL de la web y la clave del paso 2.5.
@@ -98,6 +98,31 @@ Recibido → En preparación → Preparado / Listo para recoger → En reparto �
 - Los importes se cambian en OKALMA → Ajustes y conexión y se actualizan solos en WooCommerce.
 - Zonas creadas: «Península» (47 provincias: recogida, envío a domicilio, envío gratis) y
   «Baleares, Canarias, Ceuta y Melilla (solo recogida)».
+
+### Particulares y empresas
+
+La web tiene dos partes, con las pestañas de arriba:
+
+- **Particulares** (la web normal): compran sin cuenta, con precios con IVA, y siguen su pedido con el
+  número y su correo o teléfono. La cuenta es opcional.
+- **Empresas y profesionales**: la pestaña abre un recuadro para entrar con la cuenta de empresa. Dentro
+  tienen su **Área de empresa** (Mi cuenta):
+  - **Panel de empresa**: cliente y nº de cliente, tarifa, riesgo disponible, forma de pago, facturas
+    pendientes, pedidos en curso con «Ver por dónde va» y máquinas que tienen alquiladas.
+  - **Pedido rápido**: referencias y unidades, o pegar varias líneas de su hoja de pedido.
+  - **Mis pedidos**, **Albaranes**, **Facturas** (copia imprimible y PDF original si el conector lo sube)
+    y **Alquileres**.
+  - En toda la tienda ven **sus precios de tarifa sin IVA** y pueden pagar **a cuenta** (no aparece si la
+    cuenta está bloqueada o si el pedido pasa del riesgo disponible).
+- Página **/empresas/**: qué incluye, formas de pedir (lista en foto, teléfono) y **solicitud de alta**.
+
+**Dar de alta una empresa**: la solicitud llega al Mostrador Exprés como «Alta de empresa». Botón
+**Crear cuenta de empresa** → se crea la cuenta, al cliente le llega un correo para poner su contraseña y
+se abre su ficha para poner el **código de cliente de SQL Pyme**. También se puede hacer a mano en
+Usuarios → ficha del cliente → «Código de cliente en SQL Pyme». Ese código es lo que une la cuenta con su
+tarifa, riesgo, albaranes, facturas y alquileres (los envía el conector: tareas `clientes` y `documentos`).
+
+Por teléfono: si el cliente es de empresa, la pantalla lo indica y el pedido se crea con su tarifa.
 
 ### Panel del personal — menú OKALMA
 

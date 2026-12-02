@@ -15,7 +15,8 @@ se haga ahí es real ni se guarda, y no se envía ningún correo.
 | Quién | Usuario | Contraseña | Qué ve |
 |---|---|---|---|
 | Personal de tienda | `mostrador` | `okalma` | Panel: Resumen del día, Pedido por teléfono, Almacén, Alquileres, Mostrador Exprés |
-| Cliente de empresa | `reformas` | `cliente-prueba` | Mi cuenta → Mis pedidos → «Ver por dónde va» |
+| Empresa | `reformas` | `cliente-prueba` | Pestaña «Empresas y profesionales» → Área de empresa: panel con tarifa y riesgo, pedido rápido, pedidos, albaranes, facturas y alquileres |
+| Particular | — | — | Compra y sigue su pedido sin cuenta |
 
 Arriba de la web hay una franja con estos usuarios y los enlaces a «Mi cuenta» y al «Panel del personal».
 
@@ -26,7 +27,7 @@ Arriba de la web hay una franja con estos usuarios y los enlaces a «Mi cuenta»
 | `plugin/okalma-core/` | Plugin con toda la lógica: pedidos, almacén, seguimiento, alquiler, envíos, conexión con SQL Pyme |
 | `tema/okalma/` | Diseño de la web |
 | `conector/` | Programa para el ordenador de la tienda que lee SQL Pyme y lo manda a la web (solo lectura) |
-| `docs/` | `GUIA-TECNICO.md` (instalación y uso diario) y `PREGUNTAS-SQLPYME.md` (lo que hay que pedir a Distrito K) |
+| `docs/` | `PUBLICAR.md` (dominio, hosting y Google), `GUIA-TECNICO.md` (instalación y uso diario) y `PREGUNTAS-SQLPYME.md` (lo que hay que pedir a Distrito K) |
 | `prototipo/` | Primer diseño en un solo HTML (para enseñar a clientes sin servidor) |
 | `dev/` | Scripts para montar una web de pruebas desde cero |
 | `tests/` | Pruebas automáticas |
@@ -42,8 +43,10 @@ Cada cambio que se sube a GitHub monta un WordPress limpio y comprueba la web
 2. **Conector**: sincroniza los CSV de ejemplo con el conector real.
 3. **Pedido por teléfono → almacén → seguimiento**: el cliente ve cada estado con su número y correo,
    y con el botón «Ver por dónde va» de Mis pedidos.
-4. **Envíos**: 8 € por debajo de 100 €, gratis desde 100 €, islas solo recogida.
-5. **Recordatorios de alquiler**: se envían una vez y no se repiten.
+4. **Área de empresa**: acceso desde la pestaña, panel, facturas, albaranes, alquileres, pedido rápido,
+   precios de tarifa sin IVA, pago a cuenta y solicitud de alta.
+5. **Envíos**: 8 € por debajo de 100 €, gratis desde 100 €, islas solo recogida.
+6. **Recordatorios de alquiler**: se envían una vez y no se repiten.
 
 Al terminar deja descargables las **capturas de pantalla** y los **paquetes para el técnico**
 (`okalma-core.zip`, `okalma-tema.zip`, `okalma-conector.zip` y la guía).

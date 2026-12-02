@@ -11,4 +11,5 @@ $c->set_billing_email( 'obras@ejemplo.test' ); $c->set_billing_address_1( 'C/ In
 $c->set_billing_postcode( '08191' ); $c->set_billing_city( 'Rubí' ); $c->set_billing_state( 'B' ); $c->set_billing_country( 'ES' );
 $c->save();
 update_user_meta( $id, 'billing_nif', 'B12345678' );
+update_user_meta( $id, 'okalma_codigo', '004217' ); // cliente de empresa en SQL Pyme (datos de ejemplo del conector)
 echo "cliente $id\n";

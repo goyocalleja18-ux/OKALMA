@@ -5,7 +5,7 @@
  * - El formulario de acceso de «Mi cuenta» entra directamente: dentro de Playground el de WooCommerce
  *   no funciona por cómo guarda las cookies el navegador (en un servidor normal sí funciona).
  */
-add_filter( 'okalma_demo_aviso', fn() => 'Personal: <code>mostrador</code> / <code>okalma</code> · Cliente de empresa: <code>reformas</code> / <code>cliente-prueba</code> · <a href="' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '">Mi cuenta</a>' );
+add_filter( 'okalma_demo_aviso', fn() => 'Personal: <code>mostrador</code> / <code>okalma</code> · Empresa: <code>reformas</code> / <code>cliente-prueba</code> · <a href="' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '">Mi cuenta</a>' );
 add_action( 'init', function () {
 	if ( is_user_logged_in() || empty( $_POST['login'] ) || empty( $_POST['username'] ) ) {
 		return;
