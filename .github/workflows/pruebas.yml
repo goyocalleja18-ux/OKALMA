@@ -51,6 +51,7 @@ jobs:
           ! find plugin tema dev tests -name '*.php' -print0 | xargs -0 -n1 php -l 2>&1 | grep -q 'Parse error'
           for f in plugin/okalma-core/assets/*.js tema/okalma/assets/*.js tests/*.js; do node --check "$f"; done
           python -m py_compile conector/okalma_conector.py
+          python playground/generar.py --comprobar
 
       - name: Montar WordPress + WooCommerce + OKALMA
         run: ./dev/montar.sh
