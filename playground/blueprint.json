@@ -1,8 +1,8 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
   "meta": {
-    "title": "OKALMA · web de prueba",
-    "description": "Tienda OKALMA con datos de ejemplo: pedido por teléfono, almacén, seguimiento, alquiler y envíos.",
+    "title": "OKALMA · web de demostración",
+    "description": "Tienda OKALMA con datos de ejemplo: panel del personal, pedido por teléfono, almacén, seguimiento, alquiler y envíos.",
     "author": "OKALMA",
     "categories": [
       "WooCommerce"
@@ -16,12 +16,8 @@
   "features": {
     "networking": true
   },
-  "login": true,
+  "login": false,
   "steps": [
-    {
-      "step": "setSiteLanguage",
-      "language": "es_ES"
-    },
     {
       "step": "installPlugin",
       "pluginData": {
@@ -59,8 +55,17 @@
       }
     },
     {
+      "step": "setSiteLanguage",
+      "language": "es_ES"
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/okalma-demo.php",
+      "data": "<?php\n/**\n * Solo para la web de demostración (WordPress Playground). No se instala en okalma.es.\n * - Muestra en la franja de arriba los usuarios de prueba.\n * - El formulario de acceso de «Mi cuenta» entra directamente: dentro de Playground el de WooCommerce\n *   no funciona por cómo guarda las cookies el navegador (en un servidor normal sí funciona).\n */\nadd_filter( 'okalma_demo_aviso', fn() => 'Personal: <code>mostrador</code> / <code>okalma</code> · Cliente de empresa: <code>reformas</code> / <code>cliente-prueba</code> · <a href=\"' . esc_url( wc_get_page_permalink( 'myaccount' ) ) . '\">Mi cuenta</a>' );\nadd_action( 'init', function () {\n\tif ( is_user_logged_in() || empty( $_POST['login'] ) || empty( $_POST['username'] ) ) {\n\t\treturn;\n\t}\n\t$u = wp_signon( [ 'user_login' => sanitize_user( wp_unslash( $_POST['username'] ) ), 'user_password' => (string) wp_unslash( $_POST['password'] ?? '' ), 'remember' => true ] );\n\tif ( ! is_wp_error( $u ) ) {\n\t\twp_safe_redirect( user_can( $u, 'edit_shop_orders' ) ? admin_url( 'admin.php?page=okalma-resumen' ) : wc_get_page_permalink( 'myaccount' ) );\n\t\texit;\n\t}\n}, 5 );\n"
+    },
+    {
       "step": "runPHP",
-      "code": "<?php\n// WordPress Playground: deja la tienda lista con los datos de ejemplo y un cliente de empresa de prueba.\nrequire '/wordpress/wp-load.php';\nWC_Install::install();\nOkalma_Instalar::woocommerce();\nOkalma_Demo::cargar();\nif ( ! username_exists( 'reformas' ) ) {\n\t$id = wc_create_new_customer( 'obras@ejemplo.test', 'reformas', 'cliente-prueba' );\n\tif ( ! is_wp_error( $id ) ) {\n\t\t$c = new WC_Customer( $id );\n\t\t$c->set_billing_first_name( 'Jordi' ); $c->set_billing_last_name( 'Puig' ); $c->set_billing_company( 'Reformas Vallès SL' );\n\t\t$c->set_billing_phone( '612345678' ); $c->set_billing_email( 'obras@ejemplo.test' ); $c->set_billing_address_1( 'C/ Industria, 14' );\n\t\t$c->set_billing_postcode( '08191' ); $c->set_billing_city( 'Rubí' ); $c->set_billing_state( 'B' ); $c->set_billing_country( 'ES' );\n\t\t$c->save();\n\t}\n}\nupdate_option( 'blogname', 'OKALMA Ferretería' );\nupdate_option( 'blogdescription', 'Venta y alquiler de maquinaria · Rubí' );\nflush_rewrite_rules( false );\n"
+      "code": "<?php\n// WordPress Playground: tienda lista con datos de ejemplo, un usuario del personal, un cliente de empresa,\n// pedidos en cada estado y reservas de alquiler de la web, para ver el panel con movimiento.\nrequire '/wordpress/wp-load.php';\nWC_Install::install();\nOkalma_Instalar::woocommerce();\nOkalma_Demo::cargar();\nupdate_option( 'blogname', 'OKALMA Ferretería' );\nupdate_option( 'blogdescription', 'Venta y alquiler de maquinaria · Rubí' );\nupdate_option( 'okalma_email_mostrador', 'mostrador@ejemplo.test' ); // en la demo no se manda nada a la tienda real\n\n// Personal de tienda (rol «Gestor de la tienda»): ve el menú OKALMA, pedidos y productos.\nif ( ! username_exists( 'mostrador' ) ) {\n\twp_insert_user( [ 'user_login' => 'mostrador', 'user_pass' => 'okalma', 'user_email' => 'mostrador@ejemplo.test', 'display_name' => 'Mostrador', 'first_name' => 'Mostrador', 'role' => 'shop_manager' ] );\n}\n// Cliente de empresa.\n$cliente = username_exists( 'reformas' );\nif ( ! $cliente ) {\n\t$cliente = wc_create_new_customer( 'obras@ejemplo.test', 'reformas', 'cliente-prueba' );\n\t$c = new WC_Customer( $cliente );\n\t$c->set_first_name( 'Jordi' ); $c->set_last_name( 'Puig' );\n\t$c->set_billing_first_name( 'Jordi' ); $c->set_billing_last_name( 'Puig' ); $c->set_billing_company( 'Reformas Vallès SL' );\n\t$c->set_billing_phone( '612345678' ); $c->set_billing_email( 'obras@ejemplo.test' ); $c->set_billing_address_1( 'C/ Industria, 14' );\n\t$c->set_billing_postcode( '08191' ); $c->set_billing_city( 'Rubí' ); $c->set_billing_state( 'B' ); $c->set_billing_country( 'ES' );\n\t$c->save();\n}\n\n// Pedidos de ejemplo en cada estado (sin enviar correos).\nadd_filter( 'okalma_avisar_cliente', '__return_false' );\nadd_filter( 'woocommerce_email_enabled_customer_processing_order', '__return_false' );\nadd_filter( 'woocommerce_email_enabled_new_order', '__return_false' );\n$pedido = function ( $cliente_id, $nombre, $empresa, $email, $tel, $lineas, $recoge, $estados, $origen, $notas = '' ) {\n\t$o = wc_create_order( [ 'customer_id' => $cliente_id ] );\n\tforeach ( $lineas as $sku => $q ) {\n\t\t$id = wc_get_product_id_by_sku( $sku );\n\t\tif ( $id ) { $o->add_product( wc_get_product( $id ), $q ); }\n\t}\n\t$o->set_address( [ 'first_name' => $nombre, 'company' => $empresa, 'email' => $email, 'phone' => $tel, 'address_1' => 'Pol. Ind. Can Rosés, nave 7', 'postcode' => '08191', 'city' => 'Rubí', 'state' => 'B', 'country' => 'ES' ], 'billing' );\n\t$s = new WC_Order_Item_Shipping();\n\t$s->set_method_id( $recoge ? 'local_pickup' : 'free_shipping' );\n\t$s->set_method_title( $recoge ? 'Recogida en tienda (gratis)' : 'Envío gratis' );\n\t$o->add_item( $s );\n\t$o->set_payment_method_title( $origen === 'telefono' ? 'A cuenta del cliente' : 'Pago en tienda al recoger' );\n\t$o->update_meta_data( '_okalma_origen', $origen );\n\tif ( $notas ) { $o->update_meta_data( '_okalma_notas_llamada', $notas ); $o->update_meta_data( '_okalma_tomado_por', 'Mostrador' ); }\n\t$o->calculate_totals();\n\t$o->save();\n\tforeach ( $estados as $e ) { $o->update_status( $e ); }\n};\n$pedido( $cliente, 'Jordi', 'Reformas Vallès SL', 'obras@ejemplo.test', '612345678', [ 'TOR-2241' => 400, 'ACT-3215' => 2, 'EPO-7722' => 1 ], false, [ 'processing', 'preparando', 'preparado', 'en-reparto' ], 'telefono', 'Entregar en la obra de C/ Major, 12. Preguntar por Marc. Antes de las 12.' );\n$pedido( $cliente, 'Jordi', 'Reformas Vallès SL', 'obras@ejemplo.test', '612345678', [ 'FIJ-1110' => 6, 'ACT-3120' => 4 ], true, [ 'processing', 'preparando', 'preparado', 'completed' ], 'web' );\n$pedido( 0, 'Laura', 'Pinturas Terrassa SL', 'laura@ejemplo.test', '633444555', [ 'PQA-4210' => 3, 'PQA-4230' => 4, 'PQA-4251' => 10 ], false, [ 'processing' ], 'web' );\n$pedido( 0, 'Pere', 'Electricitat Vallès', 'pere@ejemplo.test', '644555666', [ 'ELE-7130' => 2, 'ELE-7101' => 20 ], true, [ 'processing', 'preparando' ], 'telefono', 'Viene a recoger su hijo por la tarde.' );\n$pedido( 0, 'Anna', '', 'anna@ejemplo.test', '655666777', [ 'SEG-9001' => 1, 'SEG-9105' => 6 ], true, [ 'processing', 'preparando', 'preparado' ], 'web' );\n\n// Reservas de alquiler hechas en la web y una consulta del Mostrador Exprés.\n$laborable = function ( $desde, $n ) {\n\t$d = $desde;\n\twhile ( $n > 0 ) { $d = gmdate( 'Y-m-d', strtotime( \"$d +1 day UTC\" ) ); if ( ! Okalma_Alquiler::is_closed( $d ) ) { $n--; } }\n\treturn $d;\n};\n$hoy = current_time( 'Y-m-d' );\nforeach ( [\n\t[ 'tipo' => 'reserva', 'maquina' => 'ALQ-GEN55', 'desde' => $laborable( $hoy, 2 ), 'hasta' => $laborable( $hoy, 3 ), 'nombre' => 'Marc Soler', 'contacto' => 'marc@ejemplo.test' ],\n\t[ 'tipo' => 'reserva', 'maquina' => 'ALQ-ROZA', 'desde' => $laborable( $hoy, 3 ), 'hasta' => $laborable( $hoy, 5 ), 'nombre' => 'Instalaciones Rubí', 'contacto' => '612000111' ],\n\t[ 'tipo' => 'pieza', 'busca' => 'Rodamiento 6204-2RS para hormigonera, 2 unidades', 'nombre' => 'Construcciones Prat', 'contacto' => '611222333', 'urgencia' => 'Hoy' ],\n] as $params ) {\n\t$req = new WP_REST_Request( 'POST', '/okalma/v1/consultas' );\n\tforeach ( $params as $k => $v ) { $req->set_param( $k, $v ); }\n\tOkalma_Consultas::post_consulta( $req );\n}\ndelete_transient( 'okalma_consultas_' . md5( $_SERVER['REMOTE_ADDR'] ?? '0' ) );\nflush_rewrite_rules( false );\n"
     },
     {
       "step": "setSiteOptions",

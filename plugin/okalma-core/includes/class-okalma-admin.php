@@ -19,7 +19,7 @@ class Okalma_Admin {
 	}
 
 	public static function menu() {
-		add_submenu_page( 'okalma-almacen', 'Ajustes y conexión', 'Ajustes y conexión', 'manage_woocommerce', self::SLUG, [ __CLASS__, 'render' ] );
+		add_submenu_page( Okalma_Panel::PARENT, 'Ajustes y conexión', 'Ajustes y conexión', 'manage_woocommerce', self::SLUG, [ __CLASS__, 'render' ] );
 	}
 
 	public static function save() {

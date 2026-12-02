@@ -30,7 +30,7 @@ class Okalma_Almacen {
 	}
 
 	public static function menu() {
-		$hook = add_submenu_page( 'okalma-almacen', 'Almacén', 'Almacén', Okalma_Staff::CAP, self::SLUG, [ __CLASS__, 'render' ] );
+		$hook = add_submenu_page( Okalma_Panel::PARENT, 'Almacén', 'Almacén', Okalma_Staff::CAP, self::SLUG, [ __CLASS__, 'render' ] );
 		add_action( 'load-' . $hook, fn() => Okalma_Staff::enqueue( 'almacen' ) );
 	}
 

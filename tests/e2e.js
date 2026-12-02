@@ -67,6 +67,17 @@ const respuesta = (page, ruta) => page.waitForResponse(r => r.request().method()
   ok(/Rodamiento/.test(await page.textContent('body')), 'hoja de preparación imprimible');
   await page.screenshot({ path: OUT + '06-hoja.png', fullPage: true });
 
+  console.log('Panel del personal');
+  await page.goto(B + '/wp-admin/admin.php?page=okalma-resumen');
+  ok(/Resumen del día/.test(await page.textContent('h1')) && (await page.locator('.ok-kpi').count()) === 5, 'Resumen del día con los pedidos por estado');
+  ok(await page.locator(`.ok-table a:has-text("${num}")`).count() >= 1, 'el pedido aparece en «Últimos pedidos»');
+  await page.screenshot({ path: OUT + '06b-resumen.png', fullPage: true });
+  await page.goto(B + '/wp-admin/admin.php?page=okalma-alquileres');
+  ok((await page.locator('.ok-cal tbody tr').count()) === 6, 'Alquileres: calendario de las 6 máquinas');
+  await page.screenshot({ path: OUT + '06c-alquileres.png', fullPage: true });
+  await page.goto(B + '/wp-admin/admin.php?page=wc-orders&action=edit&id=' + num);
+  ok(await page.locator('#okalma_pedido .trk-steps, #okalma_pedido li').count() > 0, 'ficha del pedido con la caja OKALMA y su seguimiento');
+
   console.log('Seguimiento del cliente (sin cuenta)');
   const pub = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await sinAutoLogin(pub);

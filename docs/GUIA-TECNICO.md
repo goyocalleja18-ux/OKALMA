@@ -99,6 +99,27 @@ Recibido → En preparación → Preparado / Listo para recoger → En reparto �
 - Zonas creadas: «Península» (47 provincias: recogida, envío a domicilio, envío gratis) y
   «Baleares, Canarias, Ceuta y Melilla (solo recogida)».
 
+### Panel del personal — menú OKALMA
+
+Al entrar, el personal de tienda (rol «Gestor de la tienda») va directo a **Resumen del día** y solo ve
+lo que usa: OKALMA, pedidos de WooCommerce, productos y clientes.
+
+| Pantalla | Para qué |
+|---|---|
+| **Resumen del día** | Pedidos por estado (nuevos, en preparación, preparados, en reparto, entregados hoy), últimos pedidos, alquiler de hoy (reservas por confirmar, vencidos, salen y vuelven hoy), consultas nuevas y estado de la conexión con SQL Pyme. Se actualiza solo cada 2 minutos. |
+| **Pedido por teléfono** | Tomar un pedido mientras se habla con el cliente. |
+| **Almacén** | Tablero para preparar y mover los pedidos de estado. |
+| **Alquileres** | Disponibilidad de cada máquina en las próximas dos semanas (en colores), reservas de la web para **Confirmar** (avisa al cliente por correo) o **Anular** (libera la máquina), máquinas fuera con su devolución y las vencidas, y próximas salidas. |
+| **Mostrador Exprés** | Consultas, fotos de listas y reservas que llegan desde la web. |
+| **Ajustes y conexión** | Solo administración: correo, WhatsApp, envíos, festivos, clave del conector. |
+
+En la ficha de cada pedido (WooCommerce → Pedidos) hay una caja **OKALMA** con la vía (web o teléfono),
+las notas de la llamada, la entrega, los pasos con fecha y hora, y los botones «Imprimir hoja» y
+«Ver lo que ve el cliente».
+
+Reservas de alquiler de la web: quedan apartadas 48 horas. Al confirmarlas siguen contando hasta su
+fecha; cuando ya estén metidas en SQL Pyme se pulsa «Ya está en SQL Pyme» para que no cuenten dos veces.
+
 ### Pedido por teléfono — OKALMA → Pedido por teléfono
 
 1. **Cliente**: buscar por nombre, empresa, teléfono, correo o NIF. Salen sus últimos pedidos con

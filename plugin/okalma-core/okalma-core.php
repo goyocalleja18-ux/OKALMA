@@ -29,6 +29,7 @@ require_once OKALMA_DIR . '/includes/class-okalma-avisos.php';
 require_once OKALMA_DIR . '/includes/class-okalma-consultas.php';
 require_once OKALMA_DIR . '/includes/class-okalma-envios.php';
 require_once OKALMA_DIR . '/includes/class-okalma-demo.php';
+require_once OKALMA_DIR . '/includes/class-okalma-panel.php';
 require_once OKALMA_DIR . '/includes/class-okalma-instalar.php';
 require_once OKALMA_DIR . '/includes/class-okalma-admin.php';
 
@@ -67,6 +68,7 @@ add_action( 'plugins_loaded', function () {
 	Okalma_Avisos::init();
 	Okalma_Consultas::init();
 	Okalma_Envios::init();
+	Okalma_Panel::init();
 	// Los avisos de WooCommerce para la tienda (pedido nuevo, cancelado, fallido) llegan también al correo del mostrador.
 	foreach ( [ 'new_order', 'cancelled_order', 'failed_order' ] as $email_id ) {
 		add_filter( 'woocommerce_email_recipient_' . $email_id, function ( $to ) {

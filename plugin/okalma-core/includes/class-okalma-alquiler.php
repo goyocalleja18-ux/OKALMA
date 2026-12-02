@@ -141,10 +141,12 @@ class Okalma_Alquiler {
 		];
 	}
 
-	/** Los bloqueos de reservas hechas en la web caducan a las 48 h: para entonces ya están en SQL Pyme. */
+	/** Las reservas de la web sin confirmar caducan a las 48 h. Las confirmadas (origen «webok») cuentan hasta su fecha de devolución o hasta que se marcan como pasadas a SQL Pyme. */
 	public static function purge_holds() {
 		global $wpdb;
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE origen = %s AND creado < %s', 'web', wp_date( 'Y-m-d H:i:s', time() - 2 * DAY_IN_SECONDS ) ) );
+		// Reservas web confirmadas que ya terminaron: dejan de contar.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM ' . self::table() . ' WHERE origen = %s AND hasta < %s', 'webok', wp_date( 'Y-m-d' ) ) );
 	}
 
 	public static function hold( $ref, $desde, $hasta, $consulta_id ) {

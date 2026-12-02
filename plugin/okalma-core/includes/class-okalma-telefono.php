@@ -19,7 +19,7 @@ class Okalma_Telefono {
 	}
 
 	public static function menu() {
-		$hook = add_submenu_page( 'okalma-almacen', 'Pedido por teléfono', 'Pedido por teléfono', Okalma_Staff::CAP, self::SLUG, [ __CLASS__, 'render' ] );
+		$hook = add_submenu_page( Okalma_Panel::PARENT, 'Pedido por teléfono', 'Pedido por teléfono', Okalma_Staff::CAP, self::SLUG, [ __CLASS__, 'render' ] );
 		add_action( 'load-' . $hook, fn() => Okalma_Staff::enqueue( 'telefono' ) );
 	}
 

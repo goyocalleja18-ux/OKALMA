@@ -95,3 +95,65 @@ html.wp-toolbar:has(body.okalma-kiosk){padding-top:0}
 .is-kiosk .ok-card{padding:14px}
 .is-kiosk .ok-card .num{font-size:20px}
 .is-kiosk .ok-actions .button{min-height:44px;font-size:15px;padding:0 14px}
+
+/* ---------- Panel: Resumen del día y Alquileres ---------- */
+.okalma-panel .ok-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin:10px 0 18px}
+.okalma-panel h1{font-size:28px;font-weight:700;margin:0;padding:0}
+.okalma-panel h1 small{display:block;font-size:14px;font-weight:400;color:#50575e;margin-top:6px}
+.okalma-panel .ok-quick{display:flex;gap:8px;flex-wrap:wrap}
+.okalma-panel .ok-sub{color:#50575e;margin:4px 0 12px;max-width:80ch}
+.okalma-panel .ok-h{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#50575e;margin:18px 0 10px}
+.ok-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.ok-kpi{display:grid;gap:2px;background:#fff;border:1px solid #dcdcde;border-left:4px solid #8c8f94;border-radius:4px;padding:14px 16px;text-decoration:none;color:#1d2327}
+.ok-kpi:hover{border-color:#1d2327}
+.ok-kpi b{font-size:34px;line-height:1.05}
+.ok-kpi span{font-weight:600;font-size:14px}
+.ok-kpi small{color:#646970}
+.ok-kpi.is-new{border-left-color:#FF5A00}
+.ok-kpi.is-ok{border-left-color:#1C7A3B}
+.ok-cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.okalma-panel .ok-box{margin-bottom:16px}
+.okalma-panel .ok-box h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.ok-count{background:#f0f0f1;border-radius:999px;padding:1px 9px;font-size:13px}
+.ok-table{width:100%;border-collapse:collapse}
+.ok-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#646970;padding:6px 8px;border-bottom:1px solid #dcdcde}
+.ok-table td{padding:9px 8px;border-bottom:1px solid #f0f0f1;vertical-align:top}
+.ok-table td small,.ok-line small{display:block;color:#646970;font-size:12px}
+.ok-table .r{text-align:right}
+.ok-st{display:inline-block;padding:2px 8px;border-radius:3px;background:#f0f0f1;font-size:12px;font-weight:600;white-space:nowrap}
+.ok-st.st-processing{background:#FFE8DB;color:#8A3200}
+.ok-st.st-preparando{background:#E5F0FA;color:#0a4b78}
+.ok-st.st-preparado{background:#FCEFD9;color:#7A4A06}
+.ok-st.st-en-reparto{background:#E8E3F7;color:#3c2a7a}
+.ok-st.st-completed{background:#DFF1E5;color:#14532d}
+.ok-st.st-bad{background:#FBE3E3;color:#8a1f1f}
+.ok-st.st-warn{background:#FCEFD9;color:#7A4A06}
+.ok-alert{display:block;background:#FFE8DB;border-left:4px solid #FF5A00;padding:10px 12px;margin:0 0 10px;color:#1d2327;text-decoration:none;font-weight:600}
+.ok-alert.bad{background:#FBE3E3;border-left-color:#b32d2e}
+.ok-list{margin:0 0 8px;padding:0;list-style:none}
+.ok-list li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f1}
+.ok-line{margin:6px 0}
+.ok-none{color:#646970;font-style:italic}
+.ok-inline{display:inline-block;margin:0 4px 4px 0}
+.ok-actions-cell{white-space:nowrap}
+.ok-cal-wrap{overflow-x:auto}
+.ok-cal{border-collapse:separate;border-spacing:3px;min-width:760px}
+.ok-cal thead th{font-size:11px;font-weight:600;color:#50575e;text-align:center;padding:2px 4px}
+.ok-cal th b{font-size:14px;color:#1d2327}
+.ok-cal tbody th{text-align:left;font-size:13px;color:#1d2327;padding-right:12px;white-space:nowrap}
+.ok-cal tbody th small{display:block;font-weight:400;color:#646970}
+.ok-cal td{width:38px;height:34px;text-align:center;font-weight:700;border-radius:3px}
+.ok-cal td.libre,.ok-k.libre{background:#DFF1E5;color:#14532d}
+.ok-cal td.parte,.ok-k.parte{background:#FCEFD9;color:#7A4A06}
+.ok-cal td.nada,.ok-k.nada{background:#FBE3E3;color:#8a1f1f}
+.ok-cal td.cerr,.ok-k.cerr,.ok-cal th.cerr{background:#f0f0f1;color:#a7aaad}
+.ok-k{display:inline-block;padding:1px 8px;border-radius:3px;font-size:12px;font-weight:600;margin-right:4px}
+@media (max-width:1100px){.ok-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.ok-cols{grid-template-columns:1fr}}
+@media (max-width:600px){.ok-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Caja OKALMA en la ficha del pedido */
+.okalma-caja .ok-caja-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.okalma-caja p{margin:0 0 8px}
+.okalma-caja .ok-notas{background:#FCEFD9;border-left:4px solid #93570A;padding:8px 10px}
+.okalma-caja .ok-quick{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+@media (max-width:900px){.okalma-caja .ok-caja-grid{grid-template-columns:1fr}}

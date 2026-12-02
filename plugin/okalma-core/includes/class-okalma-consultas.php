@@ -35,7 +35,7 @@ class Okalma_Consultas {
 			'labels'          => [ 'name' => 'Mostrador Exprés', 'singular_name' => 'Consulta', 'all_items' => 'Mostrador Exprés', 'edit_item' => 'Consulta', 'search_items' => 'Buscar consultas', 'not_found' => 'No hay consultas.' ],
 			'public'          => false,
 			'show_ui'         => true,
-			'show_in_menu'    => 'okalma-almacen',
+			'show_in_menu'    => Okalma_Panel::PARENT,
 			'supports'        => [ 'title' ],
 			'capabilities'    => [ 'create_posts' => 'do_not_allow' ],
 			'map_meta_cap'    => true,
@@ -94,7 +94,9 @@ class Okalma_Consultas {
 		$post_id = wp_insert_post( [
 			'post_type'   => self::CPT,
 			'post_status' => 'private',
-			'post_title'  => ( $tipo === 'pieza' ? '' : '[' . self::TIPOS[ $tipo ] . '] ' ) . wp_trim_words( $busca, 12, '…' ),
+			'post_title'  => $reserva
+				? 'Alquiler: ' . $reserva['nombre'] . ' · ' . wp_date( 'd/m', strtotime( $reserva['desde'] ) ) . ' → ' . wp_date( 'd/m', strtotime( $reserva['hasta'] ) )
+				: ( $tipo === 'pieza' ? '' : self::TIPOS[ $tipo ] . ': ' ) . wp_trim_words( $busca, 12, '…' ),
 		], true );
 		if ( is_wp_error( $post_id ) ) {
 			return $post_id;

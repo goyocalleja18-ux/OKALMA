@@ -6,13 +6,18 @@ con disponibilidad real y envíos a la península.
 
 ## Probarla sin instalar nada
 
-**[Abrir la web de prueba en el navegador](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/goyocalleja18-ux/OKALMA/main/playground/blueprint.json)**
+**[Abrir la web de demostración en el navegador](https://playground.wordpress.net/?mode=seamless&blueprint-url=https://raw.githubusercontent.com/goyocalleja18-ux/OKALMA/main/playground/blueprint.json)**
 
-Monta en tu navegador un WordPress con WooCommerce, el plugin y el tema de este repositorio, y datos de
-ejemplo (58 artículos y 6 máquinas). Tarda 1-2 minutos en arrancar. Nada de lo que se haga ahí es real ni
-se guarda. Entra como administrador; para ver la zona de cliente: usuario `reformas`, clave `cliente-prueba`.
+Monta en tu navegador la web completa con datos de ejemplo: 58 artículos, 6 máquinas de alquiler,
+pedidos en cada estado y reservas de la web por confirmar. Tarda 1-2 minutos en arrancar. Nada de lo que
+se haga ahí es real ni se guarda, y no se envía ningún correo.
 
-> Funciona porque el repositorio es público (Playground no puede leer repositorios privados).
+| Quién | Usuario | Contraseña | Qué ve |
+|---|---|---|---|
+| Personal de tienda | `mostrador` | `okalma` | Panel: Resumen del día, Pedido por teléfono, Almacén, Alquileres, Mostrador Exprés |
+| Cliente de empresa | `reformas` | `cliente-prueba` | Mi cuenta → Mis pedidos → «Ver por dónde va» |
+
+Arriba de la web hay una franja con estos usuarios y los enlaces a «Mi cuenta» y al «Panel del personal».
 
 ## Qué hay en cada carpeta
 

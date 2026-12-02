@@ -17,7 +17,9 @@ class Okalma_Staff {
 
 	/** Menú propio «OKALMA» con las pantallas del día a día arriba del todo. */
 	public static function menu() {
-		add_menu_page( 'OKALMA', 'OKALMA', self::CAP, 'okalma-almacen', [ 'Okalma_Almacen', 'render' ], 'dashicons-store', 2 );
+		add_menu_page( 'OKALMA', 'OKALMA', self::CAP, Okalma_Panel::PARENT, [ 'Okalma_Panel', 'resumen' ], 'dashicons-store', 2 );
+		// Primera opción del menú con su propio nombre (si no, WordPress repetiría «OKALMA»).
+		add_submenu_page( Okalma_Panel::PARENT, 'Resumen del día', 'Resumen del día', self::CAP, Okalma_Panel::PARENT, [ 'Okalma_Panel', 'resumen' ] );
 	}
 
 	public static function permission() {

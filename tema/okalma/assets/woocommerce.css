@@ -117,3 +117,8 @@
 .shop-empty{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:4px;padding:26px 28px;margin:0 0 28px}
 .shop-empty h2{font-size:clamp(1.5rem,3vw,2rem);text-transform:uppercase;margin-bottom:8px}
 .shop-empty p{color:var(--muted);max-width:70ch}
+/* Franja de la web de demostración (solo con datos de ejemplo cargados) */
+.demo-bar{background:#FCEFD9;color:#3d2a06;font-size:.88rem;border-bottom:1px solid #E9C98F}
+.demo-bar .wrap{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding-block:8px}
+.demo-bar a{color:#8A3200;font-weight:700}
+.demo-bar code{background:#fff;padding:1px 6px;border-radius:3px;font-size:.85rem}

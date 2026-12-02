@@ -16,6 +16,13 @@ $familias = get_terms( [ 'taxonomy' => 'product_cat', 'hide_empty' => false, 'me
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php if ( class_exists( 'Okalma_Demo' ) && Okalma_Demo::activo() ) : ?>
+	<div class="demo-bar" role="note"><div class="wrap">
+		<b>Web de demostración</b> · artículos y alquileres de ejemplo.
+		<?php echo wp_kses_post( apply_filters( 'okalma_demo_aviso', '' ) ); ?>
+		<a href="<?php echo esc_url( admin_url( 'admin.php?page=okalma-resumen' ) ); ?>">Panel del personal →</a>
+	</div></div>
+<?php endif; ?>
 <div class="topbar">
 	<div class="wrap topbar-in">
 		<div class="mode-tabs">
