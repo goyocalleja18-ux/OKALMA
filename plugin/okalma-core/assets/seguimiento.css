@@ -1,0 +1,44 @@
+/* Seguimiento del pedido. Usa los colores de la plantilla OKALMA si están; si no, los suyos. */
+.okalma-trk,.trk-card{--t-ink:var(--ink,#141619);--t-line:var(--line,#DCDFE4);--t-muted:var(--muted,#5A616B);--t-orange:var(--orange,#FF5A00);--t-ok:var(--ok,#1C7A3B);--t-paper:var(--paper,#F4F5F7)}
+.okalma-trk{max-width:760px}
+.trk-form{background:#fff;border:1px solid var(--t-line);border-top:4px solid var(--t-orange);border-radius:4px;padding:28px;display:grid;gap:14px}
+.trk-intro{margin:0;font-size:1.05rem}
+.trk-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+.trk-fields label{display:grid;gap:6px;font-weight:600;font-size:.9rem}
+.trk-fields input{min-height:46px;border:1px solid #C5CAD1;border-radius:3px;padding:10px 12px;font:inherit;font-weight:400;font-size:1rem}
+.trk-fields input:focus{outline:2px solid var(--t-orange);outline-offset:-1px}
+.trk-fields button{min-height:46px;padding:0 22px;border:0;border-radius:3px;background:var(--t-orange);color:var(--t-ink);font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.trk-error{margin:0;color:#B42318;font-weight:600}
+.trk-help{margin:0;font-size:.88rem;color:var(--t-muted)}
+@media (max-width:640px){.trk-fields{grid-template-columns:1fr}}
+.trk-card{background:#fff;border:1px solid var(--t-line);border-radius:4px;padding:26px 28px;margin:0 0 24px}
+.trk-head{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--t-line);margin-bottom:20px}
+.trk-eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--t-muted)}
+.trk-head h2{margin:4px 0 0;font-size:1.9rem;text-transform:uppercase;line-height:1.05}
+.trk-type{font-size:.84rem;font-weight:600;background:var(--t-paper);padding:5px 10px;border-radius:3px}
+.trk-note{background:#FCEFD9;border-left:4px solid #93570A;padding:10px 14px;margin:0 0 18px}
+.trk-steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.trk-steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:20px}
+.trk-steps li:last-child{padding-bottom:0}
+.trk-steps li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--t-line)}
+.trk-steps li:last-child::before{display:none}
+.trk-steps li.is-done::before{background:var(--t-ok)}
+.trk-steps .dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--t-line);background:#fff;position:relative;z-index:1}
+.trk-steps .is-done .dot{background:var(--t-ok);border-color:var(--t-ok)}
+.trk-steps .is-done .dot::after{content:"";position:absolute;left:8px;top:4px;width:7px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.trk-steps .is-now .dot{border-color:var(--t-orange);box-shadow:0 0 0 4px rgba(255,90,0,.18);background:var(--t-orange)}
+.trk-steps b{display:block;font-size:1.05rem;line-height:28px}
+.trk-steps .is-todo b{color:var(--t-muted);font-weight:500}
+.trk-steps time{display:block;font-size:.85rem;color:var(--t-muted)}
+.trk-steps p{margin:4px 0 0;font-size:.95rem}
+.trk-items{margin-top:22px;padding-top:16px;border-top:1px solid var(--t-line)}
+.trk-items h3{margin:0 0 8px;font-size:1rem;text-transform:uppercase;letter-spacing:.06em;color:var(--t-muted)}
+.trk-items ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.trk-items li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:4px 0}
+.trk-items li > :last-child{flex:none;white-space:nowrap;font-weight:600}
+.trk-total{font-weight:700;margin:10px 0 0;text-align:right}
+.trk-card .trk-help{margin-top:16px}
+.trk-again{margin:0}
+.trk-card.is-compact{padding:20px 22px}
+.trk-card.is-compact .trk-head h2{font-size:1.4rem}
+.woocommerce-orders-table .button.okalma-seguimiento{background:#FF5A00!important;color:#141619!important}

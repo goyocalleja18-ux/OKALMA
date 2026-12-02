@@ -1,0 +1,97 @@
+/* Pantallas del personal OKALMA: Pedido por teléfono y Almacén. */
+.okalma-staff{--k-ink:#141619;--k-orange:#FF5A00;--k-blue:#0066B3;--k-line:#DCDFE4;--k-paper:#F4F5F7;--k-muted:#5A616B;--k-ok:#1C7A3B;--k-warn:#93570A;max-width:1600px}
+.okalma-staff *{box-sizing:border-box}
+.ok-head{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:6px 0 16px}
+.ok-head h1{margin:0 8px 0 0;padding:0;font-size:26px;font-weight:700}
+.ok-hint{color:var(--k-muted);font-size:13px}
+.ok-hint kbd{font-size:11px}
+.ok-filter{min-width:240px;min-height:34px}
+.ok-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1100px){.ok-grid{grid-template-columns:1fr}}
+.ok-col{display:grid;gap:16px}
+.ok-box{background:#fff;border:1px solid var(--k-line);border-radius:4px;padding:18px 18px 16px}
+.ok-box h2{margin:0 0 12px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.ok-search{position:relative}
+.ok-search input{width:100%;min-height:42px;font-size:16px;padding:6px 12px}
+.ok-results{position:absolute;left:0;right:0;top:100%;z-index:20;background:#fff;border:1px solid var(--k-line);border-top:0;max-height:360px;overflow:auto;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.ok-results button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--k-line);background:#fff;padding:9px 12px;cursor:pointer;font-size:14px}
+.ok-results button:hover,.ok-results button.is-active{background:#FFF1E8}
+.ok-results small{color:var(--k-muted)}
+.ok-results .none{padding:10px 12px;color:var(--k-muted)}
+.ok-cli{margin-top:12px;border:1px solid var(--k-line);border-left:4px solid var(--k-blue);border-radius:3px;padding:12px 14px;display:grid;gap:6px}
+.ok-cli b{font-size:16px}
+.ok-cli .meta{color:var(--k-muted);font-size:13px}
+.ok-cli .last{display:grid;gap:4px;margin-top:6px}
+.ok-cli .last div{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;border-top:1px dashed var(--k-line);padding-top:4px}
+.ok-form2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ok-form2 .full{grid-column:1/-1}
+.ok-form3{display:grid;grid-template-columns:2fr 80px 120px auto;gap:8px;align-items:end;margin-top:10px}
+.ok-form2 label,.ok-form3 label,.ok-lbl{display:grid;gap:4px;font-weight:600;font-size:13px}
+.ok-lbl{margin-top:10px}
+.ok-lbl small{font-weight:400;color:var(--k-muted)}
+.okalma-staff input[type=text],.okalma-staff input:not([type]),.okalma-staff input[type=email],.okalma-staff input[type=number],.okalma-staff input[type=date],.okalma-staff textarea,.okalma-staff select{width:100%}
+.ok-check{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+details summary{cursor:pointer;color:var(--k-blue);margin-top:12px;font-weight:600}
+.ok-lines{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.ok-lines th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--k-muted);border-bottom:1px solid var(--k-line);padding:6px}
+.ok-lines td{border-bottom:1px solid var(--k-line);padding:6px;vertical-align:middle}
+.ok-lines .r{text-align:right;white-space:nowrap}
+.ok-lines input{width:70px;text-align:right}
+.ok-lines .ref{display:block;color:var(--k-muted);font-size:12px;font-family:monospace}
+.ok-lines .libre{display:inline-block;font-size:11px;background:#FCEFD9;color:var(--k-warn);padding:0 5px;border-radius:2px;margin-left:6px}
+.ok-empty td{color:var(--k-muted);text-align:center;padding:18px}
+.ok-total{display:flex;justify-content:flex-end;align-items:baseline;gap:12px;margin:12px 0 0}
+.ok-total b{font-size:24px}
+.ok-portes{display:flex;justify-content:flex-end;gap:12px;margin:12px 0 0;color:#50575e}
+.ok-portes[hidden]{display:none}
+.ok-portes + .ok-total{margin-top:4px}
+.ok-seg{display:flex;gap:8px;flex-wrap:wrap}
+.ok-seg label{border:1px solid var(--k-line);border-radius:3px;padding:8px 12px;cursor:pointer;font-weight:600}
+.ok-seg label:has(input:checked){border-color:var(--k-ink);background:var(--k-ink);color:#fff}
+.ok-go{width:100%;min-height:52px!important;font-size:17px!important;background:var(--k-orange)!important;border-color:var(--k-orange)!important;color:var(--k-ink)!important;font-weight:700!important}
+.ok-msg{color:#B42318;font-weight:600;min-height:1.2em;margin:0}
+.ok-done{border-left:4px solid var(--k-ok)}
+.ok-done h2{color:var(--k-ok);font-size:20px;text-transform:none;letter-spacing:0}
+.ok-done .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ok-done code{user-select:all;word-break:break-all}
+
+/* Tablero de almacén */
+.ok-board{display:grid;grid-template-columns:repeat(5,minmax(240px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.ok-colb{background:#EEF0F3;border-radius:4px;padding:10px;min-height:60vh;display:flex;flex-direction:column;gap:10px}
+.ok-colb h2{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between}
+.ok-colb[data-col=processing] h2{color:var(--k-orange)}
+.ok-colb .n{background:#fff;border-radius:10px;padding:0 8px;font-size:12px}
+.ok-cards{display:flex;flex-direction:column;gap:8px}
+.ok-card{background:#fff;border:1px solid var(--k-line);border-radius:4px;padding:10px 12px;cursor:pointer;display:grid;gap:4px}
+.ok-card:hover{border-color:#B9BEC6}
+.ok-card.is-open{border-color:var(--k-ink);cursor:default}
+.ok-card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ok-card .num{font-weight:700;font-size:16px}
+.ok-card .hora{font-size:12px;color:var(--k-muted)}
+.ok-card .cli{font-weight:600}
+.ok-tags{display:flex;gap:4px;flex-wrap:wrap}
+.ok-tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px;background:var(--k-paper)}
+.ok-tag.reparto{background:#E7F0F8;color:var(--k-blue)}
+.ok-tag.recogida{background:#FFF1E8;color:#C24400}
+.ok-tag.tel{background:#EEE;color:#333}
+.ok-tag.nota{background:#FCEFD9;color:var(--k-warn)}
+.ok-prog{height:5px;background:var(--k-line);border-radius:3px;overflow:hidden}
+.ok-prog i{display:block;height:100%;background:var(--k-ok)}
+.ok-detail{display:grid;gap:8px;margin-top:6px;border-top:1px solid var(--k-line);padding-top:8px;cursor:auto}
+.ok-detail label{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.ok-detail label input{margin-top:3px;transform:scale(1.25)}
+.ok-detail label.is-done span{text-decoration:line-through;color:var(--k-muted)}
+.ok-detail .cant{font-weight:700;margin-right:4px}
+.ok-detail .notes{background:#FCEFD9;padding:6px 8px;border-radius:3px;white-space:pre-wrap;font-size:13px}
+.ok-detail .addr{font-size:13px}
+.ok-actions{display:flex;gap:6px;flex-wrap:wrap}
+.ok-actions .button-primary{background:var(--k-orange)!important;border-color:var(--k-orange)!important;color:var(--k-ink)!important;font-weight:700}
+.ok-colb .empty{color:var(--k-muted);font-size:13px;text-align:center;padding:12px}
+/* Pantalla completa para tablet */
+body.okalma-kiosk #adminmenumain,body.okalma-kiosk #wpadminbar,body.okalma-kiosk #wpfooter,body.okalma-kiosk .notice{display:none!important}
+body.okalma-kiosk #wpcontent{margin-left:0!important;padding:0 12px}
+body.okalma-kiosk.wp-admin{padding-top:0}
+html.wp-toolbar:has(body.okalma-kiosk){padding-top:0}
+.is-kiosk .ok-card{padding:14px}
+.is-kiosk .ok-card .num{font-size:20px}
+.is-kiosk .ok-actions .button{min-height:44px;font-size:15px;padding:0 14px}

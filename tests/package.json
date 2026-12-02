@@ -1,0 +1,13 @@
+{
+  "name": "okalma-pruebas",
+  "private": true,
+  "description": "Pruebas automáticas de la web de OKALMA (Playwright).",
+  "scripts": {
+    "vacia": "node vacia.js",
+    "e2e": "node e2e.js",
+    "envios": "node envios.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

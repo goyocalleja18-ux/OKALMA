@@ -1,0 +1,83 @@
+{
+ "maquinas": [
+  {
+   "ref": "ALQ-DEM16",
+   "nombre": "Martillo demoledor 16 kg",
+   "unidades": 2,
+   "precio_dia": 38.0,
+   "fianza": 150.0
+  },
+  {
+   "ref": "ALQ-GEN55",
+   "nombre": "Generador eléctrico 5,5 kVA",
+   "unidades": 2,
+   "precio_dia": 45.0,
+   "fianza": 300.0
+  },
+  {
+   "ref": "ALQ-HIDRO",
+   "nombre": "Hidrolimpiadora industrial agua caliente",
+   "unidades": 1,
+   "precio_dia": 65.0,
+   "fianza": 400.0
+  },
+  {
+   "ref": "ALQ-CORT450",
+   "nombre": "Cortadora de juntas Ø 450 mm",
+   "unidades": 1,
+   "precio_dia": 72.0,
+   "fianza": 400.0
+  },
+  {
+   "ref": "ALQ-HORM160",
+   "nombre": "Hormigonera 160 L",
+   "unidades": 3,
+   "precio_dia": 18.0,
+   "fianza": 80.0
+  },
+  {
+   "ref": "ALQ-ROZA",
+   "nombre": "Rozadora de pared doble disco",
+   "unidades": 2,
+   "precio_dia": 29.0,
+   "fianza": 120.0
+  }
+ ],
+ "ocupacion_dias": [
+  {
+   "ref": "ALQ-DEM16",
+   "desde": -2,
+   "hasta": 1
+  },
+  {
+   "ref": "ALQ-HIDRO",
+   "desde": -3,
+   "hasta": 1
+  },
+  {
+   "ref": "ALQ-HIDRO",
+   "desde": 4,
+   "hasta": 8
+  },
+  {
+   "ref": "ALQ-CORT450",
+   "desde": -6,
+   "hasta": 2
+  },
+  {
+   "ref": "ALQ-HORM160",
+   "desde": 2,
+   "hasta": 5
+  },
+  {
+   "ref": "ALQ-GEN55",
+   "desde": 10,
+   "hasta": 12
+  },
+  {
+   "ref": "ALQ-GEN55",
+   "desde": 10,
+   "hasta": 11
+  }
+ ]
+}

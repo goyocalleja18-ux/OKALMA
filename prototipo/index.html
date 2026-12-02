@@ -1,0 +1,2337 @@
+<title>OKALMA Ferretería</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ferretería OKALMA en Rubí (Barcelona). Venta y alquiler de maquinaria, vestuario laboral, tornillería y fijación. Trato personalizado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: bandas a todo el ancho que alternan antracita (marca, navegación, servicio) y gris técnico/blanco (catálogo y lectura); contenido en una retícula de 1240px. */
+:root{
+  --ink:#141619; --ink-2:#1E2024; --ink-3:#2A2D33; --ink-line:#353941;
+  --paper:#F4F5F7; --white:#FFFFFF; --line:#DCDFE4; --line-2:#C5CAD1;
+  --text:#16181B; --muted:#5A616B; --on-dark:#E8EAED; --on-dark-muted:#9BA2AC;
+  --orange:#FF5A00; --orange-press:#E04F00; --orange-tint:#FFF1E8; --orange-text:#C24400;
+  --blue:#0066B3; --blue-press:#00538F; --blue-tint:#E7F0F8; --blue-on-dark:#5AA5DC;
+  --ok:#1C7A3B; --ok-dark:#6CCB8A; --warn:#93570A; --bad:#B42318; --bad-dark:#F2A37B;
+  --f-display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:3px; --wrap:1240px; --hdr-h:76px;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr-h) + 12px)}
+body{background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ink-2)}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fill-ico{width:18px;height:18px;fill:currentColor}
+body:not(.b2b) .only-b2b{display:none!important}
+body.b2b .only-b2c{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Tipografía de sección ---------- */
+.eyebrow{font-family:var(--f-display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.84rem;color:var(--orange)}
+.light .eyebrow{color:var(--orange-text)}
+.sec{padding-block:112px}
+@media (max-width:720px){.sec{padding-block:72px}}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-bottom:48px}
+.sec-head > div{min-width:0;max-width:720px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.1rem);font-weight:800;text-transform:uppercase;letter-spacing:.005em;margin-top:8px}
+.sec-head p.sub{color:var(--muted);max-width:62ch;margin-top:12px;font-size:1.04rem}
+.dark{background:var(--ink);color:var(--on-dark)}
+.dark .sec-head p.sub{color:var(--on-dark-muted)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:var(--r);font-family:var(--f-display);font-weight:700;font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .15s,border-color .15s,color .15s}
+.btn .ico{width:20px;height:20px}
+.btn-orange{background:var(--orange);color:var(--ink)}
+.btn-orange:hover{background:var(--orange-press)}
+.btn-blue{background:var(--blue);color:var(--white)}
+.btn-blue:hover{background:var(--blue-press)}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:var(--ink-3)}
+.btn-ghost{background:transparent;border-color:var(--line-2);color:var(--text)}
+.btn-ghost:hover{border-color:var(--text)}
+.btn-ghost-d{background:transparent;border-color:var(--ink-line);color:var(--on-dark)}
+.btn-ghost-d:hover{border-color:var(--on-dark)}
+.btn-sm{min-height:36px;padding:0 12px;font-size:.92rem}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+
+/* ---------- Barra superior: Particulares / Empresas ---------- */
+.topbar{background:var(--ink);color:var(--on-dark);border-bottom:1px solid var(--ink-line)}
+.topbar-in{display:flex;align-items:stretch;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.mode-tabs{display:flex;min-width:0}
+.mode-tab{display:flex;flex-direction:column;align-items:flex-start;padding:9px 18px 7px;background:transparent;border:0;border-bottom:3px solid transparent;color:var(--on-dark-muted);text-align:left;min-width:0}
+.mode-tab .mt-k{font-family:var(--f-display);font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.mode-tab .mt-s{font-size:.75rem;white-space:nowrap}
+.mode-tab:hover{color:var(--on-dark)}
+.mode-tab.is-on{color:var(--white);background:var(--ink-2)}
+.mode-tab[data-mode="b2c"].is-on{border-bottom-color:var(--orange)}
+.mode-tab[data-mode="b2b"].is-on{border-bottom-color:var(--blue-on-dark)}
+.mode-tab[data-mode="b2b"] .mt-k::before{content:"";display:inline-block;width:8px;height:8px;background:var(--blue-on-dark);margin-right:8px;vertical-align:middle}
+.topbar-info{display:flex;align-items:center;gap:6px 18px;font-size:.85rem;color:var(--on-dark-muted);flex-wrap:wrap;padding-block:6px}
+.tb-item{display:inline-flex;align-items:center;gap:6px}
+.tb-item .ico{width:16px;height:16px}
+.tb-phone{color:var(--white);font-weight:600;text-decoration:none}
+.open-state{font-weight:600}
+.open-state::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;margin-right:7px;vertical-align:middle}
+.open-state.is-open{color:var(--ok-dark)}
+.open-state.is-closed{color:var(--bad-dark)}
+@media (max-width:820px){.tb-addr{display:none}.mode-tabs{width:100%}.mode-tab{flex:1;padding-inline:12px}.topbar-info{width:100%;justify-content:space-between;padding-bottom:8px}}
+@media (max-width:420px){.mode-tab .mt-s{white-space:normal}.mode-tab .mt-k{font-size:.92rem;white-space:normal}}
+
+/* ---------- Cabecera ---------- */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--ink-2);color:var(--on-dark);border-bottom:1px solid var(--ink-line)}
+.hdr{display:flex;align-items:center;gap:20px;min-height:74px;position:relative}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo .emb{width:50px;height:50px;display:block}
+.logo .wm{height:25px;width:auto;display:block}
+.foot-logo{display:flex;align-items:center;gap:12px}
+.foot-logo .emb{width:64px;height:64px}
+.foot-logo .wm{height:30px;width:auto}
+.mainnav{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+.mainnav a,.nav-cats{padding:10px 9px;font-family:var(--f-display);font-weight:600;font-size:1.02rem;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;color:var(--on-dark);border-radius:var(--r);white-space:nowrap}
+.mainnav a:hover{background:var(--ink-3)}
+.nav-cats{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:var(--ink);border:0;margin-right:6px;font-weight:700}
+.nav-cats:hover{background:var(--orange-press)}
+.nav-cats .ico{width:20px;height:20px}
+.nav-cats[aria-expanded="true"]{background:var(--white)}
+.hdr-actions{display:flex;gap:6px;margin-left:auto;flex:none}
+.hdr-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;background:transparent;border:1px solid var(--ink-line);border-radius:var(--r);color:var(--on-dark);font-weight:600;font-size:.92rem}
+.hdr-btn:hover{border-color:var(--on-dark-muted)}
+.cart-count{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--orange);color:var(--ink);font-size:.78rem;font-weight:700;display:inline-grid;place-items:center}
+.cart-count.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.35)}}
+.hdr-burger{display:none}
+@media (max-width:1240px){
+  .mainnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--ink-2);border-top:1px solid var(--ink-line);border-bottom:3px solid var(--orange);padding:10px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  .mainnav.is-open{display:flex}
+  .mainnav a{padding:12px}
+  .nav-cats{margin:0 0 6px;justify-content:center}
+  .hdr-burger{display:inline-flex}
+}
+#btn-account .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:620px){.hdr-btn .lbl{display:none}.hdr{gap:10px}.logo .emb{width:42px;height:42px}.logo .wm{height:20px}}
+@media (max-width:360px){.logo .wm{display:none}}
+
+/* Mega menú */
+.mega{background:var(--ink);border-top:1px solid var(--ink-line);border-bottom:3px solid var(--orange);max-height:calc(100vh - var(--hdr-h) - 20px);overflow:auto}
+.mega-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:2px;padding-block:18px 10px}
+.mega-link{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:var(--r);text-decoration:none;color:var(--on-dark);background:none;border:0;text-align:left;width:100%}
+.mega-link:hover{background:var(--ink-2)}
+.mega-link .ico{color:var(--orange);margin-top:2px}
+.mega-link b{display:block;font-family:var(--f-display);font-weight:700;font-size:1.06rem;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.mega-link small{display:block;color:var(--on-dark-muted);font-size:.8rem;line-height:1.35;margin-top:2px}
+.mega-link .fam{font-family:var(--f-mono);font-size:.72rem;color:var(--on-dark-muted)}
+.mega-foot{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:12px 18px;border-top:1px solid var(--ink-line);font-size:.9rem;color:var(--on-dark-muted)}
+
+/* Cinta del portal B2B */
+.b2b-ribbon{background:var(--blue);color:var(--white);font-size:.88rem}
+.b2b-ribbon .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;min-height:40px;padding-block:6px}
+.b2b-ribbon b{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+.b2b-ribbon .sep{opacity:.5}
+.b2b-ribbon .rb-actions{margin-left:auto;display:flex;gap:8px}
+.b2b-ribbon button{background:transparent;border:1px solid rgba(255,255,255,.55);color:var(--white);border-radius:var(--r);padding:4px 10px;font-size:.84rem;font-weight:600}
+.b2b-ribbon button:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- Hero + Asistente ---------- */
+.hero{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 0 45%;background-image:radial-gradient(circle,#23272D 2.1px,transparent 2.6px);background-size:15px 15px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:56px;padding-block:72px 64px}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.7rem);font-weight:800;text-transform:uppercase;line-height:.93;margin-top:14px;letter-spacing:.003em}
+.hero h1 span{color:var(--orange);display:block}
+.lede{font-size:1.14rem;color:var(--on-dark-muted);max-width:58ch;margin-top:18px}
+.lede b{color:var(--on-dark);font-weight:600}
+.assist{margin-top:30px;background:var(--white);color:var(--text);border-radius:4px;padding:20px 20px 18px;border-top:4px solid var(--orange)}
+.assist-head{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:12px}
+.assist-badge{font-family:var(--f-display);font-weight:800;font-size:1.32rem;text-transform:uppercase;letter-spacing:.02em}
+.assist-sub{color:var(--muted);font-size:.92rem}
+.assist-bar{display:flex;align-items:center;border:2px solid var(--ink);border-radius:var(--r);background:var(--white)}
+.assist-bar:focus-within{border-color:var(--orange)}
+.assist-bar > .ico{margin-left:14px;color:var(--muted)}
+.assist-bar input{flex:1;min-width:0;border:0;padding:15px 12px;font-size:1.12rem;background:transparent;outline:none}
+.assist-bar .btn{border-radius:0;min-height:56px;padding:0 24px;align-self:stretch}
+.assist-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.assist-chips > span{font-size:.85rem;color:var(--muted);margin-right:2px}
+.chip{border:1px solid var(--line-2);background:var(--paper);border-radius:var(--r);padding:6px 10px;font-size:.88rem;text-align:left}
+.chip:hover{border-color:var(--ink)}
+@media (max-width:560px){.assist-bar{flex-wrap:wrap}.assist-bar input{flex-basis:calc(100% - 48px)}.assist-bar .btn{flex:1 1 100%;min-height:48px}}
+.hero-photo{position:relative;border-radius:4px;overflow:hidden;min-height:440px;align-self:stretch;background:var(--ink-2)}
+.hero-photo > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hp-card{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(20,22,25,.92);border:1px solid var(--ink-line);border-radius:4px;padding:16px 18px}
+.hp-card small{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.1em;color:var(--on-dark-muted);font-weight:600}
+.side-phone{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.side-phone a{font-family:var(--f-display);font-weight:800;font-size:1.9rem;color:var(--white);text-decoration:none;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:var(--r);border:1px solid var(--ink-line);background:transparent;color:var(--on-dark)}
+.icon-btn:hover{border-color:var(--on-dark-muted)}
+.icon-btn .ico{width:18px;height:18px}
+.side-status{margin-top:4px;font-size:.9rem}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.side-actions .btn{padding:0 10px}
+.ruler{height:16px;position:relative;background:
+  repeating-linear-gradient(90deg,var(--on-dark-muted) 0 1px,transparent 1px 10px) left bottom/100% 6px no-repeat,
+  repeating-linear-gradient(90deg,var(--orange) 0 2px,transparent 2px 100px) left bottom/100% 16px no-repeat;opacity:.55}
+@media (max-width:980px){.hero-in{grid-template-columns:1fr}.hero-photo{min-height:380px}}
+
+/* ---------- Respuesta del asistente ---------- */
+.assist-section{background:var(--paper);padding-block:72px 96px;border-bottom:1px solid var(--line)}
+.assist-query{display:flex;gap:10px 16px;align-items:baseline;flex-wrap:wrap;margin-bottom:22px}
+.assist-query .q{font-family:var(--f-display);font-weight:700;font-size:clamp(1.4rem,2.6vw,1.9rem);text-transform:uppercase;line-height:1.1;min-width:0}
+.tag-ex{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:var(--ink);color:var(--white);padding:3px 8px;border-radius:2px}
+.assist-out{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px;align-items:start}
+.advice{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:4px;padding:28px 26px 24px;position:sticky;top:calc(var(--hdr-h) + 16px)}
+.advice-who{display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.advice-mark{width:46px;height:46px;flex:none}
+.advice-mark img{width:46px;height:46px;display:block}
+.advice-who b{display:block;font-family:var(--f-display);font-size:1.12rem;text-transform:uppercase;letter-spacing:.04em}
+.advice-who small{color:var(--muted);font-size:.84rem}
+.advice h3{font-size:1.7rem;text-transform:uppercase;font-weight:800}
+.advice > p{margin-top:10px}
+.steps{list-style:none;margin:16px 0 0;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:.96rem}
+.steps li::before{content:counter(s);width:26px;height:26px;background:var(--ink);color:var(--white);font-family:var(--f-display);font-weight:700;display:grid;place-items:center;border-radius:2px;margin-top:1px}
+.tip{margin-top:18px;background:var(--orange-tint);border-left:4px solid var(--orange);padding:12px 14px;font-size:.95rem}
+.advice-foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.9rem;color:var(--muted)}
+.ap-head{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+.ap-head h3{font-size:1.5rem;text-transform:uppercase;font-weight:800}
+.ap-head .ap-total{color:var(--muted);font-size:.92rem}
+.ap-head .btn{margin-left:auto}
+.thinking{display:flex;gap:12px;align-items:center;color:var(--muted);padding:28px 0}
+.thinking::before{content:"";width:18px;height:18px;border:3px solid var(--line-2);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.fallback{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:4px;padding:24px;display:grid;gap:12px;max-width:760px}
+.fallback h3{font-size:1.6rem;text-transform:uppercase}
+.fallback .row{display:flex;gap:10px;flex-wrap:wrap}
+.rent-sug{display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--on-dark);border-radius:4px;padding:16px 18px;margin-bottom:16px;flex-wrap:wrap}
+.rent-sug svg{width:52px;height:52px;color:var(--orange);flex:none}
+.rent-sug div{flex:1;min-width:200px}
+.rent-sug b{font-family:var(--f-display);font-size:1.2rem;text-transform:uppercase;display:block}
+@media (max-width:980px){.assist-out{grid-template-columns:1fr}.advice{position:static}}
+
+/* ---------- Tarjeta de producto (imagen, familia, nombre, precio, acción) ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 24px}
+.pcard{background:var(--white);color:var(--text);border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;min-width:0;position:relative;transition:border-color .15s}
+.pcard:hover{border-color:var(--line-2)}
+.pimg{aspect-ratio:4/3;max-width:100%;width:100%;padding:0;border:0;cursor:pointer;background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,22,25,.06) 1.4px,transparent 1.9px);background-size:12px 12px;display:grid;place-items:center;position:relative;border-radius:4px 4px 0 0;overflow:hidden}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pcard:hover .pimg img{transform:scale(1.03)}
+.pimg .ico{width:56px;height:56px;color:var(--ink);stroke-width:1.1}
+.palt{position:absolute;right:10px;top:10px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:var(--blue);color:var(--white);padding:2px 7px;border-radius:2px}
+.pbody{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcat{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.pname{font-family:var(--f-body);font-weight:600;font-size:1rem;line-height:1.3;margin-bottom:6px}
+.pname button{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.pname button:hover{color:var(--blue)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;margin-bottom:12px}
+.price b{font-family:var(--f-display);font-weight:800;font-size:1.72rem;line-height:1;font-variant-numeric:tabular-nums}
+.price small{color:var(--muted);font-size:.78rem}
+body.b2b .price b{color:var(--blue)}
+.pcard .js-add{min-height:42px;font-size:.94rem}
+body.b2b .js-add{background:var(--blue);color:var(--white)}
+body.b2b .js-add:hover{background:var(--blue-press)}
+.dchip{display:inline-block;background:var(--blue-tint);color:var(--blue);font-weight:700;font-size:.74rem;padding:1px 6px;border-radius:2px;margin-left:4px}
+.stock{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;font-weight:600}
+.stock::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stock.ok{color:var(--ok)} .stock.low{color:var(--warn)} .stock.order{color:var(--muted)}
+/* Ficha de producto (ventana) */
+.pdetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px}
+.pd-media{aspect-ratio:1;max-width:100%;background-color:var(--paper);background-image:radial-gradient(circle,rgba(20,22,25,.06) 1.4px,transparent 1.9px);background-size:12px 12px;border-radius:4px;display:grid;place-items:center;overflow:hidden;position:relative}
+.pd-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd-media .ico{width:96px;height:96px;stroke-width:1}
+.pd-info{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pd-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:.92rem}
+.pd-dl dt{color:var(--muted)} .pd-dl dd{margin:0;font-weight:600;min-width:0}
+.pdetail .price{margin:0}
+@media (max-width:620px){.pdetail{grid-template-columns:1fr}.pd-media{aspect-ratio:16/10}}
+.sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sizes-l{font-size:.86rem;font-weight:600;width:100%}
+.sz{min-width:40px;height:36px;padding:0 8px;border:1px solid var(--line-2);background:var(--white);border-radius:2px;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
+.sz:hover{border-color:var(--ink)}
+.sz.is-on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.sizes.need .sz{border-color:var(--bad)}
+.sizes.need .sizes-l{color:var(--bad)}
+.buy{display:flex;gap:8px;flex-wrap:wrap}
+.qty{display:flex;border:1px solid var(--line-2);border-radius:var(--r);flex:none;height:44px;background:var(--white)}
+.qty button{width:36px;border:0;background:var(--paper);font-weight:700;font-size:1.05rem;color:var(--text)}
+.qty button:hover{background:var(--line)}
+.qty input,.qty output{width:52px;border:0;text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;background:transparent;display:grid;place-items:center}
+.qty input::-webkit-inner-spin-button,.qty input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.qty-u{font-size:.8rem;color:var(--muted)}
+.buy .btn{flex:1 1 160px}
+
+/* ---------- Portal B2B ---------- */
+.portal{background:var(--white);border-bottom:1px solid var(--line);padding-block:72px 88px}
+.portal-top{display:flex;gap:16px 32px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.portal-top h2{font-size:clamp(1.9rem,3.6vw,2.6rem);text-transform:uppercase;font-weight:800}
+.portal-top .eyebrow{color:var(--blue)}
+.erp{display:inline-flex;align-items:center;gap:8px;border:1px dashed var(--blue);color:var(--blue);padding:6px 10px;border-radius:var(--r);font-size:.84rem;font-weight:600}
+.erp::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:4px;margin-bottom:24px;background:var(--paper)}
+.kpi{padding:14px 16px;border-right:1px solid var(--line);min-width:0}
+.kpi:last-child{border-right:0}
+.kpi span{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.kpi b{display:block;font-family:var(--f-display);font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue)}
+@media (max-width:860px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.portal-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.pc{border:1px solid var(--line);border-radius:4px;padding:28px;min-width:0;background:var(--white)}
+.pc h3{font-size:1.35rem;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:10px}
+.pc h3 .ico{color:var(--blue)}
+.pc > p.hint{color:var(--muted);font-size:.9rem;margin-top:6px}
+.pc-docs{grid-column:1/-1}
+@media (max-width:980px){.portal-grid{grid-template-columns:1fr}}
+.qo-row{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px;margin-top:14px}
+.qo-paste{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:start}
+.qo-paste textarea{min-height:64px}
+@media (max-width:520px){.qo-row{grid-template-columns:1fr 80px}.qo-row .btn{grid-column:1/-1}.qo-paste{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:3px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+.tbl th{text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .bad{color:var(--bad);font-weight:600}
+.st{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.st-ok{background:#E5F2E9;color:var(--ok)} .st-pend{background:#FCEFD9;color:var(--warn)} .st-info{background:var(--blue-tint);color:var(--blue)}
+.qo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pay-opts{display:grid;gap:8px;margin-top:14px}
+.pay-opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:3px;padding:12px;cursor:pointer}
+.pay-opt:has(input:checked){border-color:var(--blue);background:var(--blue-tint)}
+.pay-opt input{margin-top:4px;accent-color:var(--blue)}
+.pay-opt b{display:block}
+.pay-opt small{color:var(--muted)}
+.doc-tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--line)}
+.doc-tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.doc-tab.is-on{color:var(--text);border-bottom-color:var(--blue)}
+.dl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--white);border-radius:var(--r);padding:4px 10px;font-size:.84rem;font-weight:600}
+.dl:hover{border-color:var(--blue);color:var(--blue)}
+.dl .ico{width:16px;height:16px}
+
+/* ---------- Formularios ---------- */
+.field{display:grid;gap:6px;min-width:0}
+.field > label,.field > .lbl{font-weight:600;font-size:.9rem}
+.field .help{font-size:.8rem;color:var(--muted)}
+.inp{width:100%;min-height:44px;border:1px solid var(--line-2);border-radius:var(--r);padding:10px 12px;background:var(--white);color:var(--text)}
+.inp:focus{outline:2px solid var(--orange);outline-offset:-1px;border-color:transparent}
+textarea.inp{min-height:108px;resize:vertical;line-height:1.45}
+.inp.err{border-color:var(--bad)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+@media (max-width:560px){.form-grid{grid-template-columns:1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:var(--r);padding:8px 12px;cursor:pointer;font-size:.9rem;font-weight:500}
+.seg label:has(input:checked){border-color:var(--ink);background:var(--ink);color:var(--white)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:focus-visible){outline:2px solid var(--orange);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.check input{margin-top:3px;accent-color:var(--orange);width:16px;height:16px;flex:none}
+.form-msg{font-size:.88rem;color:var(--bad);min-height:1.2em}
+.done{display:grid;gap:12px;justify-items:start}
+.done .ico{width:44px;height:44px;color:var(--ok);stroke-width:2.2}
+.done h3{font-size:1.7rem;text-transform:uppercase}
+.done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:.92rem}
+.done dt{color:var(--muted)} .done dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.note{font-size:.82rem;color:var(--muted)}
+
+/* ---------- Mostrador Exprés ---------- */
+.express{background:var(--ink-2);color:var(--on-dark);border-top:4px solid var(--orange)}
+.express-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:start}
+.express h2{font-size:clamp(2.3rem,4.8vw,3.4rem);font-weight:800;text-transform:uppercase;line-height:.95;margin-top:10px}
+.express h2 span{color:var(--orange);display:block}
+.express .sub{color:var(--on-dark-muted);margin-top:16px;max-width:52ch;font-size:1.06rem}
+.express-photo{margin-top:28px;border-radius:4px;overflow:hidden;aspect-ratio:16/10;max-width:100%;position:relative}
+.express-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.express-photo figcaption{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--white);background:rgba(20,22,25,.8);padding:3px 8px;border-radius:2px}
+.direct{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.direct a{display:flex;gap:12px;align-items:center;border:1px solid var(--ink-line);border-radius:4px;padding:14px;text-decoration:none;background:var(--ink)}
+.direct a:hover{border-color:var(--orange)}
+.direct .ico{color:var(--orange)}
+.direct small{display:block;color:var(--on-dark-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+.direct b{font-family:var(--f-display);font-size:1.3rem;color:var(--white);font-variant-numeric:tabular-nums}
+@media (max-width:440px){.direct{grid-template-columns:1fr}}
+.express-form{background:var(--white);color:var(--text);padding:32px;border-radius:4px;display:grid;gap:18px}
+@media (max-width:520px){.express-form{padding:22px 18px}}
+.express-form h3{font-size:1.45rem;text-transform:uppercase;font-weight:800}
+.drop{display:grid;justify-items:center;gap:4px;border:2px dashed var(--line-2);border-radius:4px;padding:18px;text-align:center;cursor:pointer;background:var(--paper);font-size:.92rem}
+.drop:hover,.drop.is-over{border-color:var(--orange);background:var(--orange-tint)}
+.drop .ico{color:var(--muted)}
+.drop b{color:var(--text)}
+.drop small{color:var(--muted)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:72px;height:72px;border-radius:3px;border:1px solid var(--line);overflow:hidden;background:var(--paper);display:grid;place-items:center;font-size:.7rem;text-align:center;padding:4px;overflow-wrap:anywhere}
+.thumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.thumb button{position:absolute;top:2px;right:2px;width:22px;height:22px;border:0;border-radius:2px;background:var(--ink);color:var(--white);display:grid;place-items:center;padding:0}
+.thumb button .ico{width:14px;height:14px}
+@media (max-width:900px){.express-in{grid-template-columns:1fr}}
+
+/* ---------- Categorías ---------- */
+.cats-sec{background:var(--white)}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:1px;background:var(--line);border:1px solid var(--line)}
+.cat{background:var(--white);padding:24px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;color:var(--text);min-height:150px;border:0;text-align:left;transition:background-color .15s,color .15s}
+.cat .ico{width:34px;height:34px;color:var(--blue);stroke-width:1.5}
+.cat b{font-family:var(--f-display);font-weight:700;font-size:1.18rem;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+.cat small{font-size:.82rem;color:var(--on-dark-muted);display:block;margin-top:4px;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:500}
+.cat:hover{background:var(--ink);color:var(--white)}
+.cat:hover .ico{color:var(--orange)}
+.cat.wide{grid-column:span 2;background:var(--ink);color:var(--white)}
+.cat.wide .ico{color:var(--orange)}
+.cat.wide:hover{background:var(--ink-3)}
+@media (max-width:1100px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cat{min-height:128px;padding:16px 14px}.cat b{font-size:1.04rem}}
+
+/* ---------- Catálogo ---------- */
+.catalog{background:var(--paper)}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin-bottom:12px}
+.toolbar .search{position:relative}
+.toolbar .search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);width:20px;height:20px}
+.toolbar .search input{padding-left:40px}
+@media (max-width:560px){.toolbar{grid-template-columns:1fr}}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+.fchip{white-space:nowrap;border:1px solid var(--line-2);background:var(--white);border-radius:var(--r);padding:7px 12px;font-size:.88rem;flex:none}
+.fchip:hover{border-color:var(--ink)}
+.fchip.is-on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.result-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin-bottom:14px}
+.result-line b{color:var(--text)}
+.more{display:flex;justify-content:center;margin-top:24px}
+.empty{background:var(--white);border:1px dashed var(--line-2);border-radius:4px;padding:28px;text-align:center;display:grid;gap:10px;justify-items:center}
+
+/* ---------- Formas de comprar (stock OKALMA, Cofan, te lo buscamos) ---------- */
+.buy-sec{background:var(--white)}
+.buyways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.way{border:1px solid var(--line);border-radius:4px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;background:var(--white);min-width:0}
+.way > .ico{width:34px;height:34px;color:var(--blue);stroke-width:1.5}
+.way h3{font-size:1.6rem;text-transform:uppercase;font-weight:800}
+.way p{color:var(--muted);font-size:.96rem}
+.way ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.92rem}
+.way li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.way li .ico{width:18px;height:18px;color:var(--ok);margin-top:2px}
+.way .who{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.way .btn{align-self:flex-start}
+.way.cofan{background:var(--ink);color:var(--on-dark);border-color:var(--ink)}
+.way.cofan p,.way.cofan .who{color:var(--on-dark-muted)}
+.way.cofan .who{border-color:var(--ink-line)}
+.way.cofan li .ico{color:var(--orange)}
+.cofan-mark{font-family:var(--f-display);font-weight:800;font-size:1.9rem;letter-spacing:.1em;color:var(--white);line-height:1}
+@media (max-width:980px){.buyways{grid-template-columns:1fr}}
+.notfound{margin-top:48px;display:flex;gap:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:32px}
+.notfound b{display:block;font-family:var(--f-display);font-size:1.45rem;text-transform:uppercase}
+.notfound p{color:var(--muted)}
+.notfound .row{display:flex;gap:10px;flex-wrap:wrap}
+.stock-toggle{display:inline-flex;gap:8px;align-items:center;font-size:.9rem;cursor:pointer;color:var(--text)}
+.stock-toggle input{accent-color:var(--orange);width:16px;height:16px;margin:0}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);flex:none}
+.sync.on::before{background:var(--ok)}
+.out-note{font-size:.8rem;color:var(--muted)}
+
+/* ---------- Vestuario laboral ---------- */
+.workwear{background:var(--ink);color:var(--on-dark);position:relative;overflow:hidden}
+.ww-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 64px;align-items:end;margin-bottom:48px}
+.ww-top h2{font-size:clamp(2.3rem,5vw,3.6rem);font-weight:800;text-transform:uppercase;line-height:.95;margin-top:10px}
+.ww-top h2 span{color:var(--orange)}
+.ww-top .sub{color:var(--on-dark-muted);margin-top:14px;max-width:56ch}
+.norms{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:0;padding:0;list-style:none}
+.norm{display:flex;flex-direction:column;gap:2px;padding-left:14px;border-left:2px solid var(--orange)}
+.norm code{font-family:var(--f-mono);color:var(--white);font-size:.82rem}
+.norm span{font-size:.88rem;color:var(--on-dark-muted)}
+.ww-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.workwear .pcard{border-color:var(--ink-line)}
+.ww-foot{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:40px;padding-top:28px;border-top:1px solid var(--ink-line);color:var(--on-dark-muted)}
+.hv-stripe{position:absolute;right:0;top:0;width:12px;height:100%;background:repeating-linear-gradient(180deg,#C9D400 0 46px,#B9BEC6 46px 58px,#C9D400 58px 104px,var(--ink) 104px 150px);opacity:.85}
+@media (max-width:1080px){.ww-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ww-top{grid-template-columns:1fr}}
+@media (max-width:540px){.ww-grid{grid-template-columns:1fr}.norms{grid-template-columns:1fr}}
+
+/* ---------- Alquiler ---------- */
+.rent{background:var(--white)}
+.machines{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:40px}
+.mach{border:1px solid var(--line);background:var(--white);border-radius:4px;padding:0;text-align:left;display:flex;flex-direction:column;color:var(--text);min-width:0;overflow:hidden}
+.mach:hover{border-color:var(--line-2)}
+.mach.is-on{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--orange)}
+.mach-media{aspect-ratio:4/3;max-width:100%;background:var(--paper);display:grid;place-items:center;position:relative;overflow:hidden}
+.mach-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mach-media svg{width:56px;height:56px;color:var(--ink)}
+.mach.is-on .mach-media svg{color:var(--orange)}
+.mach-txt{padding:12px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mach b{font-family:var(--f-display);text-transform:uppercase;font-size:1.06rem;line-height:1.05}
+.mach .from{font-size:.84rem;color:var(--muted);margin-top:auto}
+.mach .from strong{color:var(--text);font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.machines{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.machines{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.rent-detail{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+@media (max-width:980px){.rent-detail{grid-template-columns:1fr}}
+.msum{border:1px solid var(--line);border-radius:4px;overflow:hidden;min-width:0;background:var(--white)}
+.msum-media{aspect-ratio:16/7;max-width:100%;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.msum-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.msum-media svg{width:96px;height:96px;color:var(--orange)}
+.msum-body{padding:24px;display:grid;gap:18px}
+.msum-top{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;align-items:flex-end}
+.msum-top h3{font-size:2rem;text-transform:uppercase;font-weight:800}
+.msum-top p{color:var(--muted);font-size:.94rem;margin-top:4px}
+.msum-price b{font-family:var(--f-display);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;display:block;line-height:1;text-align:right}
+.msum-price small{color:var(--muted);font-size:.8rem}
+.keyspecs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin:0}
+.keyspecs div{padding:12px 12px 12px 0;min-width:0}
+.keyspecs dt{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.keyspecs dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.keyspecs{grid-template-columns:1fr 1fr}}
+.msum-foot{display:flex;gap:10px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.msum-foot span{font-size:.92rem;color:var(--muted)}
+.msum-foot span b{color:var(--text)}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sheet h4{font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.sheet h4 .ico{width:18px;height:18px;color:var(--blue)}
+@media (max-width:620px){.sheet{grid-template-columns:1fr}}
+.spec{width:100%;border-collapse:collapse;font-size:.92rem}
+.spec th{text-align:left;font-weight:500;color:var(--muted);padding:6px 10px 6px 0;border-bottom:1px dashed var(--line)}
+.spec td{text-align:right;font-family:var(--f-mono);font-size:.84rem;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ul{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.92rem}
+.ul li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.ul li .ico{width:18px;height:18px;color:var(--ok);margin-top:2px}
+.epi{list-style:none;padding:0;margin:0;display:grid;gap:7px;font-size:.92rem}
+.epi li{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tag{font-size:.7rem;text-transform:uppercase;font-weight:700;letter-spacing:.05em;padding:2px 7px;border-radius:2px;flex:none}
+.tag.req{background:var(--orange);color:var(--ink)}
+.tag.rec{background:var(--blue-tint);color:var(--blue)}
+.dep{display:flex;gap:14px;align-items:center;background:var(--paper);border-radius:3px;padding:12px 14px;margin-bottom:12px}
+.dep b{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.dep span{font-size:.86rem;color:var(--muted)}
+.booking{border:2px solid var(--ink);border-radius:4px;padding:28px;background:var(--white);position:sticky;top:calc(var(--hdr-h) + 16px);min-width:0}
+.booking h3{font-size:1.5rem;text-transform:uppercase;font-weight:800;display:flex;align-items:center;gap:10px}
+.booking h3 .ico{color:var(--orange)}
+.booking .bk-m{color:var(--muted);font-size:.92rem;margin-top:2px}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.bk-grid .inp{min-height:42px;padding:8px 10px}
+.hours-note{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;color:var(--muted);margin-top:10px;background:var(--paper);padding:8px 10px;border-radius:3px}
+.hours-note .ico{width:16px;height:16px;margin-top:2px}
+.bk-sum{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px;font-size:.93rem}
+.bk-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.bk-row span:first-child{color:var(--muted)}
+.bk-row.disc span:last-child{color:var(--ok);font-weight:600}
+.bk-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px;margin-top:4px}
+.bk-total b{font-family:var(--f-display);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.bk-err{color:var(--bad);font-size:.88rem;font-weight:600;display:grid;gap:4px}
+@media (max-width:980px){.booking{position:static}}
+@media (max-width:400px){.bk-grid{grid-template-columns:1fr}}
+.cal{margin-top:18px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.cal-head b{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.04em;font-size:1.02rem}
+.cal-nav{display:flex;gap:4px}
+.cal-nav button{width:32px;height:32px;border:1px solid var(--line-2);background:var(--white);border-radius:var(--r);display:grid;place-items:center;padding:0}
+.cal-nav button:disabled{opacity:.35;cursor:not-allowed}
+.cal-nav .ico{width:16px;height:16px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal-dow{font-size:.7rem;text-align:center;color:var(--muted);font-weight:600;padding-bottom:2px}
+.cal-day{height:36px;border:0;border-radius:3px;background:var(--paper);font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--text);padding:0}
+.cal-day.ok{background:#E6F2E9}
+.cal-day.low{background:#FCEBCF}
+.cal-day.full{background:#FBE1DD;color:var(--bad);text-decoration:line-through;cursor:not-allowed}
+.cal-day.closed,.cal-day.past{background:transparent;color:#AEB3BA;cursor:not-allowed}
+.cal-day.in{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal-day.edge{background:var(--ink);color:var(--white)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:var(--muted);margin-top:8px}
+.cal-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.avail{font-size:.8rem;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.avail::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.avail.ok{color:var(--ok)} .avail.low{color:var(--warn)} .avail.no{color:var(--bad)}
+
+/* ---------- Servicios ---------- */
+.services-sec{background:var(--paper)}
+.services-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:stretch}
+.svc-photo{position:relative;border-radius:4px;overflow:hidden;min-height:420px}
+.svc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.svc-photo figcaption{position:absolute;left:14px;bottom:12px;font-size:.8rem;color:var(--white);background:rgba(20,22,25,.82);padding:4px 9px;border-radius:2px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:44px 40px;align-content:center}
+.svc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.svc .ico{width:36px;height:36px;color:var(--orange);stroke-width:1.5}
+.svc h3{font-size:1.6rem;text-transform:uppercase;font-weight:800;margin-top:6px}
+.svc p{color:var(--muted);font-size:.96rem}
+.svc a{margin-top:4px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);text-decoration:none;display:inline-flex;gap:6px;align-items:center}
+.svc a .ico{width:18px;height:18px;color:var(--blue);stroke-width:2}
+@media (max-width:980px){.services-wrap{grid-template-columns:1fr}.svc-photo{min-height:0;width:100%;max-width:100%;aspect-ratio:16/10}}
+@media (max-width:540px){.services{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- Marcas ---------- */
+.brands-sec{background:var(--white);padding-block:96px}
+.brands{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.brand{background:var(--white);height:92px;display:grid;place-items:center;padding:10px;text-align:center}
+.brand span{font-family:var(--f-display);font-weight:800;font-size:1.22rem;text-transform:uppercase;letter-spacing:.04em;color:#8B929B;transition:color .15s;line-height:1}
+.brand:hover span{color:var(--ink)}
+.brand img{max-height:40px;max-width:80%;filter:grayscale(1)}
+@media (max-width:900px){.brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:460px){.brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Catálogos ---------- */
+.catalogs-sec{background:var(--paper);border-top:1px solid var(--line)}
+.catalogs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cover{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--white);min-width:0}
+.cover-art{aspect-ratio:3/2;max-width:100%;background:var(--ink);color:var(--white);padding:16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.cover-art.blue{background:var(--blue)}
+.cover-art.orange{background:var(--orange);color:var(--ink)}
+.cover-art.steel{background:#3A4049}
+.cover-art .yr{font-family:var(--f-mono);font-size:.76rem;opacity:.8}
+.cover-art b{font-family:var(--f-display);font-weight:800;font-size:1.5rem;text-transform:uppercase;line-height:.98;max-width:12ch}
+.cover-art::after{content:"";position:absolute;right:-30px;bottom:-30px;width:120px;height:120px;border:14px solid currentColor;border-radius:50%;opacity:.12}
+.cover-body{padding:14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cover-body p{font-size:.88rem;color:var(--muted)}
+.cover-body .row{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+@media (max-width:980px){.catalogs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.catalogs{grid-template-columns:1fr}}
+
+/* ---------- Dónde estamos / Contacto ---------- */
+.visit{background:var(--ink);color:var(--on-dark)}
+.visit-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+@media (max-width:980px){.visit-in{grid-template-columns:1fr}}
+.where{display:grid;gap:28px}
+.where h2,.contact-card h2{font-size:clamp(2.1rem,4.4vw,3rem);font-weight:800;text-transform:uppercase;margin-top:8px}
+.map{border-radius:4px;overflow:hidden;position:relative;aspect-ratio:16/10;max-width:100%;background:var(--ink-2)}
+.map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.map-cap{position:absolute;left:12px;bottom:10px;font-size:.78rem;color:var(--white);background:rgba(20,22,25,.82);padding:3px 9px;border-radius:2px}
+.where-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:560px){.where-grid{grid-template-columns:1fr}}
+.addr b{display:block;font-family:var(--f-display);font-size:1.5rem;color:var(--white);text-transform:uppercase;line-height:1.1}
+.addr p{color:var(--on-dark-muted);margin-top:4px}
+.addr .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.hours{width:100%;border-collapse:collapse;font-size:.92rem}
+.hours td{padding:6px 0;border-bottom:1px solid var(--ink-line);color:var(--on-dark-muted)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today td{color:var(--white);font-weight:600}
+.hours tr.today td:first-child::before{content:"";display:inline-block;width:6px;height:6px;background:var(--orange);margin-right:8px;vertical-align:middle}
+.contact-card{background:var(--white);color:var(--text);border-radius:4px;padding:32px;border-top:4px solid var(--orange)}
+.contact-card .eyebrow{color:var(--orange-text)}
+.contact-card form{display:grid;gap:14px;margin-top:18px}
+
+/* ---------- Pie ---------- */
+.foot{background:var(--ink-2);color:var(--on-dark-muted);font-size:.92rem;border-top:4px solid var(--orange)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:32px;padding-block:52px 38px}
+.foot h4{font-size:1.06rem;text-transform:uppercase;letter-spacing:.08em;color:var(--white);margin-bottom:14px}
+.foot a,.foot .fl{text-decoration:none;color:var(--on-dark-muted);background:none;border:0;padding:0;text-align:left}
+.foot a:hover,.foot .fl:hover{color:var(--white)}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.foot-desc{margin-top:16px;max-width:42ch;line-height:1.55}
+.social{display:flex;gap:8px;margin-top:18px}
+.social a{width:42px;height:42px;border:1px solid var(--ink-line);display:grid;place-items:center;border-radius:3px;color:var(--on-dark)}
+.social a:hover{border-color:var(--orange);color:var(--orange)}
+.social .ico{width:20px;height:20px}
+.foot-bottom{border-top:1px solid var(--ink-line);padding-block:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;font-size:.84rem}
+.foot-bottom nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+@media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- Cesta (panel lateral) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,22,25,.55);z-index:80}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:var(--white);z-index:90;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s;box-shadow:-12px 0 32px rgba(0,0,0,.18)}
+.drawer.is-open{transform:none;visibility:visible;transition:transform .25s ease}
+.dr-head{display:flex;align-items:center;gap:10px;padding:16px 18px;background:var(--ink);color:var(--white)}
+.dr-head h2{font-size:1.5rem;text-transform:uppercase;font-weight:800;flex:1}
+.dr-head .icon-btn{color:var(--white)}
+.mode-pill{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:2px;background:var(--orange);color:var(--ink)}
+body.b2b .mode-pill{background:var(--blue);color:var(--white)}
+.dr-body{flex:1;overflow:auto;padding:6px 18px}
+.cl-list{list-style:none;padding:0;margin:0}
+.cl{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cl-ico{width:44px;height:44px;background:var(--paper);border-radius:3px;display:grid;place-items:center;overflow:hidden;position:relative}
+.cl-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cl-ico .ico{width:26px;height:26px;stroke-width:1.4}
+.cl-ico.rent{background:var(--ink);color:var(--orange)}
+.cl b{font-size:.93rem;line-height:1.3;display:block}
+.cl .mono{font-size:.74rem;color:var(--muted)}
+.cl .cl-sub{font-size:.8rem;color:var(--muted);display:block}
+.cl-ctrl{display:flex;gap:12px;align-items:center;margin-top:8px}
+.cl-ctrl .qty{height:32px}
+.cl-ctrl .qty button{width:28px}
+.cl-ctrl .qty output{width:40px;font-size:.88rem}
+.cl-price{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl-price small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.dr-empty{display:grid;gap:12px;justify-items:center;text-align:center;padding:40px 8px;color:var(--muted)}
+.dr-empty .ico{width:44px;height:44px;color:var(--line-2)}
+.dr-foot{border-top:1px solid var(--line);padding:14px 18px 18px;display:grid;gap:6px;background:var(--paper)}
+.tot-row{display:flex;justify-content:space-between;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tot-row span:first-child{color:var(--muted)}
+.tot-big{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px}
+.tot-big span{font-family:var(--f-display);text-transform:uppercase;font-weight:700;letter-spacing:.05em}
+.tot-big b{font-family:var(--f-display);font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.dr-foot .btn{margin-top:8px}
+.co{display:grid;gap:14px;padding:12px 0 18px}
+.co h3{font-size:1.3rem;text-transform:uppercase}
+
+/* ---------- Modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+.modal-box{position:relative;background:var(--white);width:min(600px,100%);max-height:100%;overflow:auto;border-radius:4px;border-top:4px solid var(--orange);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-box.wide{width:min(820px,100%)}
+.modal-head{display:flex;align-items:center;gap:12px;padding:18px 22px 12px;position:sticky;top:0;background:var(--white);z-index:1}
+.modal-head h2{font-size:1.7rem;text-transform:uppercase;font-weight:800;flex:1}
+.modal-head .icon-btn{color:var(--text);border-color:var(--line-2)}
+.modal-body{padding:8px 26px 28px;display:grid;gap:16px}
+.modal-body h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;margin-top:6px}
+.modal-body p,.modal-body li{font-size:.95rem;color:#30343A;max-width:68ch}
+.modal-body ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ph{background:#FFF4CC;padding:0 4px;border-radius:2px}
+.acc-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden}
+.acc-tab{background:var(--white);border:0;padding:10px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.acc-tab.is-on{background:var(--ink);color:var(--white)}
+.acc-tab[data-acc="b2b"].is-on{background:var(--blue)}
+.switch-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:3px;padding:12px 14px}
+.switch-row b{display:block}
+.switch-row small{color:var(--muted)}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.switch span{position:absolute;inset:0;background:var(--line-2);border-radius:13px;transition:background-color .15s}
+.switch span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .15s}
+.switch input:checked + span{background:var(--orange)}
+.switch input:checked + span::after{transform:translateX(20px)}
+.switch input:disabled + span{opacity:.6}
+.switch input:focus-visible + span{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ---------- Cookies, ir arriba, avisos ---------- */
+.cookies{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ink);color:var(--on-dark);border-top:3px solid var(--orange);padding-bottom:env(safe-area-inset-bottom,0px)}
+.cookies .wrap{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;padding-block:16px}
+.cookies p{flex:1 1 420px;font-size:.92rem;color:var(--on-dark-muted);min-width:0}
+.cookies p b{color:var(--white)}
+.cookies .row{display:flex;gap:8px;flex-wrap:wrap}
+.totop{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + var(--cookie-h,0px) + env(safe-area-inset-bottom,0px));z-index:65;width:48px;height:48px;background:var(--orange);color:var(--ink);border:0;border-radius:3px;display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,bottom .2s}
+.totop.is-on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--orange-press)}
+.totop .ico{stroke-width:2.4}
+.toast{position:fixed;left:50%;bottom:calc(24px + var(--cookie-h,0px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:120;background:var(--ink);color:var(--white);padding:12px 16px;border-left:4px solid var(--orange);border-radius:3px;max-width:min(520px,calc(100% - 32px));box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:.93rem}
+body.b2b .toast{border-left-color:var(--blue-on-dark)}
+</style>
+
+<!-- ===================== BARRA SUPERIOR ===================== -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <div class="mode-tabs" role="tablist" aria-label="Tipo de cliente">
+      <button class="mode-tab is-on" role="tab" id="tab-b2c" data-mode="b2c" aria-selected="true">
+        <span class="mt-k">Particulares</span><span class="mt-s">Tienda abierta · precios con IVA</span>
+      </button>
+      <button class="mode-tab" role="tab" id="tab-b2b" data-mode="b2b" aria-selected="false">
+        <span class="mt-k">Empresas y Profesionales</span><span class="mt-s">Portal B2B · precios netos</span>
+      </button>
+    </div>
+    <div class="topbar-info">
+      <span class="tb-item tb-addr"><svg class="ico" viewBox="0 0 24 24" data-i="pin"></svg>Avda de Castellbisbal, 60 · 08191 Rubí</span>
+      <a class="tb-item tb-phone" href="tel:+34931648603"><svg class="ico" viewBox="0 0 24 24" data-i="phone"></svg>93 164 86 03</a>
+      <span class="tb-item open-state" data-open-state>L–V 08:00–13:00 · 15:00–19:00</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CABECERA ===================== -->
+<header class="site-header" id="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="#inicio" aria-label="OKALMA, ir al inicio">
+      <!-- Logotipo oficial de OKALMA (emblema + logotipo en texto, versión blanca para fondo oscuro) -->
+      <img class="emb" src="img/logo-emblema.png" alt="" width="50" height="50">
+      <img class="wm" src="img/logo-texto-blanco.png" alt="OKALMA" width="122" height="25">
+    </a>
+    <nav class="mainnav" id="mainnav" aria-label="Menú principal">
+      <button class="nav-cats" id="btn-mega" aria-expanded="false" aria-controls="mega"><svg class="ico" viewBox="0 0 24 24" data-i="menu"></svg>Categorías</button>
+      <a href="#inicio">Inicio</a>
+      <a href="#donde">Dónde estamos</a>
+      <a href="#catalogos">Catálogos</a>
+      <a href="#comprar">Cofan</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#alquiler">Alquiler</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="hdr-actions">
+      <button class="hdr-btn" id="btn-account" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" data-i="user"></svg><span class="lbl" id="account-lbl">Mi cuenta</span></button>
+      <button class="hdr-btn" id="btn-cart" aria-haspopup="dialog" aria-controls="cart"><svg class="ico" viewBox="0 0 24 24" data-i="cart"></svg><span class="lbl">Cesta</span><b class="cart-count" id="cart-count">0</b></button>
+      <button class="hdr-btn hdr-burger" id="btn-burger" aria-expanded="false" aria-controls="mainnav"><svg class="ico" viewBox="0 0 24 24" data-i="menu"></svg><span class="sr">Abrir menú</span></button>
+    </div>
+  </div>
+  <div class="mega" id="mega" hidden>
+    <div class="wrap">
+      <div class="mega-in" id="mega-in"></div>
+      <div class="mega-foot">
+        <span>17 familias de producto · más de 20.000 referencias en tienda y bajo pedido</span>
+        <span><button class="btn btn-sm btn-ghost-d" data-cat="0">Ver todo el catálogo</button> <a class="btn btn-sm btn-ghost-d" href="#comprar" data-close-mega>Catálogo Cofan</a> <a class="btn btn-sm btn-orange" href="#mostrador" data-close-mega>¿No lo encuentras?</a></span>
+      </div>
+    </div>
+  </div>
+  <div class="b2b-ribbon only-b2b" id="b2b-ribbon">
+    <div class="wrap">
+      <b>Portal Empresas</b><span class="sep">|</span>
+      <span>Construcciones Vallès S.L. <em>(cuenta de ejemplo)</em></span><span class="sep">|</span>
+      <span>Cliente 004217 · Tarifa B</span><span class="sep">|</span>
+      <span>Precios netos sin IVA · venta por cajas</span>
+      <span class="rb-actions"><button type="button" data-goto="portal">Panel de empresa</button><button type="button" data-mode="b2c">Salir del portal</button></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ===================== HERO + ASISTENTE ===================== -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Ferretería · Venta y alquiler de maquinaria · Rubí (Barcelona)</p>
+      <h1>Lo que necesites, <span>te lo conseguimos al momento.</span></h1>
+      <p class="lede">El mismo mostrador de la <b>Avda de Castellbisbal</b>, ahora también online. Cuéntanos qué tienes entre manos y te decimos qué usar, cuánto y cómo.</p>
+
+      <form class="assist" id="assist-form" role="search" autocomplete="off">
+        <div class="assist-head">
+          <span class="assist-badge">Asistente Técnico de OKALMA</span>
+          <span class="assist-sub">Escribe el trabajo, no la referencia.</span>
+        </div>
+        <label for="assist-q" class="sr">Describe qué necesitas hacer</label>
+        <div class="assist-bar">
+          <svg class="ico" viewBox="0 0 24 24" data-i="search"></svg>
+          <input id="assist-q" name="q" type="text" placeholder="Ej.: colgar un soporte pesado en pared de pladur" value="Colgar un soporte pesado en pared de pladur">
+          <button class="btn btn-orange" type="submit">Consultar</button>
+        </div>
+        <div class="assist-chips" id="assist-chips">
+          <span>Prueba con:</span>
+        </div>
+      </form>
+    </div>
+
+    <aside class="hero-photo" aria-label="Contacto directo">
+      <img src="img/tienda-mostrador.jpg" alt="Mostrador de la ferretería OKALMA en Rubí" width="900" height="1350" fetchpriority="high">
+      <div class="hp-card">
+        <small>Mostrador · Rubí</small>
+        <div class="side-phone">
+          <a href="tel:+34931648603">93 164 86 03</a>
+          <button class="icon-btn" type="button" data-copy="93 164 86 03" aria-label="Copiar teléfono"><svg class="ico" viewBox="0 0 24 24" data-i="copy"></svg></button>
+        </div>
+        <p class="side-status open-state" data-open-state>Horario L–V</p>
+        <div class="side-actions">
+          <a class="btn btn-orange btn-sm" href="tel:+34931648603"><svg class="ico" viewBox="0 0 24 24" data-i="phone"></svg>Llamar</a>
+          <a class="btn btn-ghost-d btn-sm" href="https://wa.me/34931648603?text=Hola%20OKALMA%2C%20busco%20una%20pieza%3A%20" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" data-i="wa"></svg>WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</section>
+
+<!-- ===================== RESPUESTA DEL ASISTENTE ===================== -->
+<section class="assist-section" id="asistente" aria-live="polite">
+  <div class="wrap" id="assist-out"></div>
+</section>
+
+<!-- ===================== PORTAL B2B ===================== -->
+<section class="portal only-b2b" id="portal">
+  <div class="wrap">
+    <div class="portal-top">
+      <div>
+        <p class="eyebrow">Área Empresas y Profesionales</p>
+        <h2>Panel de empresa</h2>
+      </div>
+      <span class="erp" title="Los datos se leerán del ERP cuando se conecte">Preparado para SQL Pyme · conexión pendiente</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Cliente</span><b>Construcciones Vallès S.L.</b><small class="note">Nº 004217 · datos de ejemplo</small></div>
+      <div class="kpi"><span>Tarifa asignada</span><b>Tarifa B</b><small class="note">Hasta −25 % en tornillería</small></div>
+      <div class="kpi"><span>Riesgo disponible</span><b class="num">5.470,75 €</b><div class="bar" aria-hidden="true"><i style="width:54.4%"></i></div><small class="note">de 12.000,00 € concedidos</small></div>
+      <div class="kpi"><span>Forma de pago habitual</span><b id="kpi-pay">Giro 60 días</b><small class="note">Vencimientos días 10 y 25</small></div>
+    </div>
+    <div class="portal-grid">
+      <div class="pc">
+        <h3><svg class="ico" viewBox="0 0 24 24" data-i="torn"></svg>Pedido rápido por código</h3>
+        <p class="hint">Escribe la referencia y el número de cajas, o pega varias líneas desde tu hoja de pedido.</p>
+        <form class="qo-row" id="qo-form" autocomplete="off">
+          <div class="field"><label class="sr" for="qo-ref">Referencia</label><input class="inp mono" id="qo-ref" list="qo-refs" placeholder="Referencia, ej. TOR-2105"></div>
+          <div class="field"><label class="sr" for="qo-qty">Cajas</label><input class="inp num" id="qo-qty" type="number" min="1" value="1"></div>
+          <button class="btn btn-blue" type="submit">Añadir línea</button>
+        </form>
+        <datalist id="qo-refs"></datalist>
+        <div class="qo-paste">
+          <label class="sr" for="qo-paste">Pegar líneas</label>
+          <textarea class="inp mono" id="qo-paste" placeholder="REFERENCIA;CAJAS&#10;FIJ-1110;2&#10;SEG-9105;4"></textarea>
+          <button class="btn btn-ghost" type="button" id="qo-parse">Cargar líneas</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>Referencia</th><th>Artículo</th><th class="r">Cajas</th><th class="r">Unidades</th><th class="r">Neto</th><th></th></tr></thead>
+            <tbody id="qo-body"></tbody>
+          </table>
+        </div>
+        <div class="qo-foot">
+          <span class="note" id="qo-sum"></span>
+          <button class="btn btn-blue" type="button" id="qo-send">Pasar pedido a la cesta</button>
+        </div>
+      </div>
+      <div class="pc">
+        <h3><svg class="ico" viewBox="0 0 24 24" data-i="calendar"></svg>Forma de pago</h3>
+        <p class="hint">Se aplica a los pedidos de este portal. Los cambios de condiciones los acuerda administración.</p>
+        <div class="pay-opts" id="pay-opts">
+          <label class="pay-opt"><input type="radio" name="pay" value="Giro 30 días"><span><b>Giro 30 días</b><small>Domiciliación a 30 días fecha factura</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Giro 60 días" checked><span><b>Giro 60 días</b><small>Forma de pago habitual de tu cuenta</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Transferencia"><span><b>Transferencia</b><small>Pago anticipado, sin consumir riesgo</small></span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Contado en tienda"><span><b>Contado en tienda</b><small>Al recoger en Avda de Castellbisbal, 60</small></span></label>
+        </div>
+      </div>
+      <div class="pc pc-docs">
+        <h3><svg class="ico" viewBox="0 0 24 24" data-i="file"></svg>Albaranes y facturas</h3>
+        <p class="hint">Documentos de ejemplo. Al conectar SQL Pyme se descargarán los PDF originales.</p>
+        <div class="doc-tabs" role="tablist">
+          <button class="doc-tab is-on" role="tab" data-doc="alb" aria-selected="true">Albaranes</button>
+          <button class="doc-tab" role="tab" data-doc="fac" aria-selected="false">Facturas</button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl" id="doc-table"></table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MOSTRADOR EXPRÉS ===================== -->
+<section class="express sec" id="mostrador">
+  <div class="wrap express-in">
+    <div>
+      <p class="eyebrow">Mostrador Exprés OKALMA</p>
+      <h2>¿No encuentras una pieza? <span>Te la conseguimos al momento.</span></h2>
+      <p class="sub">Un recambio descatalogado o una medida que no sale en ningún catálogo. Descríbelo, adjunta una foto y lo recibe directamente el equipo de la tienda.</p>
+      <figure class="express-photo" style="margin-inline:0;margin-bottom:0"><img src="img/mostrador-detalle.jpg" alt="Mostrador de OKALMA con producto en exposición" width="900" height="1350" loading="lazy"><figcaption>Nuestro mostrador en Rubí</figcaption></figure>
+      <div class="direct">
+        <a href="tel:+34931648603"><svg class="ico" viewBox="0 0 24 24" data-i="phone"></svg><span><small>Llamar al mostrador</small><b>93 164 86 03</b></span></a>
+        <!-- WhatsApp de mostrador: sustituir por el número móvil de WhatsApp de la tienda -->
+        <a href="https://wa.me/34931648603?text=Hola%20OKALMA%2C%20busco%20una%20pieza%3A%20" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" data-i="wa"></svg><span><small>WhatsApp de mostrador</small><b>Enviar foto</b></span></a>
+      </div>
+    </div>
+
+    <form class="express-form" id="express-form" novalidate>
+      <div id="express-fields" style="display:grid;gap:16px">
+        <h3>Envía tu consulta al mostrador</h3>
+        <div class="field">
+          <label for="mx-desc">¿Qué pieza o suministro buscas?</label>
+          <textarea class="inp" id="mx-desc" placeholder="Ej.: rodamiento para hormigonera antigua, eje de 25 mm. Adjunto foto de la pieza rota."></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label for="mx-ref">Referencia o medidas <span class="note">(si las tienes)</span></label><input class="inp" id="mx-ref" placeholder="Ej.: 6205-2RS · 25×52×15"></div>
+          <div class="field"><span class="lbl">¿Para cuándo?</span>
+            <div class="seg" role="radiogroup" aria-label="Urgencia">
+              <label><input type="radio" name="mx-when" value="Hoy" checked>Hoy</label>
+              <label><input type="radio" name="mx-when" value="Esta semana">Esta semana</label>
+              <label><input type="radio" name="mx-when" value="Sin prisa">Sin prisa</label>
+            </div>
+          </div>
+        </div>
+        <label class="drop" id="mx-drop" for="mx-file">
+          <svg class="ico" viewBox="0 0 24 24" data-i="upload"></svg>
+          <b>Adjunta una foto o la referencia</b>
+          <small>Arrastra aquí o pulsa para elegir · JPG, PNG o PDF · hasta 4 archivos</small>
+          <input type="file" id="mx-file" accept="image/*,.pdf" multiple class="sr">
+        </label>
+        <div class="thumbs" id="mx-thumbs"></div>
+        <div class="form-grid">
+          <div class="field"><label for="mx-name">Nombre</label><input class="inp" id="mx-name" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="mx-phone">Teléfono o correo</label><input class="inp" id="mx-phone" autocomplete="tel" placeholder="600 000 000"></div>
+        </div>
+        <div class="field"><span class="lbl">¿Cómo te contestamos?</span>
+          <div class="seg" role="radiogroup" aria-label="Forma de contacto">
+            <label><input type="radio" name="mx-how" value="Llamada" checked>Llamada</label>
+            <label><input type="radio" name="mx-how" value="WhatsApp">WhatsApp</label>
+            <label><input type="radio" name="mx-how" value="Correo">Correo</label>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="mx-legal"><span>He leído la <button type="button" class="link" data-legal="privacidad">política de privacidad</button> y acepto que OKALMA me contacte para esta consulta.</span></label>
+        <p class="form-msg" id="mx-msg" role="alert"></p>
+        <button class="btn btn-orange btn-block" type="submit">Enviar al mostrador de Rubí</button>
+      </div>
+      <div id="express-done" hidden></div>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== CATEGORÍAS ===================== -->
+<section class="cats-sec sec light" id="categorias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Catálogo OKALMA</p>
+        <h2>17 familias, un solo mostrador</h2>
+        <p class="sub">La misma organización que en la tienda. Entra por familia o pregunta al Asistente Técnico si no sabes cómo se llama lo que buscas.</p>
+      </div>
+      <button class="btn btn-ghost" data-cat="0">Ver todo el catálogo<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></button>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGO ===================== -->
+<section class="catalog sec light" id="catalogo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow" id="catalog-eyebrow">Tienda online</p>
+        <h2 id="catalog-title">Todo el catálogo</h2>
+        <p class="sub only-b2c">Precios con IVA incluido. Compra por unidades o blísters y recoge hoy en Rubí.</p>
+        <p class="sub only-b2b">Precios netos de tu Tarifa B sin IVA. Las cantidades se piden por cajas o embalaje industrial; ves el stock real del almacén.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="search field"><label class="sr" for="cat-q">Buscar en el catálogo</label><svg class="ico" viewBox="0 0 24 24" data-i="search"></svg><input class="inp" id="cat-q" type="search" placeholder="Nombre, marca o referencia (ej. FIJ-1052)"></div>
+      <div class="field"><label class="sr" for="cat-sort">Ordenar</label>
+        <select class="inp" id="cat-sort">
+          <option value="rel">Orden: familia</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+          <option value="name">Nombre A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="fchips" id="fchips" role="toolbar" aria-label="Filtrar por familia"></div>
+    <div class="result-line"><label class="stock-toggle"><input type="checkbox" id="cat-stock" checked>Solo artículos en stock</label><span id="cat-count"></span><span class="sync" data-sync>Stock de ejemplo · conexión con SQL Pyme pendiente</span></div>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="more"><button class="btn btn-ghost" id="cat-more" hidden>Ver más artículos</button></div>
+    <div class="notfound">
+      <div><b>¿No encuentras lo que buscas?</b><p>Aquí ves lo que tenemos en stock. Para el resto, dos caminos.</p></div>
+      <div class="row"><a class="btn btn-ghost" data-cofan href="#comprar" target="_blank" rel="noopener">Catálogo ampliado Cofan</a><button class="btn btn-orange" type="button" data-express-q>Te lo buscamos</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORMAS DE COMPRAR / COFAN ===================== -->
+<section class="buy-sec sec light" id="comprar">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Comprar online</p>
+        <h2>Tres formas de comprar</h2>
+        <p class="sub">Lo que tenemos en stock lo vendemos y servimos desde Rubí. Para el catálogo ampliado, compra directamente en Cofan.</p>
+      </div>
+    </div>
+    <div class="buyways">
+      <div class="way">
+        <svg class="ico" viewBox="0 0 24 24" data-i="box"></svg>
+        <h3>Stock OKALMA</h3>
+        <p>Artículos disponibles en nuestro almacén, con precio y stock al día.</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Recogida hoy en tienda o entrega</span></li><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Precios de tu tarifa si eres empresa</span></li></ul>
+        <button class="btn btn-orange" type="button" data-cat="0">Ver artículos en stock</button>
+        <span class="who">Vende y sirve: OKALMA</span>
+      </div>
+      <div class="way cofan">
+        <span class="cofan-mark">COFAN</span>
+        <h3>Compra online Cofan</h3>
+        <p>Catálogo ampliado en la tienda online de Cofan. Al finalizar la compra entra con tu cuenta, con tus ofertas, o créate una.</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Miles de referencias más</span></li><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Cuenta propia con ofertas</span></li></ul>
+        <a class="btn btn-orange" data-cofan href="#comprar" target="_blank" rel="noopener">Ir a la tienda Cofan<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></a>
+        <span class="who">Se abre la web de Cofan · pedido gestionado por Cofan</span>
+      </div>
+      <div class="way">
+        <svg class="ico" viewBox="0 0 24 24" data-i="search"></svg>
+        <h3>Te lo buscamos</h3>
+        <p>¿No aparece en ninguna de las dos? Mándanos foto o referencia y lo buscamos por ti.</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Te contesta una persona del mostrador</span></li><li><svg class="ico" viewBox="0 0 24 24" data-i="check"></svg><span>Precio y plazo antes de pedir</span></li></ul>
+        <a class="btn btn-ghost" href="#mostrador">Ir al Mostrador Exprés</a>
+        <span class="who">Gestiona: mostrador OKALMA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VESTUARIO LABORAL ===================== -->
+<section class="workwear sec" id="vestuario">
+  <div class="hv-stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="ww-top">
+      <div>
+        <p class="eyebrow">Ropa de industria y vestuario laboral</p>
+        <h2>Equipado de <span>pies a cabeza</span>, con la norma que pide tu trabajo</h2>
+        <p class="sub">Calzado de seguridad, alta visibilidad, impermeables, guantes y EPI. Elige tu talla al añadir; si dudas, ven a probártela.</p>
+      </div>
+      <ul class="norms">
+        <li class="norm"><code>EN ISO 20345 · S3</code><span>Calzado con puntera, plantilla antiperforación e hidrofugado</span></li>
+        <li class="norm"><code>EN ISO 20471 · Clase 2/3</code><span>Alta visibilidad para vía pública y obra</span></li>
+        <li class="norm"><code>EN 343</code><span>Protección frente a lluvia y frío</span></li>
+        <li class="norm"><code>EN 388 · EN 166</code><span>Guantes y gafas de protección</span></li>
+      </ul>
+    </div>
+    <div class="ww-grid" id="ww-grid"></div>
+    <div class="ww-foot">
+      <span>¿Equipas a una cuadrilla? Desde el Portal Empresas lo pides por tallas y te lo preparamos por caja.</span>
+      <button class="btn btn-orange" data-cat="10">Ver todo Material de seguridad</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ALQUILER ===================== -->
+<section class="rent sec light" id="alquiler">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Venta y alquiler de maquinaria</p>
+        <h2>Alquila la máquina, llévate la ficha</h2>
+        <p class="sub">Elige la máquina, reserva día y hora de recogida y consulta su ficha técnica y condiciones cuando lo necesites.</p>
+      </div>
+    </div>
+    <div class="machines" id="machines" role="tablist" aria-label="Máquinas en alquiler"></div>
+    <div class="rent-detail">
+      <article class="msum" id="msum"></article>
+      <form class="booking" id="booking" novalidate>
+        <h3><svg class="ico" viewBox="0 0 24 24" data-i="calendar"></svg>Reserva</h3>
+        <p class="bk-m" id="bk-machine"></p>
+        <div class="cal" id="bk-cal" aria-label="Disponibilidad"></div>
+        <div class="bk-grid">
+          <div class="field"><label for="bk-start">Fecha de recogida</label><input class="inp num" type="date" id="bk-start"></div>
+          <div class="field"><label for="bk-tp">Hora de recogida</label><select class="inp num" id="bk-tp"></select></div>
+          <div class="field"><label for="bk-end">Fecha de devolución</label><input class="inp num" type="date" id="bk-end"></div>
+          <div class="field"><label for="bk-tr">Hora de devolución</label><select class="inp num" id="bk-tr"></select></div>
+        </div>
+        <p class="hours-note"><svg class="ico" viewBox="0 0 24 24" data-i="clock"></svg><span>Recogidas y devoluciones de lunes a viernes no festivos, de 08:00 a 13:00 y de 15:00 a 19:00. Solo se facturan días laborables; desde 5 días, −15 %. <span class="sync" data-sync-rent>Disponibilidad de ejemplo</span></span></p>
+        <div class="bk-sum" id="bk-sum"></div>
+        <button class="btn btn-orange btn-block" type="submit" id="bk-add" style="margin-top:14px">Añadir reserva a la cesta</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICIOS ===================== -->
+<section class="services-sec sec light" id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Servicios OKALMA</p>
+        <h2>Cuatro pilares de servicio</h2>
+        <p class="sub">Las últimas novedades del mercado, con trato personalizado.</p>
+      </div>
+    </div>
+    <div class="services-wrap">
+      <figure class="svc-photo" style="margin:0"><img src="img/furgoneta-reparto.jpg" alt="Furgoneta de reparto de OKALMA cargando pedido" width="900" height="1350" loading="lazy"><figcaption>Reparto desde nuestra nave de Rubí</figcaption></figure>
+      <div class="services">
+        <div class="svc"><svg class="ico" viewBox="0 0 24 24" data-i="maq"></svg><h3>Alquiler</h3><p>Maquinaria de obra y taller por días, con reserva de hora y ficha técnica.</p><a href="#alquiler">Reservar máquina<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></a></div>
+        <div class="svc"><svg class="ico" viewBox="0 0 24 24" data-i="manual"></svg><h3>Asistencia técnica</h3><p>Revisión y puesta a punto de herramienta. Gestionamos garantías y recambios.</p><a href="#contacto" data-subject="Asistencia técnica">Pedir revisión<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></a></div>
+        <div class="svc"><svg class="ico" viewBox="0 0 24 24" data-i="truck"></svg><h3>Entrega</h3><p>Recogida en tienda o entrega en obra y empresa en Rubí y alrededores.</p><a href="#contacto" data-subject="Entrega en obra">Consultar entrega<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></a></div>
+        <div class="svc"><svg class="ico" viewBox="0 0 24 24" data-i="chat"></svg><h3>Asesoramiento</h3><p>Profesionales de mostrador que te dicen qué material usar y cuánto.</p><a href="#inicio" data-focus-assist>Preguntar ahora<svg class="ico" viewBox="0 0 24 24" data-i="arrow"></svg></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MARCAS ===================== -->
+<section class="brands-sec light" id="marcas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Marcas oficiales</p>
+        <h2>Trabajamos con fabricantes de referencia</h2>
+      </div>
+      <p class="sub" style="color:var(--muted);max-width:46ch">Fabricantes presentes en nuestra tienda.</p>
+    </div>
+    <div class="brands" id="brands"></div>
+  </div>
+</section>
+
+<!-- ===================== CATÁLOGOS ===================== -->
+<section class="catalogs-sec sec light" id="catalogos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Catálogos</p>
+        <h2>Consulta nuestros catálogos</h2>
+        <p class="sub">Versiones para consultar en la web o descargar en PDF.</p>
+      </div>
+    </div>
+    <div class="catalogs">
+      <div class="cover"><div class="cover-art"><span class="yr">2026</span><b>Catálogo general</b></div><div class="cover-body"><div class="row"><button class="btn btn-sm btn-dark" data-cat="0">Ver en la web</button><button class="btn btn-sm btn-ghost" data-pdf>PDF</button></div></div></div>
+      <div class="cover"><div class="cover-art orange"><span class="yr">2026</span><b>Vestuario laboral y EPI</b></div><div class="cover-body"><div class="row"><a class="btn btn-sm btn-dark" href="#vestuario">Ver en la web</a><button class="btn btn-sm btn-ghost" data-pdf>PDF</button></div></div></div>
+      <div class="cover"><div class="cover-art blue"><span class="yr">2026</span><b>Tornillería y fijación</b></div><div class="cover-body"><div class="row"><button class="btn btn-sm btn-dark" data-cat="14">Ver en la web</button><button class="btn btn-sm btn-ghost" data-pdf>PDF</button></div></div></div>
+      <div class="cover"><div class="cover-art steel"><span class="yr">2026</span><b>Tarifa de alquiler</b></div><div class="cover-body"><div class="row"><a class="btn btn-sm btn-dark" href="#alquiler">Ver en la web</a><button class="btn btn-sm btn-ghost" data-pdf>PDF</button></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DÓNDE ESTAMOS + CONTACTO ===================== -->
+<section class="visit sec" id="donde">
+  <div class="wrap visit-in">
+    <div class="where">
+      <div>
+        <p class="eyebrow">Dónde estamos</p>
+        <h2>Ven al mostrador</h2>
+      </div>
+      <figure class="map" style="margin:0"><img src="img/fachada-panoramica.jpg" alt="Fachada de la nave de OKALMA en Avda de Castellbisbal, 60, Rubí" width="1333" height="1060" loading="lazy"><figcaption class="map-cap">Entrada por Avda de Castellbisbal, 60</figcaption></figure>
+      <div class="where-grid">
+        <div class="addr">
+          <b>Avda de Castellbisbal, 60</b>
+          <p>08191 Rubí (Barcelona), España</p>
+          <p style="margin-top:10px"><a href="tel:+34931648603" style="color:#fff;font-weight:600;text-decoration:none">93 164 86 03</a></p>
+          <div class="row">
+            <a class="btn btn-sm btn-orange" href="https://www.google.com/maps/search/?api=1&query=Avda%20de%20Castellbisbal%2060%2C%2008191%20Rub%C3%AD" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" data-i="pin"></svg>Cómo llegar</a>
+            <button class="btn btn-sm btn-ghost-d" data-copy="Avda de Castellbisbal, 60, 08191 Rubí, España">Copiar dirección</button>
+          </div>
+        </div>
+        <div>
+          <p class="open-state" data-open-state style="margin-bottom:8px">Horario</p>
+          <table class="hours" id="hours"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-card" id="contacto">
+      <p class="eyebrow">Contacto</p>
+      <h2>Escríbenos</h2>
+      <p class="note" style="margin-top:6px">Para presupuestos, cuentas de empresa, asistencia técnica o cualquier duda. Te responde el equipo de la tienda.</p>
+      <form id="contact-form" novalidate>
+        <div id="ct-fields" style="display:grid;gap:14px">
+          <div class="form-grid">
+            <div class="field"><label for="ct-name">Nombre</label><input class="inp" id="ct-name" autocomplete="name"></div>
+            <div class="field"><label for="ct-mail">Correo electrónico</label><input class="inp" id="ct-mail" type="email" autocomplete="email"></div>
+            <div class="field"><label for="ct-tel">Teléfono <span class="note">(opcional)</span></label><input class="inp" id="ct-tel" type="tel" autocomplete="tel"></div>
+            <div class="field"><label for="ct-subject">Asunto</label>
+              <select class="inp" id="ct-subject">
+                <option>Consulta general</option><option>Presupuesto</option><option>Alta como empresa</option><option>Alquiler de maquinaria</option><option>Asistencia técnica</option><option>Entrega en obra</option>
+              </select>
+            </div>
+            <div class="field full"><label for="ct-msg">Mensaje</label><textarea class="inp" id="ct-msg"></textarea></div>
+          </div>
+          <label class="check"><input type="checkbox" id="ct-legal"><span>Acepto la <button type="button" class="link" data-legal="privacidad">política de privacidad</button>.</span></label>
+          <p class="form-msg" id="ct-err" role="alert"></p>
+          <button class="btn btn-orange" type="submit">Enviar mensaje</button>
+        </div>
+        <div id="ct-done" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== PIE ===================== -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo"><img class="emb" src="img/logo-emblema.png" alt="" width="64" height="64"><img class="wm" src="img/logo-texto-blanco.png" alt="OKALMA" width="146" height="30"></div>
+      <p class="foot-desc">Ferretería - Venta y alquiler de maquinaria. Nos renovamos constantemente, para poder llevar a nuestro cliente, las últimas novedades en el mercado, ofreciendo un trato personalizado.</p>
+      <div class="social">
+        <a href="https://facebook.com/okalma.es" target="_blank" rel="noopener" aria-label="Facebook de OKALMA"><svg class="fill-ico" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.7-4h-3.7V8.9c0-.6.3-.9.9-.9z"/></svg></a>
+        <a href="https://twitter.com/Okalma7" target="_blank" rel="noopener" aria-label="Twitter de OKALMA"><svg class="fill-ico" viewBox="0 0 24 24"><path d="M3.5 3.5h5l4.1 5.7 4.9-5.7h2.6l-6.3 7.3 7.2 9.7h-5l-4.4-6-5.2 6H3.8l6.6-7.6z"/></svg></a>
+        <a href="https://pinterest.com/okalmainfo" target="_blank" rel="noopener" aria-label="Pinterest de OKALMA"><svg class="fill-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 2 1.6 2 1.9 0 3.4-2 3.4-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4l.1.4-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.8-2.4 6.8-5.7 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2 1-.9 2.2-1.4 2.9A10 10 0 1 0 12 2z"/></svg></a>
+        <a href="https://instagram.com/okalma/" target="_blank" rel="noopener" aria-label="Instagram de OKALMA"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Tienda</h4>
+      <ul>
+        <li><button class="fl" data-cat="0">Catálogo completo</button></li>
+        <li><a href="#vestuario">Vestuario laboral</a></li>
+        <li><a href="#alquiler">Alquiler de maquinaria</a></li>
+        <li><a href="#comprar">Compra online Cofan</a></li>
+        <li><a href="#mostrador">Mostrador Exprés</a></li>
+        <li><button class="fl" data-mode="b2b">Portal Empresas</button></li>
+        <li><a href="#marcas">Marcas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Información</h4>
+      <ul>
+        <li><button class="fl" data-legal="envio">Envío</button></li>
+        <li><button class="fl" data-legal="terminos">Términos y condiciones de uso</button></li>
+        <li><button class="fl" data-legal="sobre">Sobre nosotros</button></li>
+        <li><button class="fl" data-legal="pago">Pago seguro</button></li>
+        <li><button class="fl" data-legal="privacidad">Política de privacidad</button></li>
+        <li><button class="fl" data-legal="cookies">Cookies</button></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li>Avda de Castellbisbal, 60<br>08191 Rubí, España</li>
+        <li><a href="tel:+34931648603" style="color:#fff;font-weight:600">93 164 86 03</a></li>
+        <li>Lunes a Viernes<br>08:00 - 13:00 y 15:00 - 19:00</li>
+        <li class="open-state" data-open-state></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 OKALMA · okalma.es</span>
+    <nav aria-label="Legal">
+      <button class="fl" data-legal="privacidad">Privacidad</button>
+      <button class="fl" data-legal="cookies">Cookies</button>
+      <button class="fl" data-cookie-config>Configurar cookies</button>
+    </nav>
+  </div>
+</footer>
+
+<!-- ===================== CAPAS ===================== -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="dr-head">
+    <h2 id="cart-title">Cesta</h2>
+    <span class="mode-pill" id="cart-mode">Particular</span>
+    <button class="icon-btn" type="button" data-close aria-label="Cerrar cesta"><svg class="ico" viewBox="0 0 24 24" data-i="close"></svg></button>
+  </div>
+  <div class="dr-body" id="cart-body"></div>
+  <div class="dr-foot" id="cart-foot"></div>
+</aside>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="scrim" data-close style="z-index:auto"></div>
+  <div class="modal-box" id="modal-box">
+    <div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" data-i="close"></svg></button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div class="cookies" id="cookies" hidden role="region" aria-label="Aviso de cookies">
+  <div class="wrap">
+    <p><b>Usamos cookies.</b> Las necesarias hacen funcionar la cesta y tu sesión. Con tu permiso usaremos también cookies de análisis y de marketing. Puedes cambiarlo cuando quieras en <button class="link" style="color:#fff" data-legal="cookies">Política de cookies</button>.</p>
+    <div class="row">
+      <button class="btn btn-sm btn-ghost-d" data-cookie-config>Configurar</button>
+      <button class="btn btn-sm btn-ghost-d" data-cookie="reject">Solo necesarias</button>
+      <button class="btn btn-sm btn-orange" data-cookie="accept">Aceptar todas</button>
+    </div>
+  </div>
+</div>
+
+<button class="totop" id="totop" type="button" aria-label="Ir arriba"><svg class="ico" viewBox="0 0 24 24" data-i="up"></svg></button>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const IVA = 0.21;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt = n => n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+/* ---------------- Iconos (trazo técnico 24×24) ---------------- */
+const I = {
+  manual: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>',
+  neum: '<circle cx="12" cy="13.5" r="7"/><path d="M12 13.5l3.5-3.5M9 3h6M12 3v3.5M5 13.5h1.5M17.5 13.5H19"/>',
+  maq: '<rect x="2.5" y="8" width="13.5" height="9" rx="4.5"/><circle cx="6" cy="19.5" r="1.5"/><circle cx="12.5" cy="19.5" r="1.5"/><path d="M16 12.5h5M21 12.5V8.5M7 8V5h5v3"/>',
+  abr: '<circle cx="9" cy="12" r="6.5"/><circle cx="9" cy="12" r="1.5"/><path d="M17 3.5v13l2 3.5 2-3.5v-13zM17 8l4 1.5M17 12l4 1.5"/>',
+  pint: '<rect x="3" y="3" width="14" height="5" rx="1"/><path d="M17 5.5h3v6h-8v3"/><rect x="10" y="14.5" width="4" height="7" rx="1"/>',
+  cerr: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L20 3M16 7l3 3M18.5 4.5l2 2"/>',
+  elec: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  fij: '<path d="M8 3h8v12l-4 6-4-6z"/><path d="M8 7.5h8M8 11.5h8"/>',
+  cable: '<rect x="2" y="9" width="11" height="6" rx="3"/><rect x="11" y="9" width="11" height="6" rx="3"/>',
+  seg: '<path d="M3 18h18M5 18v-2a7 7 0 0 1 14 0v2M10 9.3V6h4v3.3"/>',
+  sen: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.3v.1"/>',
+  auto: '<path d="M3 11h10l2.5 3H20l2-3.5"/><path d="M3 11v7h13l4-4"/><path d="M7 11V8h4M5 8h8"/>',
+  agro: '<path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M5 20l9-9"/>',
+  torn: '<path d="M7 3h10v4H7z"/><path d="M10 7v11l2 3 2-3V7"/><path d="M10 10.5l4 1.5M10 14l4 1.5"/>',
+  asv: '<path d="M3 9h18l-2 11H5z"/><path d="M8 9l3-6M16 9l-3-6M9 13v3M15 13v3M12 13v3"/>',
+  epo: '<path d="M3 5h12v6H3z"/><path d="M15 7h4M19 6v3h2"/><path d="M7 11l-1.5 9h5L12 11"/>',
+  ofi: '<rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 2.5h6v3H9zM8.5 10h7M8.5 13.5h7M8.5 17h4"/>',
+  boot: '<path d="M6 3h6v8.5l6.2 2.4A3 3 0 0 1 20 16.7V19H6z"/><path d="M6 15.5h14M9 6h3M9 9h3"/>',
+  jacket: '<path d="M8.5 3L12 6l3.5-3L20 5.5V21H4V5.5z"/><path d="M12 6v15M4 12.5h16M4 15.5h16"/>',
+  pants: '<path d="M6 3h12l1 18h-5l-2-12-2 12H5z"/><path d="M6 6.5h12"/>',
+  glove: '<path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  goggles: '<path d="M2.5 9h19v4.5a2.5 2.5 0 0 1-2.5 2.5h-3.5L12 13l-3.5 3H5a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M2.5 9L4 7h16l1.5 2"/>',
+  ear: '<path d="M5 13a7 7 0 0 1 14 0"/><rect x="3" y="12" width="4" height="8" rx="1.5"/><rect x="17" y="12" width="4" height="8" rx="1.5"/>',
+  mask: '<path d="M4 9.5c3.5-3.5 12.5-3.5 16 0V13c-2.5 6-13.5 6-16 0z"/><path d="M1.5 10.5H4M20 10.5h2.5M9 12.5h6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+  cart: '<path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.3h8.4a1.5 1.5 0 0 0 1.5-1.2L21 7.5H6.4"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  wa: '<path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.4-4.4A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.5c.2 3.4 3 6.3 6.5 6.5l1-1.6-2-1-1 .8c-1-.5-2-1.5-2.5-2.5l.8-1-1-2z"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M4.5 12.5l5 5L19.5 7"/>',
+  up: '<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  truck: '<path d="M2 6h12v10H2zM14 9.5h4l3.5 3.5V16H14"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/>',
+  chat: '<path d="M4 4h16v11H9l-5 4z"/><path d="M8 8.5h8M8 11.5h5"/>',
+  file: '<path d="M6 2.5h8l4 4v15H6z"/><path d="M14 2.5v4h4M9 12h6M9 15.5h6"/>',
+  download: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
+  building: '<path d="M4 21V5l8-3v19M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="1.5"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/>',
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+  box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'
+};
+const icon = (n, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${I[n] || ''}</svg>`;
+const hydrateIcons = (root = document) => $$('svg[data-i]', root).forEach(s => { s.innerHTML = I[s.dataset.i] || ''; s.setAttribute('aria-hidden', 'true'); s.removeAttribute('data-i'); });
+
+/* Glifos de máquinas (64×64) */
+const M_SVG = {
+  demol: '<path d="M25 5h14v9H25zM22 14h20v24H22zM28 38h8v7h-8zM32 45v15M22 20h-8v12h8M42 22h6v8h-6"/><path d="M29 52h6"/>',
+  gen: '<path d="M7 22h50v26H7zM7 22l6-9h38l6 9M14 29h20v13H14zM40 30h10M40 36h10M40 42h6"/><circle cx="14" cy="53" r="4"/><circle cx="50" cy="53" r="4"/>',
+  hidro: '<path d="M10 16h30v28H10zM16 16V9h18v7M16 24h18M16 30h12"/><circle cx="16" cy="51" r="5"/><circle cx="34" cy="51" r="5"/><path d="M40 26h6l12-14M58 12l3 2"/>',
+  cort: '<path d="M8 26h32v12H8zM40 30l14-16M54 14l5 3M14 26v-6h18v6"/><circle cx="22" cy="46" r="12"/><circle cx="22" cy="46" r="2"/>',
+  horm: '<path d="M18 12l26 6-4 24-24-4z"/><path d="M44 18l6-2M21 26l20 4M24 40l-8 18M38 42l6 16M12 58h40"/><circle cx="16" cy="58" r="3"/>',
+  roza: '<path d="M8 22h30v14H8zM38 26h18v6H38zM14 22v-6h18v6"/><circle cx="23" cy="44" r="10"/><circle cx="23" cy="44" r="2"/><path d="M8 50h6"/>'
+};
+const mIcon = k => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${M_SVG[k]}</svg>`;
+const EMBLEM = '<img src="img/logo-emblema.png" alt="" width="46" height="46">';
+
+/* ---------------- Conexión con sistemas ----------------
+   Mientras CONFIG.api sea null la web usa los datos de demostración de este archivo.
+   Al conectar, CONFIG.api apunta al servicio intermedio descrito en INTEGRACION.md,
+   que lee SQL Pyme (artículos, stock, tarifas) y el sistema de alquileres. */
+const CONFIG = {
+  api: null,           // p. ej. 'https://okalma.es/api'
+  cofanUrl: 'https://www.cofan.es/en/', // tienda online de Cofan
+  festivos: ['2026-12-08', '2026-12-25', '2027-01-01', '2027-01-06'] // añadir los festivos locales de Rubí
+};
+const sendToSystem = (path, data) => CONFIG.api
+  ? fetch(CONFIG.api + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).then(r => r.ok).catch(() => false)
+  : Promise.resolve(true);
+
+/* ---------------- Datos: 17 familias ---------------- */
+const CATS = [
+  { id: 1, name: 'Herramienta manual', sub: 'Llaves, alicates, martillos, medición', icon: 'manual' },
+  { id: 2, name: 'Herramienta neumática', sub: 'Llaves de impacto, pistolas, racores', icon: 'neum' },
+  { id: 3, name: 'Maquinaria', sub: 'Compresores, generadores, hormigoneras', icon: 'maq' },
+  { id: 4, name: 'Abrasivo, corte y taladro', sub: 'Discos, brocas, lijas, coronas', icon: 'abr' },
+  { id: 5, name: 'Pintura, químicos y adhesivos', sub: 'Pintura, siliconas, masillas, cintas', icon: 'pint' },
+  { id: 6, name: 'Cerrajería', sub: 'Bombines, cerraduras, candados', icon: 'cerr' },
+  { id: 7, name: 'Material eléctrico', sub: 'Mecanismos, cable, regletas, medición', icon: 'elec' },
+  { id: 8, name: 'Fijación', sub: 'Tacos, anclajes químicos y mecánicos', icon: 'fij' },
+  { id: 9, name: 'Cable, cadena y cordelería', sub: 'Cadena, cable de acero, cuerda', icon: 'cable' },
+  { id: 10, name: 'Material de seguridad', sub: 'Calzado, alta visibilidad, guantes, EPI', icon: 'seg', wide: true },
+  { id: 11, name: 'Señalética', sub: 'Señales, balizamiento, cintas', icon: 'sen' },
+  { id: 12, name: 'Automoción y engrase', sub: 'Grasas, bombas, taller', icon: 'auto' },
+  { id: 13, name: 'Agrícola y jardinería', sub: 'Poda, riego, herramienta de campo', icon: 'agro' },
+  { id: 14, name: 'Tornillería', sub: 'DIN, ISO, inoxidable A2/A4, varilla', icon: 'torn' },
+  { id: 15, name: 'Autoservicio', sub: 'Blísters y surtidos de compra rápida', icon: 'asv' },
+  { id: 16, name: 'Maquinaria electro-portátil', sub: 'Taladros, amoladoras, atornilladores', icon: 'epo' },
+  { id: 17, name: 'Oficina', sub: 'Archivo, marcaje, material de obra', icon: 'ofi' }
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const BRANDS = ['Makita', 'Fischer', 'Heller', 'Sika', 'JBM', 'Metrica', 'Pegaso', 'Cofan', 'Matel', 'EDM', 'Vatton', 'Ambro-sol'];
+
+/* ---------------- Datos: artículos (precio neto sin IVA por unidad de venta) ----------------
+   [id, ref, nombre, marca, familia, neto, unidad, caja, stock, extra] */
+const LETTER = ['S', 'M', 'L', 'XL', 'XXL', '3XL'];
+const RAW = [
+  [1, 'FIJ-1052', 'Taco basculante metálico para pladur M5 · hasta 25 kg', 'Fischer', 8, 0.58, 'ud', 50, 640],
+  [2, 'FIJ-1031', 'Taco autoperforante para placa de yeso con tornillo', 'Fischer', 8, 0.21, 'ud', 100, 1850],
+  [3, 'ACT-3108', 'Broca multimaterial Ø 8 × 120 mm', 'Heller', 4, 4.30, 'ud', 10, 86],
+  [4, 'EPO-7718', 'Taladro percutor 18 V · 2 baterías 5,0 Ah + cargador', 'Makita', 16, 198.00, 'ud', 1, 6],
+  [5, 'HMA-0560', 'Nivel de aluminio 60 cm · 3 burbujas', 'Metrica', 1, 13.90, 'ud', 6, 24],
+  [6, 'EPO-7740', 'Detector de perfiles, madera y cables bajo tensión', 'Metrica', 16, 62.00, 'ud', 1, 9],
+  [7, 'TOR-2241', 'Tornillo para tarima inox A2 avellanado Torx 5 × 50 mm', 'OKALMA Selección', 14, 0.11, 'ud', 200, 4200],
+  [8, 'TOR-2246', 'Tornillo para tarima inox A4 (piscina y costa) 5 × 60 mm', 'OKALMA Selección', 14, 0.19, 'ud', 200, 2600],
+  [9, 'ACT-3215', 'Broca avellanadora para madera Ø 4 mm con tope', 'Heller', 4, 7.40, 'ud', 10, 40],
+  [10, 'EPO-7722', 'Atornillador de impacto 18 V · 1/4" hex · sin batería', 'Makita', 16, 109.00, 'ud', 1, 5],
+  [11, 'HMA-0118', 'Puntas Torx T25 × 25 mm', 'JBM', 1, 6.20, 'blíster 10 ud', 10, 58],
+  [12, 'PQA-4402', 'Aceite protector para madera exterior · teca · 2,5 L', 'OKALMA Selección', 5, 24.50, 'ud', 4, 18],
+  [13, 'SEG-9001', 'Bota de seguridad S3 SRC impermeable · puntera composite', 'Pegaso', 10, 58.00, 'par', 6, 34, { sizes: ['38', '39', '40', '41', '42', '43', '44', '45', '46', '47'], icon: 'boot', img: 'producto-botas.jpg' }],
+  [14, 'SEG-9020', 'Chaqueta softshell alta visibilidad EN ISO 20471 clase 2', 'OKALMA Selección', 10, 31.50, 'ud', 10, 40, { sizes: LETTER, icon: 'jacket' }],
+  [15, 'SEG-9024', 'Parka impermeable alta visibilidad EN 343 · forro desmontable', 'OKALMA Selección', 10, 46.00, 'ud', 10, 22, { sizes: LETTER, icon: 'jacket' }],
+  [16, 'SEG-9030', 'Pantalón multibolsillos reforzado con rodilleras', 'OKALMA Selección', 10, 27.90, 'ud', 10, 38, { sizes: LETTER, icon: 'pants' }],
+  [17, 'SEG-9105', 'Guante de nitrilo con recubrimiento en palma EN 388', 'OKALMA Selección', 10, 2.85, 'par', 12, 480, { sizes: ['7', '8', '9', '10', '11'], icon: 'glove' }],
+  [18, 'SEG-9110', 'Gafas de protección EN 166 · antivaho', 'Pegaso', 10, 5.90, 'ud', 10, 120, { icon: 'goggles' }],
+  [19, 'SEG-9114', 'Orejeras de protección auditiva SNR 31 dB', 'OKALMA Selección', 10, 16.40, 'ud', 10, 44, { icon: 'ear' }],
+  [20, 'SEG-9118', 'Mascarilla FFP2 NR con válvula', 'OKALMA Selección', 10, 1.95, 'ud', 20, 600, { icon: 'mask' }],
+  [21, 'ACT-3330', 'Disco de corte para inox 125 × 1,0 mm', 'Cofan', 4, 1.85, 'ud', 25, 950],
+  [22, 'ACT-3342', 'Disco de láminas grano 80 · Ø 125 mm', 'Cofan', 4, 3.40, 'ud', 10, 210],
+  [23, 'EPO-7730', 'Amoladora angular 18 V Ø 125 mm · sin batería', 'Makita', 16, 129.00, 'ud', 1, 4],
+  [24, 'HMA-0210', 'Juego de llaves combinadas 8–19 mm · 8 piezas', 'JBM', 1, 42.00, 'ud', 1, 12],
+  [25, 'HMA-0305', 'Martillo de encofrador 600 g · mango de fibra', 'JBM', 1, 19.80, 'ud', 6, 15],
+  [26, 'HMA-0590', 'Flexómetro 5 m × 19 mm', 'Metrica', 1, 9.40, 'ud', 12, 66],
+  [27, 'NEU-1210', 'Llave de impacto neumática 1/2" · 680 Nm', 'JBM', 2, 189.00, 'ud', 1, 3],
+  [28, 'NEU-1204', 'Pistola de soplado con boquilla de seguridad', 'JBM', 2, 14.20, 'ud', 5, 20],
+  [29, 'MAQ-5010', 'Compresor 50 L · 2 CV · 8 bar', 'OKALMA Selección', 3, 239.00, 'ud', 1, 2, { img: 'producto-compresor.jpg' }],
+  [30, 'CER-6012', 'Bombín de seguridad antibumping 30 × 30 · 5 llaves', 'OKALMA Selección', 6, 48.00, 'ud', 1, 14],
+  [31, 'CER-6040', 'Candado de latón 40 mm · arco de acero', 'OKALMA Selección', 6, 11.50, 'ud', 6, 30],
+  [32, 'ELE-7101', 'Base de enchufe Schuko 16 A · blanca', 'EDM', 7, 4.10, 'ud', 10, 140],
+  [33, 'ELE-7130', 'Cable H07V-K 2,5 mm² · rollo 100 m', 'OKALMA Selección', 7, 46.00, 'rollo', 1, 12],
+  [34, 'ELE-7155', 'Comprobador de tensión bipolar 12–690 V', 'EDM', 7, 23.00, 'ud', 1, 9],
+  [35, 'ELE-7160', 'Regleta 4 tomas con interruptor · cable 1,5 m', 'EDM', 7, 9.80, 'ud', 10, 48],
+  [36, 'CCC-8010', 'Cadena galvanizada eslabón corto 6 mm', 'OKALMA Selección', 9, 3.60, 'm', 25, 180],
+  [37, 'CCC-8030', 'Cuerda de poliéster trenzada Ø 8 mm', 'OKALMA Selección', 9, 0.65, 'm', 100, 800],
+  [38, 'SEN-8501', 'Señal «Uso obligatorio del casco» PVC 297 × 210 mm', 'OKALMA Selección', 11, 4.20, 'ud', 10, 60],
+  [39, 'SEN-8520', 'Cinta de balizamiento roja y blanca · 200 m', 'OKALMA Selección', 11, 5.10, 'rollo', 10, 75],
+  [40, 'AUT-9201', 'Grasa de litio multiuso · cartucho 400 g', 'Ambro-sol', 12, 4.60, 'ud', 24, 96],
+  [41, 'AUT-9210', 'Bomba de engrase manual 500 cc con latiguillo', 'OKALMA Selección', 12, 27.50, 'ud', 1, 7],
+  [42, 'AGR-9510', 'Tijera de podar bypass · corte Ø 20 mm', 'OKALMA Selección', 13, 32.00, 'ud', 5, 18],
+  [43, 'AGR-9530', 'Manguera de jardín antitorsión Ø 19 mm · 25 m', 'OKALMA Selección', 13, 29.90, 'ud', 1, 10],
+  [44, 'TOR-2105', 'Tornillo hexagonal DIN 933 M10 × 40 zincado 8.8', 'OKALMA Selección', 14, 0.16, 'ud', 100, 3200],
+  [45, 'TOR-2140', 'Varilla roscada DIN 976 M10 × 1 m zincada', 'OKALMA Selección', 14, 1.90, 'ud', 10, 140],
+  [46, 'FIJ-1110', 'Anclaje químico resina viniléster 300 ml', 'Fischer', 8, 13.80, 'ud', 12, 48],
+  [47, 'ACT-3120', 'Broca SDS-plus Ø 12 × 160 mm', 'Heller', 4, 6.90, 'ud', 10, 52],
+  [48, 'PQA-4210', 'Pintura plástica mate blanca interior · 15 L', 'OKALMA Selección', 5, 48.00, 'ud', 1, 20],
+  [49, 'PQA-4230', 'Rodillo antigota 22 cm con mango', 'OKALMA Selección', 5, 8.90, 'ud', 6, 40],
+  [50, 'PQA-4251', 'Cinta de carrocero 48 mm × 45 m', 'OKALMA Selección', 5, 4.30, 'ud', 24, 130],
+  [51, 'PQA-4262', 'Masilla de reparación lista al uso · 1 kg', 'Sika', 5, 7.20, 'ud', 12, 35],
+  [52, 'PQA-4300', 'Silicona neutra transparente 300 ml', 'Sika', 5, 5.40, 'ud', 12, 90],
+  [53, 'ASV-0010', 'Surtido de tacos y tornillos para bricolaje · 60 piezas', 'Fischer', 15, 7.90, 'blíster', 10, 45],
+  [54, 'ASV-0022', 'Ganchos y escarpias surtidas · 24 piezas', 'OKALMA Selección', 15, 3.20, 'blíster', 10, 60],
+  [55, 'OFI-9901', 'Rotulador permanente punta biselada', 'OKALMA Selección', 17, 9.60, 'caja 12 ud', 10, 30],
+  [56, 'OFI-9910', 'Archivador de palanca A4 · lomo 75 mm', 'OKALMA Selección', 17, 3.10, 'ud', 10, 0],
+  [57, 'ELE-7210', 'Foco LED portátil recargable · trípode', 'Matel', 7, 54.00, 'ud', 4, 11, { img: 'producto-focos-led.jpg' }],
+  [58, 'PQA-4120', 'Pintura en spray acrílica 400 ml · varios colores', 'OKALMA Selección', 5, 4.95, 'ud', 6, 140, { img: 'producto-sprays.jpg' }]
+];
+let PRODUCTS = RAW.map(([id, ref, name, brand, cat, net, unit, box, stock, x = {}]) => ({ id, ref, name, brand, cat, net, unit, box, stock, ...x }));
+const P = {}, BY_REF = {};
+function indexProducts() { Object.keys(P).forEach(k => delete P[k]); Object.keys(BY_REF).forEach(k => delete BY_REF[k]); PRODUCTS.forEach(p => { P[p.id] = p; BY_REF[p.ref.toUpperCase()] = p; }); }
+indexProducts();
+/* Las recomendaciones y destacados apuntan por referencia, así siguen valiendo cuando los artículos vienen de SQL Pyme. */
+const REF0 = Object.fromEntries(RAW.map(r => [r[0], r[1]]));
+const byId0 = id => BY_REF[REF0[id]];
+
+/* Tarifa B2B de ejemplo */
+const TARIFA = { name: 'Tarifa B', byCat: { 14: 0.25, 8: 0.22, 4: 0.18, 10: 0.15, 9: 0.15, 5: 0.12, 16: 0.08, 3: 0.08 }, def: 0.12 };
+const disc = p => TARIFA.byCat[p.cat] ?? TARIFA.def;
+
+/* ---------------- Datos: recomendaciones del mostrador técnico ---------------- */
+const RECIPES = [
+  { id: 'pladur', s: ['pladur', 'carton yeso', 'placa de yeso', 'yeso laminado'], w: ['colgar', 'soporte', 'pesado', 'tele', 'tv', 'estanteria', 'balda', 'mueble', 'cuadro', 'tabique'],
+    title: 'Soporte pesado en pared de pladur',
+    intro: 'En pladur el problema nunca es el tornillo, es la placa: si el taco no reparte la carga por detrás, la placa se rompe. Para un soporte pesado (tele, estantería con libros, mueble de baño) olvídate del taco de nylon de toda la vida.',
+    steps: ['Pasa el detector por la zona. Si encuentras un montante metálico, atornilla ahí al menos uno de los puntos.', 'Marca con el nivel y taladra con broca de 8 mm sin percutor: el pladur se desmorona si lo golpeas.', 'Mete el taco basculante, tira suave hacia ti para que la palanca se abra detrás de la placa y aprieta sin pasarte.', 'Reparte la carga: divide el peso total entre el número de tacos y que te salga como mucho la mitad de lo que marca el fabricante.'],
+    tip: 'Si es para una tele grande o un radiador, ven con la medida de la placa (13 o 15 mm) y te enseñamos el taco en mano.',
+    items: [[1, 8], [3, 1], [6, 1], [5, 1], [4, 1]] },
+  { id: 'ropa', s: ['ropa', 'vestuario', 'botas', 'bota', 'calzado', 'impermeable', 'uniforme', 'parka', 'chaqueta'], w: ['laboral', 'trabajo', 'lluvia', 'alta visibilidad', 'epi', 'guantes', 'cuadrilla', 'talla'],
+    title: 'Vestuario laboral impermeable y botas',
+    intro: 'Para trabajar con agua o a la intemperie mira dos normas: EN 343 en la ropa impermeable y S3 en el calzado, que además de puntera y plantilla antiperforación es hidrófugo. Si trabajas en vía pública o cerca de maquinaria, que sea de alta visibilidad.',
+    steps: ['Elige la parka por talla de pecho; si llevas forro polar debajo, coge una talla más.', 'En botas S3, pruébalas con el calcetín de obra y deja un dedo de holgura en la puntera.', 'Completa con guantes de nitrilo: agarran en mojado y aguantan la abrasión.', 'Para una cuadrilla, pídelo desde el Portal Empresas y te lo servimos por tallas en una caja.'],
+    tip: 'La alta visibilidad pierde clase con los lavados. La etiqueta indica el número máximo de ciclos; respétalo.',
+    items: [[13, 1], [15, 1], [16, 1], [17, 2], [14, 1]] },
+  { id: 'terraza', s: ['tarima', 'terraza', 'deck', 'inox', 'inoxidable'], w: ['madera', 'exterior', 'piscina', 'tornilleria', 'tornillo', 'tornillos', 'pergola'],
+    title: 'Tornillería inoxidable para terraza de madera',
+    intro: 'En exterior el tornillo zincado acaba manchando la madera de negro. Para tarima, siempre inoxidable: A2 para una terraza normal y A4 si está cerca del mar o de la piscina, porque la sal y el cloro se comen el A2.',
+    steps: ['Calcula unos 35 tornillos por m² con rastreles cada 40 cm (dos por tabla en cada rastrel).', 'Pretaladra y avellana con la broca de tope. En maderas duras como el ipe o el cumarú es obligatorio o partirás la tabla.', 'Atornilla con el atornillador de impacto y punta Torx: no se sale de la cabeza ni la redondea.', 'Deja 5–6 mm de junta entre tablas para que la madera trabaje y el agua salga.', 'Acaba con aceite protector, empezando por cantos y testas.'],
+    tip: 'Para 10 m² de tarima te salen unas dos cajas de 200 tornillos. Mejor que sobre media caja a quedarte a medias un sábado.',
+    items: [[7, 200], [9, 1], [10, 1], [11, 1], [12, 1]], alt: [[8, 200]] },
+  { id: 'hormigon', s: ['hormigon', 'quimico', 'barandilla', 'toldo', 'ladrillo macizo'], w: ['anclaje', 'anclar', 'fachada', 'varilla', 'fijar', 'muro', 'ladrillo', 'pergola'],
+    title: 'Anclaje en hormigón o ladrillo macizo',
+    intro: 'Barandillas, toldos, pérgolas: todo lo que va a trabajar con viento o carga va mejor con anclaje químico, sobre todo si estás cerca del borde del forjado o el soporte es dudoso.',
+    steps: ['Taladra con broca SDS-plus de 12 mm para varilla M10, a la profundidad que marque el cartucho.', 'Limpia el agujero: sopla, cepilla y vuelve a soplar. Sin limpieza la resina pierde buena parte de la adherencia.', 'Inyecta desde el fondo y mete la varilla girando.', 'Respeta el tiempo de fraguado del cartucho antes de cargar; con frío tarda bastante más.'],
+    tip: 'En ladrillo hueco hace falta tamiz. Dinos qué pared tienes y te damos el que toca.',
+    items: [[46, 1], [45, 2], [47, 1], [4, 1]] },
+  { id: 'pintar', s: ['pintar', 'pintura'], w: ['habitacion', 'techo', 'piso', 'rodillo', 'pared', 'masilla', 'blanco'],
+    title: 'Pintar una habitación o un piso',
+    intro: 'Lo que más tiempo lleva no es pintar, es preparar. Repasa grietas, protege bien y usa un buen rodillo: el resultado cambia más por eso que por la pintura.',
+    steps: ['Calcula: un litro de plástica cubre unos 10 m² por mano. Para una habitación de 12 m² de suelo, paredes y techo a dos manos, un cubo de 15 L va sobrado.', 'Rellena grietas con masilla, deja secar y lija suave.', 'Encinta rodapiés, marcos y mecanismos con cinta de carrocero.', 'Primero el techo y luego las paredes. Perfila esquinas con brocha y rellena con rodillo.'],
+    tip: 'Retira la cinta con la pintura aún fresca; si la dejas secar, te llevas el borde.',
+    items: [[48, 1], [49, 1], [50, 2], [51, 1], [52, 1]] },
+  { id: 'cerradura', s: ['bombin', 'cerradura', 'cerrojo'], w: ['puerta', 'llave', 'candado', 'seguridad', 'antibumping'],
+    title: 'Cambiar el bombín de la puerta',
+    intro: 'Cambiar un bombín son diez minutos si tienes la medida correcta. Lo que cuenta es la medida de cada lado desde el tornillo central, no la largura total.',
+    steps: ['Mide desde el tornillo de la cerradura hasta cada extremo del bombín (por ejemplo, 30 × 30).', 'Con la llave metida y girada un poco, quita el tornillo central del canto de la puerta.', 'Gira la llave hasta alinear la leva y saca el bombín.', 'Pon el nuevo, aprieta sin forzar y prueba con la puerta abierta.'],
+    tip: 'Si el bombín sobresale más de 3 mm del escudo es más fácil de romper. Tráenos el viejo y te lo medimos en el mostrador.',
+    items: [[30, 1], [31, 1]] },
+  { id: 'electrico', s: ['enchufe', 'electric', 'interruptor', 'cable electrico'], w: ['luz', 'regleta', 'toma', 'corriente', 'cable'],
+    title: 'Cambiar o añadir un enchufe',
+    intro: 'Es un trabajo sencillo, pero siempre sin tensión. Baja el magnetotérmico del circuito y compruébalo con el comprobador; no te fíes de que la luz se haya apagado.',
+    steps: ['Corta el circuito en el cuadro y verifica ausencia de tensión en los dos polos.', 'Para un enchufe de uso general, cable de 2,5 mm² con su toma de tierra.', 'Conecta fase y neutro en los bornes laterales y la tierra (amarillo-verde) en el central.', 'Monta, sube el circuito y prueba.'],
+    tip: 'Si es para cocina, horno o termo cambia la sección del cable. Pregúntanos antes de comprar.',
+    items: [[32, 2], [33, 1], [34, 1], [35, 1]] },
+  { id: 'jardin', s: ['jardin', 'poda', 'podar', 'riego', 'manguera'], w: ['arbol', 'cesped', 'seto', 'planta', 'huerto'],
+    title: 'Poda y riego del jardín',
+    intro: 'Para poda de mantenimiento, una buena tijera bypass es lo que más vas a usar: corta limpio y la planta cicatriza mejor que con una de yunque.',
+    steps: ['Poda con la hoja hacia la parte que se queda en la planta.', 'Limpia la hoja entre plantas si alguna está enferma.', 'Para regar con la toma lejos, manguera antitorsión de 19 mm: no se dobla y mueve más caudal.'],
+    tip: 'Engrasa el muelle y el eje de la tijera al acabar la temporada y te durará el doble.',
+    items: [[42, 1], [43, 1], [17, 1]] },
+  { id: 'taller', s: ['engrase', 'grasa', 'engrasar', 'taller', 'coche', 'neumatic'], w: ['rueda', 'camion', 'tractor', 'furgoneta', 'automocion', 'compresor'],
+    title: 'Engrase y mantenimiento en taller',
+    intro: 'Para maquinaria, vehículos y remolques: grasa de litio multiuso en cartucho y una bomba manual. Si en el taller tienes compresor, una llave de impacto neumática te ahorra mucho tiempo con las ruedas.',
+    steps: ['Limpia el engrasador antes de conectar la boquilla.', 'Bombea hasta que salga grasa nueva por la junta, no más.', 'Con la llave de impacto, el apriete final siempre con dinamométrica al par que indique el fabricante del vehículo.'],
+    tip: 'No mezcles grasas de distinto jabón (litio, calcio, complejo de aluminio). Si no sabes cuál lleva, pregúntanos.',
+    items: [[40, 2], [41, 1], [27, 1], [28, 1]] },
+  { id: 'metal', s: ['amoladora', 'radial', 'cortar metal', 'desbarbar', 'soldar'], w: ['cortar', 'metal', 'hierro', 'inox', 'chapa', 'disco', 'tubo'],
+    title: 'Cortar y desbarbar metal',
+    intro: 'Para inox usa disco específico de inox, libre de hierro, o lo contaminarás y saldrá óxido. Disco fino de 1 mm para cortar rápido y disco de láminas para dejar el canto limpio.',
+    steps: ['Monta siempre la protección de la amoladora orientada hacia ti.', 'Corta sin forzar: deja que trabaje el disco.', 'Desbarba con el disco de láminas inclinado entre 15 y 25°.'],
+    tip: 'Con amoladora, gafas y protección auditiva no son opcionales. Un disco que se rompe sale disparado.',
+    items: [[23, 1], [21, 10], [22, 3], [18, 1], [19, 1]] },
+  { id: 'demol', s: ['demoler', 'demolicion', 'picar', 'alicatado', 'azulejo', 'martillo demoledor'], w: ['reforma', 'obra', 'tabique', 'suelo', 'escombro', 'cocina', 'bano'],
+    title: 'Picar alicatado o demoler un tabique',
+    intro: 'Para quitar azulejo o abrir un tabique no hace falta comprar martillo: alquílalo. El demoledor de 16 kg te despeja una cocina en una mañana y lo devuelves al acabar.',
+    steps: ['Reserva el martillo para el día que lo vas a usar, con hora de recogida.', 'Protege suelos y señaliza la zona con cinta de balizamiento.', 'Trabaja con gafas, orejeras y mascarilla FFP2: el polvo de cerámica y yeso es muy fino.'],
+    tip: 'Devuelve el martillo limpio de polvo; los útiles se revisan a la devolución.',
+    items: [[18, 1], [19, 1], [20, 5], [13, 1], [39, 1]], rent: 'm1' }
+];
+const CHIPS = ['Colgar un soporte pesado en pared de pladur', 'Equipamiento de ropa laboral impermeable y botas', 'Tornillería inoxidable para terraza de madera'];
+
+/* ---------------- Datos: alquiler ---------------- */
+const MACHINES = [
+  { id: 'm1', units: 2, svg: 'demol', img: 'alquiler-demoledor.jpg', name: 'Martillo demoledor 16 kg', type: 'Eléctrico · encastre HEX 28 mm', day: 38, dep: 150,
+    specs: [['Potencia', '1.750 W'], ['Energía de impacto', '41 J'], ['Golpes por minuto', '1.300'], ['Peso', '16,5 kg'], ['Tensión', '230 V monofásica'], ['Encastre', 'Hexagonal 28 mm']],
+    inc: ['Carro de transporte con ruedas', 'Puntero y cincel plano de 35 mm', 'Cartucho de grasa para útiles', 'Manual de uso y seguridad'],
+    epi: [['Gafas de protección EN 166', 1], ['Protector auditivo', 1], ['Calzado de seguridad S3', 1], ['Guantes antivibración', 0], ['Mascarilla FFP2', 0]],
+    cond: ['Devolver sin restos de polvo ni escombro.', 'Los útiles se revisan a la devolución; la rotura o el desgaste anormal se cobra aparte.', 'Imprescindible DNI/NIE o CIF del titular.'] },
+  { id: 'm2', units: 2, svg: 'gen', name: 'Generador eléctrico 5,5 kVA', type: 'Gasolina · regulador AVR', day: 45, dep: 300,
+    specs: [['Potencia máxima', '5,5 kVA'], ['Potencia continua', '5,0 kW'], ['Tensión', '230 V · 50 Hz + 12 V CC'], ['Autonomía', '≈ 9 h al 75 %'], ['Depósito', '25 L'], ['Peso', '82 kg']],
+    inc: ['Carro con ruedas y asas', 'Depósito lleno al recoger', '2 tomas Schuko 16 A + 1 CEE', 'Aceite de motor revisado'],
+    epi: [['Protector auditivo', 1], ['Guantes de trabajo', 0]],
+    cond: ['Uso solo en exterior o lugar muy ventilado: emite monóxido de carbono.', 'Se devuelve con el depósito lleno; si no, se cobra el combustible.', 'Imprescindible DNI/NIE o CIF del titular.'] },
+  { id: 'm3', units: 1, svg: 'hidro', name: 'Hidrolimpiadora industrial agua caliente', type: 'Trifásica 400 V · caldera de gasóleo', day: 65, dep: 400,
+    specs: [['Presión de trabajo', '180 bar'], ['Caudal', '780 l/h'], ['Temperatura máx.', '80 °C'], ['Potencia motor', '6,4 kW'], ['Tensión', '400 V trifásica'], ['Peso', '128 kg']],
+    inc: ['Manguera de alta presión 10 m', 'Lanza con boquillas de 15° y 25°', 'Depósito de gasóleo lleno', 'Cable con clavija CEE 16 A'],
+    epi: [['Gafas de protección', 1], ['Botas impermeables', 1], ['Guantes de nitrilo', 1], ['Traje impermeable', 0], ['Protector auditivo', 0]],
+    cond: ['Necesita toma trifásica 400 V / 16 A y agua de red.', 'Se devuelve con el gasóleo lleno; si no, se cobra.', 'No usar productos químicos sin consultarnos.'] },
+  { id: 'm4', units: 1, svg: 'cort', name: 'Cortadora de juntas Ø 450 mm', type: 'Gasolina 13 CV · corte con agua', day: 72, dep: 400,
+    specs: [['Potencia', '13 CV (9,6 kW)'], ['Disco', 'Ø 450 mm diamante'], ['Profundidad de corte', '160 mm'], ['Depósito de agua', '40 L'], ['Tensión', 'Sin conexión eléctrica'], ['Peso', '95 kg']],
+    inc: ['Guía de corte con puntero', 'Depósito de agua con grifo', 'Llave de cambio de disco', 'Depósito de gasolina lleno'],
+    epi: [['Gafas de protección', 1], ['Protector auditivo', 1], ['Calzado de seguridad S3', 1], ['Mascarilla FFP2 (corte en seco)', 1], ['Guantes de trabajo', 0]],
+    cond: ['El disco se mide al recoger y devolver; se cobra por milímetro de desgaste.', 'Devolver sin lodo y con el depósito lleno.', 'Imprescindible DNI/NIE o CIF del titular.'] },
+  { id: 'm5', units: 3, svg: 'horm', name: 'Hormigonera 160 L', type: 'Eléctrica 230 V', day: 18, dep: 80,
+    specs: [['Capacidad de cuba', '160 L'], ['Mezcla por amasada', '110 L'], ['Potencia', '650 W'], ['Tensión', '230 V monofásica'], ['Velocidad de cuba', '28 rpm'], ['Peso', '62 kg']],
+    inc: ['Ruedas de traslado', 'Interruptor con protección', 'Corona y piñón revisados'],
+    epi: [['Guantes de nitrilo (cemento)', 1], ['Gafas de protección', 0], ['Calzado de seguridad', 0], ['Mascarilla FFP2', 0]],
+    cond: ['Devolver la cuba limpia; si queda hormigón adherido se cobra la limpieza.', 'Transporte en vehículo con espacio para 62 kg.', 'Imprescindible DNI/NIE o CIF del titular.'] },
+  { id: 'm6', units: 2, svg: 'roza', name: 'Rozadora de pared doble disco', type: 'Eléctrica 230 V · Ø 125 mm', day: 29, dep: 120,
+    specs: [['Potencia', '1.700 W'], ['Discos', '2 × Ø 125 mm diamante'], ['Profundidad de roza', '0–30 mm'], ['Anchura de roza', '8–30 mm'], ['Tensión', '230 V monofásica'], ['Peso', '5,8 kg']],
+    inc: ['Maletín de transporte', '2 discos diamante montados', 'Cincel para vaciar la roza', 'Llaves de montaje'],
+    epi: [['Gafas de protección', 1], ['Protector auditivo', 1], ['Mascarilla FFP2', 1], ['Guantes de trabajo', 0]],
+    cond: ['Úsala siempre con aspirador conectado.', 'Los discos se revisan; el desgaste se cobra aparte.', 'Imprescindible DNI/NIE o CIF del titular.'] }
+];
+const MACH = Object.fromEntries(MACHINES.map(m => [m.id, m]));
+/* Ocupación del parque de alquiler: reservas confirmadas + las que están en la cesta. Se rellena al arrancar (ejemplo) o desde el sistema. */
+const RES = [];
+
+/* ---------------- Datos: documentos B2B (ejemplo) ---------------- */
+const DOCS = {
+  alb: { head: ['Albarán', 'Fecha', 'Obra / referencia', 'Importe neto', 'Estado', ''], rows: [
+    ['AL-26/04871', '21/10/2026', 'Obra Rubí centro', 412.80, ['Entregado', 'ok']],
+    ['AL-26/04802', '17/10/2026', 'Almacén propio', 1096.35, ['Entregado', 'ok']],
+    ['AL-26/04755', '14/10/2026', 'Nave Castellbisbal', 238.10, ['Entregado', 'ok']],
+    ['AL-26/04690', '08/10/2026', 'Obra Rubí centro', 2315.62, ['Facturado', 'info']]] },
+  fac: { head: ['Factura', 'Fecha', 'Vencimiento', 'Importe total', 'Estado', ''], rows: [
+    ['FV-26/01944', '30/09/2026', '29/11/2026', 3548.20, ['Giro pendiente', 'pend']],
+    ['FV-26/01788', '31/08/2026', '30/10/2026', 2981.05, ['Giro pendiente', 'pend']],
+    ['FV-26/01620', '31/07/2026', '29/09/2026', 4112.74, ['Pagada', 'ok']]] }
+};
+
+/* ---------------- Textos legales (borrador) ---------------- */
+const DRAFT = '<p class="note">Texto de ejemplo para el prototipo. La versión definitiva la debe revisar y validar OKALMA.</p>';
+const LEGAL = {
+  envio: ['Envío', `${DRAFT}<h3>Recogida en tienda</h3><p>Sin coste en Avda de Castellbisbal, 60 (Rubí), de lunes a viernes de 08:00 a 13:00 y de 15:00 a 19:00. Te avisamos cuando el pedido está preparado.</p><h3>Entrega</h3><p>Entregamos en domicilio, obra o empresa en Rubí y alrededores. El coste y el plazo se confirman al tramitar el pedido según volumen y destino.</p><h3>Artículos bajo pedido</h3><p>Los artículos sin stock se sirven normalmente en 24/48 h laborables. Si el plazo es mayor, te llamamos antes.</p>`],
+  terminos: ['Términos y condiciones de uso', `${DRAFT}<p>Titular del sitio: <span class="ph">[razón social]</span>, NIF <span class="ph">[pendiente]</span>, con domicilio en Avda de Castellbisbal, 60, 08191 Rubí (Barcelona). Teléfono 93 164 86 03.</p><h3>Uso del sitio</h3><p>El acceso a okalma.es atribuye la condición de usuario e implica la aceptación de estas condiciones.</p><h3>Precios</h3><p>En el área de Particulares los precios incluyen el IVA vigente. En el Portal Empresas se muestran precios netos sin IVA según la tarifa pactada.</p><h3>Alquiler de maquinaria</h3><p>El alquiler se rige por el contrato que se firma en la recogida, con la fianza y condiciones indicadas en la ficha de cada máquina.</p>`],
+  sobre: ['Sobre nosotros', `<img src="img/fachada-rotulo.jpg" alt="Rótulo de OKALMA, ferretería y alquiler de maquinaria" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 30%;border-radius:4px" loading="lazy"><p><b>Ferretería - Venta y alquiler de maquinaria.</b> Nos renovamos constantemente, para poder llevar a nuestro cliente, las últimas novedades en el mercado, ofreciendo un trato personalizado.</p><p>Atendemos a particulares, profesionales e industria desde nuestro mostrador de Rubí: herramienta, fijación, tornillería, vestuario laboral, maquinaria y todo lo que haga falta para la obra, el taller o la casa.</p><p>Si no lo tenemos, te lo conseguimos.</p>`],
+  pago: ['Pago seguro', `${DRAFT}<h3>Particulares</h3><ul><li>Tarjeta de crédito o débito mediante pasarela bancaria con autenticación 3D Secure.</li><li>Bizum.</li><li>Transferencia bancaria.</li><li>Pago en tienda al recoger.</li></ul><h3>Empresas y profesionales</h3><ul><li>Giro domiciliado a 30 o 60 días, según condiciones de la cuenta.</li><li>Transferencia y contado en tienda.</li></ul><p>OKALMA no almacena los datos de tu tarjeta: los gestiona directamente la entidad bancaria.</p>`],
+  privacidad: ['Política de privacidad', `${DRAFT}<p>Responsable del tratamiento: <span class="ph">[razón social]</span>, Avda de Castellbisbal, 60, 08191 Rubí. Contacto: <span class="ph">[correo de privacidad]</span>.</p><h3>Para qué usamos tus datos</h3><ul><li>Atender tus consultas del Mostrador Exprés y del formulario de contacto.</li><li>Gestionar pedidos, reservas de alquiler y facturación.</li><li>Gestionar la cuenta de empresa y sus documentos.</li></ul><h3>Tus derechos</h3><p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la dirección indicada.</p>`],
+  cookies: ['Política de cookies', `${DRAFT}<p>Usamos cookies propias necesarias para que funcionen la cesta y la sesión, y, solo con tu consentimiento, cookies de análisis y de marketing.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tipo</th><th>Finalidad</th><th>Duración</th></tr></thead><tbody><tr><td>Necesarias</td><td>Cesta, sesión, preferencia de cookies</td><td>Sesión / 12 meses</td></tr><tr><td>Análisis</td><td>Medir el uso de la web de forma agregada</td><td>Hasta 13 meses</td></tr><tr><td>Marketing</td><td>Mostrar ofertas relevantes en otras webs</td><td>Hasta 13 meses</td></tr></tbody></table></div><p><button class="btn btn-sm btn-orange" data-cookie-config>Configurar cookies</button></p>`]
+};
+
+/* ---------------- Estado ---------------- */
+const S = {
+  mode: 'b2c', b2bLogged: false, b2cUser: null,
+  cart: store.get('okalma-cart', []).filter(l => (l.type === 'prod' && P[l.pid]) || (l.type === 'rent' && MACH[l.mid])),
+  cat: 0, q: '', sort: 'rel', limit: 12, stockOnly: true, calFrom: null, calStep: 'start', sel: {}, last: null, machine: 'm1',
+  qo: [{ ref: 'TOR-2105', qty: 2 }, { ref: 'FIJ-1052', qty: 1 }, { ref: 'SEG-9105', qty: 3 }],
+  doc: 'alb', pay: 'Giro 60 días', files: [], checkout: false
+};
+const saveCart = () => store.set('okalma-cart', S.cart);
+const isB2B = () => S.mode === 'b2b';
+const unitPrice = p => isB2B() ? p.net * (1 - disc(p)) : p.net * (1 + IVA);
+const boxLabel = p => p.box <= 1 ? 'por unidad' : p.unit === 'ud' ? `caja ${p.box} ud` : p.unit === 'par' ? `caja ${p.box} pares` : p.unit === 'm' ? `bobina ${p.box} m` : `caja ${p.box} × ${p.unit}`;
+
+/* ---------------- Utilidades de interfaz ---------------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200);
+}
+function copyText(txt) {
+  try {
+    navigator.clipboard.writeText(txt).then(() => toast('Copiado: ' + txt), () => toast('Cópialo a mano: ' + txt));
+  } catch (e) { toast('Cópialo a mano: ' + txt); }
+}
+function scrollToEl(el) { el.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }
+
+/* ---------------- Horario y estado de apertura (hora de Madrid) ---------------- */
+function madridNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, weekday: 'short' }).formatToParts(new Date());
+  const g = t => (parts.find(x => x.type === t) || {}).value;
+  return { date: `${g('year')}-${g('month')}-${g('day')}`, min: (+g('hour') % 24) * 60 + +g('minute'), wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')) };
+}
+function openState() {
+  const n = madridNow(), wk = n.wd >= 1 && n.wd <= 5, m = n.min;
+  if (wk && m >= 480 && m < 780) return [true, 'Abierto ahora · hasta las 13:00'];
+  if (wk && m >= 900 && m < 1140) return [true, 'Abierto ahora · hasta las 19:00'];
+  if (wk && m < 480) return [false, 'Cerrado · abre hoy a las 08:00'];
+  if (wk && m >= 780 && m < 900) return [false, 'Cerrado a mediodía · abre a las 15:00'];
+  const nextMon = n.wd === 5 || n.wd === 6 || n.wd === 0;
+  return [false, nextMon ? 'Cerrado · abre el lunes a las 08:00' : 'Cerrado · abre mañana a las 08:00'];
+}
+function renderOpen() {
+  const [open, txt] = openState();
+  $$('[data-open-state]').forEach(el => { el.textContent = txt; el.classList.toggle('is-open', open); el.classList.toggle('is-closed', !open); });
+  const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  const today = (madridNow().wd + 6) % 7;
+  $('#hours').innerHTML = days.map((d, i) => `<tr class="${i === today ? 'today' : ''}"><td>${d}</td><td>${i < 5 ? '08:00 – 13:00 · 15:00 – 19:00' : 'Cerrado'}</td></tr>`).join('');
+}
+
+/* ---------------- Tarjeta de producto ---------------- */
+function stockHTML(p) {
+  if (p.stock <= 0) return '<span class="stock order">Bajo pedido · 24/48 h</span>';
+  if (p.stock < p.box * 3) return `<span class="stock low">Stock bajo: ${p.stock.toLocaleString('es-ES')} ${p.unit === 'ud' ? 'ud' : p.unit}</span>`;
+  return `<span class="stock ok">En stock: ${p.stock.toLocaleString('es-ES')} ${p.unit === 'ud' ? 'ud' : p.unit}</span>`;
+}
+const media = (p, cls = '') => p.img ? `<img src="img/${p.img}" alt="${esc(p.name)}" loading="lazy">` : icon(p.icon || CAT[p.cat].icon, cls);
+function productCard(p, o = {}) {
+  const b2b = isB2B(), qty = b2b ? 1 : (o.qty || 1);
+  const price = b2b
+    ? `<b>${fmt(p.net * (1 - disc(p)))}</b><small>/${p.unit} neto · ${boxLabel(p)}</small>`
+    : `<b>${fmt(p.net * (1 + IVA))}</b><small>/${p.unit} · IVA incl.</small>`;
+  const out = p.stock <= 0;
+  const label = p.sizes ? 'Elegir talla' : b2b ? 'Añadir caja' : qty > 1 ? `Añadir ×${qty}` : 'Añadir a la cesta';
+  const action = out ? `<button type="button" class="btn btn-ghost btn-block" data-express="${esc(p.name + ' · ' + p.ref)}">Sin stock · te lo buscamos</button>` : `<button type="button" class="btn btn-orange btn-block js-add">${label}</button>`;
+  return `<article class="pcard${o.alt ? ' is-alt' : ''}" data-pid="${p.id}" data-qty="${qty}">
+    <button class="pimg" type="button" data-open-product aria-label="Ver ficha: ${esc(p.name)}">${media(p)}${o.alt ? '<span class="palt">Alternativa</span>' : ''}</button>
+    <div class="pbody">
+      <span class="pcat">${esc(CAT[p.cat].name)}</span>
+      <h4 class="pname"><button type="button" data-open-product>${esc(p.name)}</button></h4>
+      <div class="price">${price}</div>
+      ${action}
+    </div>
+  </article>`;
+}
+function openProduct(pid, qty) {
+  const p = P[pid], b2b = isB2B(), d = disc(p), sel = S.sel[pid];
+  const sizes = p.sizes ? `<div class="sizes" role="group" aria-label="Talla"><span class="sizes-l">${sel ? 'Talla: ' + sel : 'Elige talla'}</span>${p.sizes.map(z => `<button type="button" class="sz${sel === z ? ' is-on' : ''}" data-size="${z}" aria-pressed="${sel === z}">${z}</button>`).join('')}</div>` : '';
+  const price = b2b
+    ? `<div class="price"><b>${fmt(p.net * (1 - d))}</b><small>/${p.unit} · neto sin IVA</small></div><p class="note">Tarifa general <s>${fmt(p.net)}</s><span class="dchip">−${Math.round(d * 100)} % ${TARIFA.name}</span></p>`
+    : `<div class="price"><b>${fmt(p.net * (1 + IVA))}</b><small>/${p.unit} · IVA incl.</small></div>`;
+  openModal(p.name, `<div class="pdetail" data-pid="${p.id}">
+    <div class="pd-media">${media(p)}</div>
+    <div class="pd-info">
+      <dl class="pd-dl"><dt>Referencia</dt><dd class="mono">${p.ref}</dd><dt>Marca</dt><dd>${esc(p.brand)}</dd><dt>Familia</dt><dd>${esc(CAT[p.cat].name)}</dd>
+      ${b2b ? `<dt>Embalaje</dt><dd>${boxLabel(p)}</dd><dt>Stock</dt><dd>${stockHTML(p)}</dd>` : `<dt>Disponibilidad</dt><dd>${p.stock > 0 ? '<span class="stock ok">Recógelo hoy en Rubí</span>' : '<span class="stock order">Bajo pedido · 24/48 h</span>'}</dd>`}</dl>
+      ${price}
+      ${sizes}
+      ${p.stock <= 0 ? `<p class="out-note">Ahora mismo no lo tenemos en stock.</p><div class="buy"><button type="button" class="btn btn-orange" data-express="${esc(p.name + ' · ' + p.ref)}">Te lo buscamos</button><a class="btn btn-ghost" data-cofan href="${CONFIG.cofanUrl || '#comprar'}" target="_blank" rel="noopener">Buscar en Cofan</a></div>` : `<div class="buy"><div class="qty"><button type="button" data-step="-1" aria-label="Quitar uno">−</button><input type="number" min="1" value="${b2b ? 1 : (qty || 1)}" aria-label="${b2b ? 'Cajas' : 'Cantidad'}"><button type="button" data-step="1" aria-label="Añadir uno">+</button></div><button type="button" class="btn btn-orange js-add">Añadir a la cesta</button></div>`}
+      ${b2b ? `<span class="qty-u">Cantidad en ${p.box > 1 ? 'cajas de ' + p.box : 'unidades'}</span>` : ''}
+    </div>
+  </div>`, true);
+}
+
+/* ---------------- Cesta ---------------- */
+function addToCart(pid, qty, size, silent) {
+  const p = P[pid];
+  const units = isB2B() ? qty * p.box : qty;
+  const key = pid + '|' + (size || '');
+  const line = S.cart.find(l => l.key === key);
+  if (line) line.units += units; else S.cart.push({ key, type: 'prod', pid, size: size || '', units });
+  saveCart(); renderCart(); bump();
+  if (!silent) toast(`Añadido a la cesta: ${units} ${p.unit === 'ud' ? 'ud' : p.unit} · ${p.name}${size ? ' · talla ' + size : ''}`);
+}
+function addFromCard(root, silent) {
+  const pid = +root.dataset.pid, p = P[pid];
+  const inp = $('.qty input', root);
+  const qty = Math.max(1, parseInt(inp ? inp.value : root.dataset.qty, 10) || 1);
+  const size = S.sel[pid];
+  if (p.sizes && !size) {
+    const sz = $('.sizes', root);
+    if (!sz) { openProduct(pid, qty); return false; }
+    sz.classList.add('need'); $('.sizes-l', sz).textContent = 'Elige una talla para añadir';
+    if (!silent) toast('Elige una talla antes de añadir.');
+    return false;
+  }
+  addToCart(pid, qty, size, silent);
+  return true;
+}
+function bump() { const c = $('#cart-count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
+function lineNet(l) {
+  if (l.type === 'rent') return l.net;
+  const p = P[l.pid]; return l.units * p.net * (isB2B() ? (1 - disc(p)) : 1);
+}
+function lineShown(l) { return isB2B() ? lineNet(l) : lineNet(l) * (1 + IVA); }
+const fmtD = s => toD(s).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
+function renderCart() {
+  const b2b = isB2B();
+  $('#cart-count').textContent = S.cart.length;
+  $('#cart-mode').textContent = b2b ? 'Empresa · neto' : 'Particular · IVA incl.';
+  const body = $('#cart-body'), foot = $('#cart-foot');
+  if (S.checkout && S.cart.length) { renderCheckout(); return; }
+  if (!S.cart.length) {
+    body.innerHTML = `<div class="dr-empty">${icon('cart')}<p><b>Tu cesta está vacía.</b><br>Pregunta al Asistente Técnico o entra por familias del catálogo.</p><button class="btn btn-orange btn-sm" data-close data-goto="categorias">Ver categorías</button></div>`;
+    foot.innerHTML = ''; return;
+  }
+  body.innerHTML = `<ul class="cl-list">${S.cart.map(l => {
+    if (l.type === 'rent') {
+      const m = MACH[l.mid];
+      return `<li class="cl"><div class="cl-ico rent">${m.img ? `<img src="img/${m.img}" alt="">` : mIcon(m.svg)}</div><div><b>Alquiler · ${esc(m.name)}</b><span class="cl-sub">${fmtD(l.start)} ${l.tp} → ${fmtD(l.end)} ${l.tr}</span><span class="cl-sub">${l.days} día${l.days > 1 ? 's' : ''} facturable${l.days > 1 ? 's' : ''} · fianza ${fmt(m.dep)} aparte</span><div class="cl-ctrl"><button class="link" data-cl="del" data-key="${l.key}">Quitar</button></div></div><div class="cl-price">${fmt(lineShown(l))}<small>${b2b ? 'neto' : 'IVA incl.'}</small></div></li>`;
+    }
+    const p = P[l.pid];
+    const sub = b2b ? `${l.units} ${p.unit === 'ud' ? 'ud' : p.unit}${p.box > 1 ? ' · ' + (l.units / p.box).toLocaleString('es-ES', { maximumFractionDigits: 2 }) + ' cajas' : ''}` : `${l.units} × ${fmt(unitPrice(p))}`;
+    return `<li class="cl"><div class="cl-ico">${media(p)}</div><div><b>${esc(p.name)}</b><span class="mono">${p.ref}${l.size ? ' · Talla ' + l.size : ''}</span><div class="cl-ctrl"><div class="qty"><button type="button" data-cl="dec" data-key="${l.key}" aria-label="Menos">−</button><output>${b2b && p.box > 1 ? Math.ceil(l.units / p.box) : l.units}</output><button type="button" data-cl="inc" data-key="${l.key}" aria-label="Más">+</button></div><button class="link" data-cl="del" data-key="${l.key}">Quitar</button></div></div><div class="cl-price">${fmt(lineShown(l))}<small>${sub}</small></div></li>`;
+  }).join('')}</ul>`;
+  const net = S.cart.reduce((a, l) => a + lineNet(l), 0);
+  const deps = S.cart.filter(l => l.type === 'rent').reduce((a, l) => a + MACH[l.mid].dep, 0);
+  foot.innerHTML = b2b
+    ? `<div class="tot-row"><span>Base imponible</span><span>${fmt(net)}</span></div><div class="tot-row"><span>IVA 21 %</span><span>${fmt(net * IVA)}</span></div>${deps ? `<div class="tot-row"><span>Fianzas de alquiler (se devuelven)</span><span>${fmt(deps)}</span></div>` : ''}<div class="tot-big"><span>Total</span><b>${fmt(net * (1 + IVA))}</b></div><div class="tot-row"><span>Forma de pago</span><span>${S.pay}</span></div><button class="btn btn-blue btn-block" data-checkout>Tramitar pedido de empresa</button>`
+    : `${deps ? `<div class="tot-row"><span>Fianzas de alquiler (se devuelven)</span><span>${fmt(deps)}</span></div>` : ''}<div class="tot-row"><span>IVA incluido</span><span>${fmt(net * IVA)}</span></div><div class="tot-big"><span>Total</span><b>${fmt(net * (1 + IVA))}</b></div><button class="btn btn-orange btn-block" data-checkout>Tramitar pedido</button>`;
+}
+function renderCheckout() {
+  const b2b = isB2B();
+  const net = S.cart.reduce((a, l) => a + lineNet(l), 0);
+  $('#cart-body').innerHTML = `<form class="co" id="co-form"><h3>${b2b ? 'Pedido de empresa' : 'Finalizar compra'}</h3>
+    <div class="field"><span class="lbl">Entrega</span><div class="seg"><label><input type="radio" name="co-ship" value="Recogida en tienda" checked>Recogida en tienda</label><label><input type="radio" name="co-ship" value="${b2b ? 'Entrega en obra' : 'Entrega a domicilio'}">${b2b ? 'Entrega en obra' : 'Entrega a domicilio'}</label></div></div>
+    ${b2b
+      ? `<div class="field"><label for="co-ref">Referencia de obra o nº de pedido</label><input class="inp" id="co-ref" placeholder="Ej.: Obra Rubí centro / PED-2231"></div><p class="note">Se carga en cuenta con forma de pago <b>${S.pay}</b>.</p>`
+      : `<div class="field"><span class="lbl">Pago</span><div class="seg"><label><input type="radio" name="co-pay" value="Tarjeta" checked>Tarjeta</label><label><input type="radio" name="co-pay" value="Bizum">Bizum</label><label><input type="radio" name="co-pay" value="Transferencia">Transferencia</label><label><input type="radio" name="co-pay" value="En tienda">En tienda</label></div></div>`}
+    <div class="field"><label for="co-mail">Correo para la confirmación</label><input class="inp" id="co-mail" type="email" placeholder="tu@correo.es" value="${b2b ? 'compras@ejemplo-empresa.es' : ''}"></div>
+  </form>`;
+  $('#cart-foot').innerHTML = `<div class="tot-big"><span>Total</span><b>${fmt(net * (1 + IVA))}</b></div><button class="btn ${b2b ? 'btn-blue' : 'btn-orange'} btn-block" data-confirm>Confirmar pedido</button><button class="btn btn-ghost btn-block" data-back>Volver a la cesta</button>`;
+}
+function confirmOrder() {
+  const mail = $('#co-mail');
+  if (!/^\S+@\S+\.\S+$/.test(mail.value.trim())) { mail.classList.add('err'); mail.focus(); toast('Escribe un correo válido para enviarte la confirmación.'); return; }
+  const n = (isB2B() ? 'PE-' : 'W-') + String(Date.now()).slice(-6);
+  const ship = ($('input[name="co-ship"]:checked') || {}).value;
+  sendToSystem('/pedidos', { numero: n, tipo: isB2B() ? 'empresa' : 'particular', entrega: ship, email: mail.value.trim(), formaPago: isB2B() ? S.pay : (($('input[name="co-pay"]:checked') || {}).value), lineas: S.cart });
+  S.cart = []; S.checkout = false; saveCart();
+  $('#cart-count').textContent = 0;
+  $('#cart-body').innerHTML = `<div class="done" style="padding:24px 0">${icon('check')}<h3>Pedido ${n} registrado</h3><p>Prototipo: en la web definitiva este paso pasa por la pasarela de pago${isB2B() ? ' o se carga en tu cuenta de SQL Pyme' : ''} y el mostrador recibe el pedido al instante.</p><dl><dt>Entrega</dt><dd>${esc(ship)}</dd><dt>Confirmación a</dt><dd>${esc(mail.value.trim())}</dd></dl></div>`;
+  $('#cart-foot').innerHTML = '<button class="btn btn-ghost btn-block" data-close>Seguir comprando</button>';
+}
+
+/* ---------------- Asistente Técnico ---------------- */
+function matchRecipe(q) {
+  const n = ' ' + norm(q) + ' ';
+  let best = null, score = 0;
+  RECIPES.forEach(r => {
+    let s = 0;
+    r.s.forEach(k => { if (n.includes(k)) s += 3; });
+    r.w.forEach(k => { if (n.includes(k)) s += 1; });
+    if (s > score) { score = s; best = r; }
+  });
+  return score >= 2 ? best : null;
+}
+function askAssistant(q) {
+  q = q.trim();
+  if (!q) { $('#assist-q').focus(); return; }
+  S.last = { q, rec: matchRecipe(q), example: false };
+  $('#assist-out').innerHTML = '<div class="thinking">Revisando material y stock del almacén de Rubí…</div>';
+  scrollToEl($('#asistente'));
+  setTimeout(renderAssist, RM ? 0 : 420);
+}
+function renderAssist() {
+  const { q, rec, example } = S.last, b2b = isB2B();
+  const head = `<div class="assist-query"><span class="eyebrow" style="color:var(--orange-text)">Tu consulta</span><p class="q">«${esc(q)}»</p>${example ? '<span class="tag-ex">Ejemplo</span>' : ''}</div>`;
+  if (!rec) {
+    $('#assist-out').innerHTML = head + `<div class="fallback"><h3>Esto prefiero verlo contigo</h3><p>No tengo una receta cerrada para «${esc(q)}», y no quiero recomendarte material a ciegas. Mándanos los detalles o una foto por el Mostrador Exprés y te contesta una persona del equipo, o llámanos al <b>93 164 86 03</b>.</p><div class="row"><button class="btn btn-orange" data-express="${esc(q)}">Enviar al Mostrador Exprés</button><a class="btn btn-ghost" href="tel:+34931648603">${icon('phone')}Llamar</a></div></div>`;
+    return;
+  }
+  const items = rec.items.map(([id, qty]) => ({ p: byId0(id), qty })).filter(x => x.p);
+  const total = items.reduce((a, { p, qty }) => a + (b2b ? p.box * p.net * (1 - disc(p)) : qty * p.net * (1 + IVA)), 0);
+  const rent = rec.rent ? MACH[rec.rent] : null;
+  $('#assist-out').innerHTML = head + `<div class="assist-out">
+    <article class="advice">
+      <div class="advice-who"><span class="advice-mark">${EMBLEM}</span><div><b>Mostrador técnico OKALMA</b><small>Criterio de ferretero · material de nuestro almacén</small></div></div>
+      <h3>${esc(rec.title)}</h3>
+      <p>${esc(rec.intro)}</p>
+      <ol class="steps">${rec.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+      <p class="tip"><b>Consejo de mostrador:</b> ${esc(rec.tip)}</p>
+      <div class="advice-foot"><span>¿Tu caso es distinto?</span><button class="link" data-express="${esc(q)}">Consúltalo con el mostrador</button></div>
+    </article>
+    <div class="assist-products">
+      <div class="ap-head"><h3>Material recomendado</h3><span class="ap-total">${items.length} artículos · ${fmt(total)} ${b2b ? 'neto (1 caja de cada)' : 'IVA incl.'}</span><button class="btn btn-orange js-add-all" type="button">${icon('cart')}Añadir todo a la cesta</button></div>
+      ${rent ? `<div class="rent-sug">${mIcon(rent.svg)}<div><b>Para esto, alquila: ${esc(rent.name)}</b><span>${fmt(b2b ? rent.day : rent.day * (1 + IVA))}/día ${b2b ? '+ IVA' : 'IVA incl.'} · fianza ${fmt(rent.dep)}</span></div><button class="btn btn-orange btn-sm" data-rent="${rent.id}">Reservar día y hora</button></div>` : ''}
+      <div class="pgrid">${items.map(({ p, qty }) => productCard(p, { qty })).join('')}${(rec.alt || []).map(([id, qty]) => ({ p: byId0(id), qty })).filter(x => x.p).map(({ p, qty }) => productCard(p, { qty, alt: true })).join('')}</div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- Categorías, mega menú y catálogo ---------------- */
+function renderCats() {
+  $('#cats').innerHTML = CATS.map(c => `<button class="cat${c.wide ? ' wide' : ''}" data-cat="${c.id}">${icon(c.icon)}<b>${c.name}${c.wide ? '<small>Incluye vestuario laboral y EPI</small>' : ''}</b></button>`).join('');
+  $('#mega-in').innerHTML = CATS.map(c => `<button class="mega-link" data-cat="${c.id}">${icon(c.icon)}<span><span class="fam">${String(c.id).padStart(2, '0')}</span><b>${c.name}</b><small>${c.sub}</small></span></button>`).join('');
+  $('#fchips').innerHTML = `<button class="fchip" data-fcat="0">Todo</button>` + CATS.map(c => `<button class="fchip" data-fcat="${c.id}">${c.name}</button>`).join('');
+  $('#brands').innerHTML = BRANDS.map(b => `<div class="brand" title="${b}"><!-- Logotipo oficial: <img src="img/marcas/${norm(b).replace(/[^a-z0-9]+/g, '-')}.svg" alt="${b}"> --><span>${b}</span></div>`).join('');
+  $('#qo-refs').innerHTML = PRODUCTS.map(p => `<option value="${p.ref}">${esc(p.name)}</option>`).join('');
+}
+function filtered() {
+  const q = norm(S.q.trim());
+  let list = PRODUCTS.filter(p => (!S.stockOnly || p.stock > 0) && (!S.cat || p.cat === S.cat) && (!q || norm(`${p.name} ${p.ref} ${p.brand} ${CAT[p.cat].name}`).includes(q)));
+  if (S.sort === 'asc') list.sort((a, b) => a.net - b.net);
+  else if (S.sort === 'desc') list.sort((a, b) => b.net - a.net);
+  else if (S.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  else list.sort((a, b) => a.cat - b.cat || a.id - b.id);
+  return list;
+}
+function renderCatalog() {
+  const list = filtered();
+  $('#catalog-title').textContent = S.cat ? CAT[S.cat].name : 'Todo el catálogo';
+  $('#catalog-eyebrow').textContent = S.cat ? `Familia ${String(S.cat).padStart(2, '0')}` : 'Tienda online';
+  $$('.fchip').forEach(b => b.classList.toggle('is-on', +b.dataset.fcat === S.cat));
+  $('#cat-count').innerHTML = `<b>${list.length}</b> artículos${S.stockOnly ? ' en stock' : ''}`;
+  $('#pgrid').innerHTML = list.length
+    ? list.slice(0, S.limit).map(p => productCard(p)).join('')
+    : `<div class="empty" style="grid-column:1/-1"><b>No lo tenemos en stock con ese criterio.</b><p>Búscalo en el catálogo ampliado de Cofan o pídenoslo y te lo conseguimos.</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn btn-ghost btn-sm" data-cofan href="${CONFIG.cofanUrl || '#comprar'}" target="_blank" rel="noopener">Buscar en Cofan</a><button class="btn btn-orange btn-sm" data-express="${esc(S.q)}">Te lo buscamos</button></div></div>`;
+  wireCofan();
+  $('#cat-more').hidden = list.length <= S.limit;
+}
+function goCat(id) {
+  S.cat = id; S.limit = 12; S.q = ''; $('#cat-q').value = '';
+  renderCatalog(); closeMega(); closeNav(); scrollToEl($('#catalogo'));
+}
+function renderWorkwear() { $('#ww-grid').innerHTML = [13, 15, 14, 17].map(byId0).filter(Boolean).map(p => productCard(p)).join(''); }
+
+/* ---------------- Alquiler ---------------- */
+const toD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
+const toS = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const isWeekend = s => toD(s).getDay() % 6 === 0;
+function addWeekdays(s, n) { const d = toD(s); while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6 !== 0) n--; } return toS(d); }
+function billDays(s, e) { const d = toD(s), end = toD(e); let n = 0; while (d < end) { if (d.getDay() % 6 !== 0) n++; d.setDate(d.getDate() + 1); } return Math.max(1, n); }
+const SLOTS = (() => { const a = []; for (let h = 8; h < 13; h++) a.push(`${String(h).padStart(2, '0')}:00`, `${String(h).padStart(2, '0')}:30`); const b = []; for (let h = 15; h < 19; h++) b.push(`${h}:00`, `${h}:30`); return { am: a, pm: b }; })();
+const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const addDays = (s, n) => { const d = toD(s); d.setDate(d.getDate() + n); return toS(d); };
+const isClosed = s => isWeekend(s) || CONFIG.festivos.includes(s);
+const busy = (mid, s) => RES.filter(r => r.mid === mid && r.start <= s && s <= r.end).length;
+const freeUnits = (mid, s) => MACH[mid].units - busy(mid, s);
+function nextFree(mid) {
+  const n = madridNow(); let d = n.min < 18 * 60 + 30 ? n.date : addDays(n.date, 1);
+  for (let i = 0; i < 90; i++, d = addDays(d, 1)) if (!isClosed(d) && freeUnits(mid, d) > 0) return d;
+  return null;
+}
+function firstConflict(mid, start, end) {
+  for (let d = start; d <= end; d = addDays(d, 1)) if (!isClosed(d) && freeUnits(mid, d) <= 0) return d;
+  return null;
+}
+const mondayOf = s => { const d = toD(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return toS(d); };
+function renderCal() {
+  const m = MACH[S.machine], today = madridNow().date, base = mondayOf(today);
+  if (!S.calFrom) S.calFrom = base;
+  const start = $('#bk-start').value, end = $('#bk-end').value;
+  const last = addDays(S.calFrom, 34);
+  const f = d => toD(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' });
+  let cells = '';
+  for (let i = 0; i < 35; i++) {
+    const d = addDays(S.calFrom, i), free = freeUnits(m.id, d);
+    let cls = 'ok', title = `${free} de ${m.units} libres`;
+    if (d < today) { cls = 'past'; title = 'Fecha pasada'; }
+    else if (isClosed(d)) { cls = 'closed'; title = CONFIG.festivos.includes(d) ? 'Festivo' : 'Cerrado'; }
+    else if (free <= 0) { cls = 'full'; title = 'Sin unidades libres'; }
+    else if (free < m.units) cls = 'low';
+    if (start && end && d >= start && d <= end) cls += (d === start || d === end) ? ' edge' : ' in';
+    const off = /past|closed|full/.test(cls);
+    cells += `<button type="button" class="cal-day ${cls}" data-day="${d}" title="${fmtD(d)} · ${title}"${off ? ' disabled' : ''}>${toD(d).getDate()}</button>`;
+  }
+  $('#bk-cal').innerHTML = `<div class="cal-head"><b>${f(S.calFrom)} – ${f(last)}</b><div class="cal-nav"><button type="button" data-cal="-1" aria-label="Semanas anteriores"${S.calFrom <= base ? ' disabled' : ''}>${icon('arrow').replace('<svg', '<svg style="transform:scaleX(-1)"')}</button><button type="button" data-cal="1" aria-label="Semanas siguientes"${S.calFrom >= addDays(base, 56) ? ' disabled' : ''}>${icon('arrow')}</button></div></div>
+    <div class="cal-grid">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span class="cal-dow">${x}</span>`).join('')}${cells}</div>
+    <div class="cal-legend"><span><i style="background:#E6F2E9"></i>Libre</span><span><i style="background:#FCEBCF"></i>Últimas unidades</span><span><i style="background:#FBE1DD"></i>Sin unidades</span><span>${S.calStep === 'end' ? 'Ahora elige el día de devolución' : 'Pulsa el día de recogida'}</span></div>`;
+}
+function pickDay(d) {
+  const start = $('#bk-start').value;
+  if (S.calStep === 'start' || !start || d < start) { $('#bk-start').value = d; $('#bk-end').value = d; S.calStep = 'end'; }
+  else { $('#bk-end').value = d; S.calStep = 'start'; }
+  fillSlots($('#bk-tp'), $('#bk-start').value, $('#bk-tp').value);
+  fillSlots($('#bk-tr'), $('#bk-end').value, $('#bk-end').value === $('#bk-start').value ? '18:30' : $('#bk-tr').value);
+  renderBooking();
+}
+function fillSlots(sel, dateStr, keep) {
+  const n = madridNow(); const isToday = dateStr === n.date;
+  const opt = t => `<option value="${t}"${isToday && toMin(t) < n.min + 30 ? ' disabled' : ''}>${t}</option>`;
+  sel.innerHTML = `<optgroup label="Mañana · 08:00–13:00">${SLOTS.am.map(opt).join('')}</optgroup><optgroup label="Tarde · 15:00–19:00">${SLOTS.pm.map(opt).join('')}</optgroup>`;
+  const first = [...sel.options].find(o => !o.disabled);
+  if (keep && [...sel.options].some(o => o.value === keep && !o.disabled)) sel.value = keep; else if (first) sel.value = first.value;
+}
+const mMedia = m => m.img ? `<img src="img/${m.img}" alt="${esc(m.name)}" loading="lazy">` : mIcon(m.svg);
+const dayPrice = m => fmt(isB2B() ? m.day : m.day * (1 + IVA));
+function renderMachines() {
+  const today = madridNow().date;
+  $('#machines').innerHTML = MACHINES.map(m => {
+    const nf = nextFree(m.id);
+    const av = !nf ? '<span class="avail no">Sin disponibilidad</span>' : nf <= addWeekdays(today, 1) ? `<span class="avail ok">Disponible</span>` : `<span class="avail low">Libre desde ${fmtD(nf)}</span>`;
+    return `<button class="mach${m.id === S.machine ? ' is-on' : ''}" role="tab" aria-selected="${m.id === S.machine}" data-machine="${m.id}"><span class="mach-media">${mMedia(m)}</span><span class="mach-txt"><b>${esc(m.name)}</b>${av}<span class="from"><strong>${dayPrice(m)}</strong>/día${isB2B() ? ' + IVA' : ''}</span></span></button>`;
+  }).join('');
+}
+function renderFicha() {
+  const m = MACH[S.machine], b2b = isB2B();
+  $('#msum').innerHTML = `<div class="msum-media">${mMedia(m)}</div>
+    <div class="msum-body">
+      <div class="msum-top"><div><h3>${esc(m.name)}</h3><p>${esc(m.type)}</p></div><div class="msum-price"><b>${dayPrice(m)}</b><small>por día · ${b2b ? 'neto + IVA' : 'IVA incl.'}</small></div></div>
+      <dl class="keyspecs">${m.specs.slice(0, 4).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      <div class="msum-foot"><span>Fianza <b>${fmt(m.dep)}</b> · se devuelve al entregar</span><button class="btn btn-ghost btn-sm" type="button" data-sheet="${m.id}">${icon('file')}Ver ficha técnica y condiciones</button></div>
+    </div>`;
+  $('#bk-machine').textContent = `${m.name} · ${dayPrice(m)}/día ${b2b ? '+ IVA' : 'IVA incl.'}`;
+}
+function openSheet(id) {
+  const m = MACH[id];
+  openModal(m.name, `<p class="note">${esc(m.type)} · ${dayPrice(m)}/día ${isB2B() ? '+ IVA' : 'IVA incl.'}</p>
+    <div class="sheet">
+      <div><h4>${icon('manual')}Especificaciones técnicas</h4><table class="spec"><tbody>${m.specs.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div>
+      <div><h4>${icon('box')}Qué incluye el alquiler</h4><ul class="ul">${m.inc.map(x => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+      <div><h4>${icon('shield')}Equipos de protección (EPI)</h4><ul class="epi">${m.epi.map(([x, req]) => `<li><span>${esc(x)}</span><span class="tag ${req ? 'req' : 'rec'}">${req ? 'Obligatorio' : 'Recomendado'}</span></li>`).join('')}</ul></div>
+      <div><h4>${icon('file')}Fianza y condiciones</h4><div class="dep"><b>${fmt(m.dep)}</b><span>Fianza en la recogida. Se devuelve al entregar la máquina en buen estado.</span></div><ul class="ul">${m.cond.map(x => `<li>${icon('arrow')}<span>${esc(x)}</span></li>`).join('')}</ul></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-ghost btn-sm" data-cat="10">Ver EPI en el catálogo</button><button class="btn btn-orange btn-sm" data-book="${m.id}">Reservar esta máquina</button></div>`, true);
+}
+function bookingState() {
+  const start = $('#bk-start').value, end = $('#bk-end').value, tp = $('#bk-tp').value, tr = $('#bk-tr').value;
+  const errs = [], today = madridNow().date;
+  if (!start || !end) errs.push('Elige fecha de recogida y de devolución.');
+  else {
+    if (start < today) errs.push('La fecha de recogida ya ha pasado.');
+    if (isClosed(start)) errs.push(`Recogida: el ${fmtD(start)} la tienda está cerrada. Elige un día laborable.`);
+    if (isClosed(end)) errs.push(`Devolución: el ${fmtD(end)} la tienda está cerrada. Elige un día laborable.`);
+    if (end < start) errs.push('La devolución no puede ser anterior a la recogida.');
+    else { const c = firstConflict(S.machine, start, end); if (c) errs.push(`No queda ninguna unidad libre el ${fmtD(c)}. Elige otras fechas en el calendario o llámanos.`); }
+    if (end === start && tr && tp && toMin(tr) <= toMin(tp)) errs.push('Si devuelves el mismo día, la hora de devolución debe ser posterior a la de recogida.');
+  }
+  if (!tp || !tr) errs.push('Elige hora de recogida y de devolución.');
+  return { start, end, tp, tr, errs };
+}
+function renderBooking() {
+  const m = MACH[S.machine], b2b = isB2B(), st = bookingState();
+  const sum = $('#bk-sum');
+  renderCal();
+  if (st.errs.length) { sum.innerHTML = `<div class="bk-err">${st.errs.map(e => `<span>${e}</span>`).join('')}</div>`; $('#bk-add').disabled = true; return; }
+  const days = billDays(st.start, st.end);
+  const k = b2b ? 1 : 1 + IVA;
+  const gross = days * m.day, d = days >= 5 ? gross * 0.15 : 0, net = gross - d;
+  sum.innerHTML = `<div class="bk-row"><span>Recogida</span><span>${fmtD(st.start)} · ${st.tp}</span></div>
+    <div class="bk-row"><span>Devolución</span><span>${fmtD(st.end)} · ${st.tr}</span></div>
+    <div class="bk-row"><span>Días facturables (L–V)</span><span>${days}</span></div>
+    <div class="bk-row"><span>${days} × ${fmt(m.day * k)}</span><span>${fmt(gross * k)}</span></div>
+    ${d ? `<div class="bk-row disc"><span>Descuento desde 5 días (−15 %)</span><span>−${fmt(d * k)}</span></div>` : ''}
+    <div class="bk-row"><span>Fianza (se devuelve, no incluida)</span><span>${fmt(m.dep)}</span></div>
+    <div class="bk-total"><span>${b2b ? 'Total neto' : 'Total IVA incl.'}</span><b>${fmt(net * k)}</b></div>`;
+  $('#bk-add').disabled = false;
+  S.bk = { ...st, days, net };
+}
+function initBooking() {
+  const today = madridNow().date;
+  let start = addWeekdays(today, 1);
+  while (isClosed(start)) start = addWeekdays(start, 1);
+  $('#bk-start').min = today; $('#bk-end').min = today;
+  $('#bk-start').value = start; $('#bk-end').value = addWeekdays(start, 2);
+  fillSlots($('#bk-tp'), start, '08:30'); fillSlots($('#bk-tr'), $('#bk-end').value, '08:30');
+}
+function selectMachine(id, scroll) {
+  S.machine = id; S.calStep = 'start'; renderMachines(); renderFicha(); renderBooking();
+  if (scroll) scrollToEl($('#alquiler'));
+}
+
+/* ---------------- Portal B2B ---------------- */
+function renderQO() {
+  let tot = 0;
+  $('#qo-body').innerHTML = S.qo.length ? S.qo.map((l, i) => {
+    const p = BY_REF[l.ref.toUpperCase()];
+    if (!p) return `<tr><td class="mono bad">${esc(l.ref)}</td><td colspan="4"><span class="bad">Referencia no encontrada.</span> <button class="link" data-express="Referencia ${esc(l.ref)} · ${l.qty} cajas">Pedírsela al mostrador</button></td><td><button class="link" data-qo-del="${i}">Quitar</button></td></tr>`;
+    const imp = l.qty * p.box * p.net * (1 - disc(p)); tot += imp;
+    return `<tr><td class="mono">${p.ref}</td><td>${esc(p.name)}${p.sizes ? ' <span class="note">(talla en cesta: elige al añadir)</span>' : ''}</td><td class="r">${l.qty}</td><td class="r">${(l.qty * p.box).toLocaleString('es-ES')}</td><td class="r">${fmt(imp)}</td><td><button class="link" data-qo-del="${i}">Quitar</button></td></tr>`;
+  }).join('') : '<tr><td colspan="6" class="note">Sin líneas. Añade una referencia arriba.</td></tr>';
+  $('#qo-sum').textContent = S.qo.length ? `${S.qo.length} líneas · ${fmt(tot)} neto sin IVA` : '';
+}
+function renderDocs() {
+  const D = DOCS[S.doc];
+  $$('.doc-tab').forEach(b => { const on = b.dataset.doc === S.doc; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on); });
+  $('#doc-table').innerHTML = `<thead><tr>${D.head.map((h, i) => `<th class="${i === 3 ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${D.rows.map(r => `<tr><td class="mono">${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td><td class="r">${fmt(r[3])}</td><td><span class="st st-${r[4][1]}">${r[4][0]}</span></td><td class="r"><button class="dl" data-dl="${r[0]}">${icon('download')}PDF</button></td></tr>`).join('')}</tbody>`;
+}
+
+/* ---------------- Modo Particular / Empresa ---------------- */
+function setMode(m) {
+  if (m === 'b2b' && !S.b2bLogged) { openAccount('b2b'); return; }
+  if (S.mode === m) { if (m === 'b2b') scrollToEl($('#portal')); return; }
+  S.mode = m;
+  document.body.classList.toggle('b2b', m === 'b2b');
+  $$('.mode-tab').forEach(t => { const on = t.dataset.mode === m; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on); });
+  if (S.last) renderAssist();
+  renderCatalog(); renderWorkwear(); renderMachines(); renderFicha(); renderBooking(); renderCart(); renderQO();
+  measure();
+  toast(m === 'b2b' ? 'Portal Empresas: precios netos sin IVA, Tarifa B, venta por cajas y stock de almacén.' : 'Tienda para particulares: precios con IVA incluido y compra por unidades.');
+  if (m === 'b2b') setTimeout(() => scrollToEl($('#portal')), 60);
+}
+
+/* ---------------- Modales ---------------- */
+let lastFocus = null;
+function openModal(title, html, wide) {
+  lastFocus = document.activeElement;
+  $('#modal-title').textContent = title;
+  $('#modal-body').innerHTML = html;
+  $('#modal-box').classList.toggle('wide', !!wide);
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => ($('#modal-body input:not([type=checkbox]):not([disabled])') || $('#modal .icon-btn')).focus(), 30);
+}
+function closeModal() { $('#modal').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function openAccount(tab = 'b2c') {
+  const t = tab;
+  const b2cBody = S.b2cUser
+    ? `<div class="done">${icon('check')}<p>Has iniciado sesión como <b>${esc(S.b2cUser)}</b> (cuenta de demostración).</p><p class="note">Aquí aparecerán tus pedidos, reservas de alquiler y consultas del Mostrador Exprés.</p><button class="btn btn-ghost btn-sm" data-logout>Cerrar sesión</button></div>`
+    : `<form id="acc-b2c" class="form-grid" novalidate><div class="field full"><label for="acc-mail">Correo electrónico</label><input class="inp" id="acc-mail" type="email" autocomplete="email" placeholder="tu@correo.es"></div><div class="field full"><label for="acc-pass">Contraseña</label><input class="inp" id="acc-pass" type="password" autocomplete="current-password"></div><p class="form-msg full" id="acc-err"></p><button class="btn btn-orange full" type="submit">Entrar</button><p class="note full">¿Primera compra? Puedes comprar sin registrarte y crear la cuenta al finalizar.</p></form>`;
+  const b2bBody = S.b2bLogged
+    ? `<div class="done">${icon('check')}<p>Sesión de empresa activa: <b>Construcciones Vallès S.L.</b> (ejemplo).</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-blue btn-sm" data-mode="b2b" data-close>Ir al Portal Empresas</button><button class="btn btn-ghost btn-sm" data-logout-b2b>Cerrar sesión de empresa</button></div></div>`
+    : `<form id="acc-b2b" class="form-grid" novalidate><p class="full note">Acceso para clientes con cuenta de empresa. Datos de demostración ya rellenados.</p><div class="field"><label for="acc-code">Código de cliente</label><input class="inp mono" id="acc-code" value="004217"></div><div class="field"><label for="acc-user">Usuario</label><input class="inp" id="acc-user" value="compras" autocomplete="username"></div><div class="field full"><label for="acc-bpass">Contraseña</label><input class="inp" id="acc-bpass" type="password" value="demostracion" autocomplete="current-password"></div><button class="btn btn-blue full" type="submit">Acceder al Portal Empresas</button><p class="note full">¿Aún no tienes cuenta de empresa? <button type="button" class="link" data-goto="contacto" data-subject="Alta como empresa" data-close>Solicita el alta</button> y te asignamos tarifa y forma de pago.</p></form>`;
+  openModal('Mi cuenta', `<div class="acc-tabs" role="tablist"><button class="acc-tab${t === 'b2c' ? ' is-on' : ''}" data-acc="b2c" role="tab">Particular</button><button class="acc-tab${t === 'b2b' ? ' is-on' : ''}" data-acc="b2b" role="tab">Empresa / Profesional</button></div><div ${t === 'b2c' ? '' : 'hidden'} data-accpane="b2c">${b2cBody}</div><div ${t === 'b2b' ? '' : 'hidden'} data-accpane="b2b">${b2bBody}</div>`);
+}
+function cookieConfig() {
+  const c = store.get('okalma-cookies', { an: false, mk: false });
+  openModal('Configurar cookies', `<p>Elige qué cookies aceptas. Las necesarias no se pueden desactivar porque hacen funcionar la cesta y tu sesión.</p>
+    <div class="switch-row"><span><b>Necesarias</b><small>Cesta, sesión y preferencias.</small></span><label class="switch"><input type="checkbox" checked disabled aria-label="Cookies necesarias"><span></span></label></div>
+    <div class="switch-row"><span><b>Análisis</b><small>Nos ayudan a saber qué secciones se usan.</small></span><label class="switch"><input type="checkbox" id="ck-an" ${c.an ? 'checked' : ''} aria-label="Cookies de análisis"><span></span></label></div>
+    <div class="switch-row"><span><b>Marketing</b><small>Ofertas relevantes en otras webs.</small></span><label class="switch"><input type="checkbox" id="ck-mk" ${c.mk ? 'checked' : ''} aria-label="Cookies de marketing"><span></span></label></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-ghost btn-sm" data-cookie="reject">Solo necesarias</button><button class="btn btn-orange btn-sm" data-cookie="save">Guardar selección</button></div>`);
+}
+function setCookies(an, mk) {
+  store.set('okalma-cookies', { an, mk, t: Date.now() });
+  $('#cookies').hidden = true; measure();
+  if (!$('#modal').hidden) closeModal();
+  toast('Preferencias de cookies guardadas.');
+}
+
+/* ---------------- Cesta (abrir/cerrar), navegación ---------------- */
+function openCart() { lastFocus = document.activeElement; S.checkout = false; renderCart(); $('#cart').classList.add('is-open'); $('#scrim').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('#cart .icon-btn').focus(), 50); }
+function closeCart() { $('#cart').classList.remove('is-open'); $('#scrim').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+function closeMega() { $('#mega').hidden = true; $('#btn-mega').setAttribute('aria-expanded', 'false'); }
+function closeNav() { $('#mainnav').classList.remove('is-open'); $('#btn-burger').setAttribute('aria-expanded', 'false'); }
+function measure() {
+  const r = document.documentElement;
+  r.style.setProperty('--hdr-h', ($('#site-header').offsetHeight - ($('#mega').hidden ? 0 : $('#mega').offsetHeight)) + 'px');
+  r.style.setProperty('--cookie-h', $('#cookies').hidden ? '0px' : $('#cookies').offsetHeight + 'px');
+}
+function prefillExpress(text) {
+  $('#mx-desc').value = text ? `Busco: ${text}` : '';
+  $('#express-fields').hidden = false; $('#express-done').hidden = true;
+  closeCart(); if (!$('#modal').hidden) closeModal();
+  scrollToEl($('#mostrador'));
+  setTimeout(() => $('#mx-desc').focus({ preventScroll: true }), RM ? 0 : 500);
+}
+
+/* ---------------- Mostrador Exprés: adjuntos ---------------- */
+function addFiles(list) {
+  [...list].forEach(f => {
+    if (S.files.length >= 4) return;
+    if (!/^image\//.test(f.type) && !/\.pdf$/i.test(f.name)) { toast('Formato no admitido: ' + f.name + '. Usa JPG, PNG o PDF.'); return; }
+    const item = { name: f.name, url: null };
+    S.files.push(item);
+    if (/^image\//.test(f.type)) { const r = new FileReader(); r.onload = () => { item.url = r.result; renderThumbs(); }; r.readAsDataURL(f); }
+  });
+  renderThumbs();
+}
+function renderThumbs() {
+  $('#mx-thumbs').innerHTML = S.files.map((f, i) => `<div class="thumb">${f.url ? `<img src="${f.url}" alt="${esc(f.name)}">` : esc(f.name)}<button type="button" data-rmfile="${i}" aria-label="Quitar ${esc(f.name)}">${icon('close')}</button></div>`).join('');
+}
+
+/* ---------------- Eventos ---------------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const c = sel => t.closest(sel);
+  let el;
+
+  if ((el = c('[data-mode]'))) { e.preventDefault(); if (el.hasAttribute('data-close')) closeModal(); setMode(el.dataset.mode); return; }
+  if ((el = c('.sz'))) {
+    const root = el.closest('[data-pid]'), z = el.dataset.size;
+    S.sel[+root.dataset.pid] = z;
+    const sz = $('.sizes', root); sz.classList.remove('need'); $('.sizes-l', sz).textContent = 'Talla: ' + z;
+    $$('.sz', root).forEach(b => { const on = b.dataset.size === z; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    return;
+  }
+  if ((el = c('[data-pid] .qty button'))) { const inp = el.parentElement.querySelector('input'); inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + +el.dataset.step); return; }
+  if ((el = c('[data-open-product]'))) { const cd = el.closest('[data-pid]'); openProduct(+cd.dataset.pid, +cd.dataset.qty); return; }
+  if ((el = c('.js-add'))) {
+    const root = el.closest('[data-pid]');
+    if (addFromCard(root) && root.classList.contains('pdetail')) closeModal();
+    return;
+  }
+  if ((el = c('.js-add-all'))) {
+    const cards = $$('.assist-products .pcard:not(.is-alt)');
+    const missing = cards.find(cd => P[+cd.dataset.pid].sizes && !S.sel[+cd.dataset.pid]);
+    if (missing) { openProduct(+missing.dataset.pid, +missing.dataset.qty); toast('Elige la talla y vuelve a pulsar «Añadir todo».'); return; }
+    cards.forEach(cd => addFromCard(cd, true));
+    toast(`Añadidos ${cards.length} artículos a la cesta.`); return;
+  }
+  if ((el = c('[data-day]'))) { pickDay(el.dataset.day); return; }
+  if ((el = c('[data-cal]'))) { S.calFrom = addDays(S.calFrom, 28 * +el.dataset.cal); renderCal(); return; }
+  if ((el = c('[data-express-q]'))) { prefillExpress(S.q); return; }
+  if ((el = c('[data-cofan]')) && !CONFIG.cofanUrl) { e.preventDefault(); if (el.closest('#modal')) closeModal(); if (el.getAttribute('href') === '#comprar') scrollToEl($('#comprar')); toast('Falta configurar el enlace a la tienda online de Cofan (CONFIG.cofanUrl).'); return; }
+  if ((el = c('[data-sheet]'))) { openSheet(el.dataset.sheet); return; }
+  if ((el = c('[data-book]'))) { closeModal(); selectMachine(el.dataset.book); scrollToEl($('#booking')); return; }
+  if ((el = c('[data-cat]'))) { e.preventDefault(); if (el.closest('#modal')) closeModal(); goCat(+el.dataset.cat); return; }
+  if ((el = c('[data-fcat]'))) { S.cat = +el.dataset.fcat; S.limit = 12; renderCatalog(); return; }
+  if ((el = c('#cat-more'))) { S.limit += 12; renderCatalog(); return; }
+  if ((el = c('.chip[data-q]'))) { $('#assist-q').value = el.dataset.q; askAssistant(el.dataset.q); return; }
+  if ((el = c('[data-express]'))) { prefillExpress(el.dataset.express); return; }
+  if ((el = c('[data-rent]'))) { selectMachine(el.dataset.rent, true); return; }
+  if ((el = c('[data-machine]'))) { selectMachine(el.dataset.machine); return; }
+  if ((el = c('[data-copy]'))) { copyText(el.dataset.copy); return; }
+  if ((el = c('#btn-cart'))) { openCart(); return; }
+  if ((el = c('#btn-account'))) { openAccount(S.mode); return; }
+  if ((el = c('#btn-mega'))) { const open = $('#mega').hidden; $('#mega').hidden = !open; el.setAttribute('aria-expanded', open); measure(); return; }
+  if ((el = c('#btn-burger'))) { const open = !$('#mainnav').classList.contains('is-open'); $('#mainnav').classList.toggle('is-open', open); el.setAttribute('aria-expanded', open); return; }
+  if ((el = c('[data-close-mega]'))) { closeMega(); closeNav(); }
+  if ((el = c('#mainnav a'))) { closeNav(); closeMega(); }
+  if ((el = c('[data-goto]'))) {
+    const id = el.dataset.goto; if (el.dataset.subject) $('#ct-subject').value = el.dataset.subject;
+    if (el.hasAttribute('data-close')) { closeCart(); if (!$('#modal').hidden) closeModal(); }
+    scrollToEl(document.getElementById(id)); return;
+  }
+  if ((el = c('[data-subject]'))) { $('#ct-subject').value = el.dataset.subject; }
+  if ((el = c('[data-focus-assist]'))) { setTimeout(() => $('#assist-q').focus({ preventScroll: true }), RM ? 0 : 450); }
+  if ((el = c('[data-legal]'))) { const [title, html] = LEGAL[el.dataset.legal]; openModal(title, html, true); return; }
+  if ((el = c('[data-cookie-config]'))) { cookieConfig(); return; }
+  if ((el = c('[data-cookie]'))) {
+    const a = el.dataset.cookie;
+    if (a === 'accept') setCookies(true, true); else if (a === 'reject') setCookies(false, false);
+    else setCookies($('#ck-an').checked, $('#ck-mk').checked);
+    return;
+  }
+  if ((el = c('[data-pdf]'))) { toast('El PDF se enlazará aquí en la web definitiva.'); return; }
+  if ((el = c('[data-dl]'))) { toast(`Descarga de ${el.dataset.dl}: disponible al conectar con SQL Pyme.`); return; }
+  if ((el = c('.doc-tab'))) { S.doc = el.dataset.doc; renderDocs(); return; }
+  if ((el = c('[data-qo-del]'))) { S.qo.splice(+el.dataset.qoDel, 1); renderQO(); return; }
+  if ((el = c('#qo-parse'))) {
+    const lines = $('#qo-paste').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+    let n = 0; lines.forEach(s => { const [r, q] = s.split(/[;,\t ]+/); if (r) { S.qo.push({ ref: r.toUpperCase(), qty: Math.max(1, parseInt(q, 10) || 1) }); n++; } });
+    $('#qo-paste').value = ''; renderQO(); toast(n ? `${n} líneas cargadas.` : 'Pega líneas con el formato REFERENCIA;CAJAS.'); return;
+  }
+  if ((el = c('#qo-send'))) {
+    const ok = S.qo.filter(l => BY_REF[l.ref.toUpperCase()]);
+    const sized = ok.filter(l => BY_REF[l.ref.toUpperCase()].sizes && !S.sel[BY_REF[l.ref.toUpperCase()].id]);
+    if (!ok.length) { toast('No hay líneas válidas para pasar a la cesta.'); return; }
+    if (sized.length) { toast(`Elige talla en el catálogo para: ${sized.map(l => l.ref).join(', ')}. El resto pasa a la cesta.`); }
+    ok.filter(l => !sized.includes(l)).forEach(l => { const p = BY_REF[l.ref.toUpperCase()]; addToCart(p.id, l.qty, S.sel[p.id], true); });
+    S.qo = S.qo.filter(l => !BY_REF[l.ref.toUpperCase()] || sized.includes(l)); renderQO();
+    if (!sized.length) toast('Pedido rápido pasado a la cesta.');
+    return;
+  }
+  if ((el = c('[data-cl]'))) {
+    const line = S.cart.find(l => l.key === el.dataset.key); if (!line) return;
+    const a = el.dataset.cl;
+    if (a === 'del') { S.cart = S.cart.filter(l => l !== line); if (line.type === 'rent') { const i = RES.findIndex(r => r.key === line.key); if (i > -1) RES.splice(i, 1); renderMachines(); renderBooking(); } }
+    else { const p = P[line.pid]; const step = isB2B() ? p.box : 1; line.units += a === 'inc' ? step : -step; if (line.units <= 0) S.cart = S.cart.filter(l => l !== line); }
+    saveCart(); renderCart(); return;
+  }
+  if ((el = c('[data-checkout]'))) { S.checkout = true; renderCart(); return; }
+  if ((el = c('[data-back]'))) { S.checkout = false; renderCart(); return; }
+  if ((el = c('[data-confirm]'))) { confirmOrder(); return; }
+  if ((el = c('.acc-tab'))) { $$('.acc-tab').forEach(b => b.classList.toggle('is-on', b === el)); $$('[data-accpane]').forEach(p => { p.hidden = p.dataset.accpane !== el.dataset.acc; }); return; }
+  if ((el = c('[data-logout]'))) { S.b2cUser = null; $('#account-lbl').textContent = 'Mi cuenta'; closeModal(); toast('Sesión cerrada.'); return; }
+  if ((el = c('[data-logout-b2b]'))) { S.b2bLogged = false; closeModal(); setMode('b2c'); return; }
+  if ((el = c('[data-rmfile]'))) { S.files.splice(+el.dataset.rmfile, 1); renderThumbs(); return; }
+  if ((el = c('#scrim')) || (el = c('[data-close]'))) { if (!$('#modal').hidden && el.closest('#modal')) closeModal(); else closeCart(); return; }
+  if (!c('#mega') && !c('#btn-mega') && !$('#mega').hidden) closeMega();
+});
+
+document.addEventListener('submit', e => {
+  const f = e.target; e.preventDefault();
+  if (f.id === 'assist-form') { askAssistant($('#assist-q').value); return; }
+  if (f.id === 'booking') {
+    renderBooking(); if (!S.bk || $('#bk-add').disabled) return;
+    const b = S.bk;
+    const key = 'r' + Date.now();
+    S.cart.push({ key, type: 'rent', mid: S.machine, start: b.start, end: b.end, tp: b.tp, tr: b.tr, days: b.days, net: b.net });
+    RES.push({ mid: S.machine, start: b.start, end: b.end, key });
+    sendToSystem('/alquiler/bloqueos', { maquina: S.machine, desde: b.start, hasta: b.end, recogida: b.tp, devolucion: b.tr, ref: key });
+    saveCart(); renderCart(); bump(); renderMachines(); renderBooking();
+    toast(`Reserva añadida: ${MACH[S.machine].name}, ${fmtD(b.start)} ${b.tp} → ${fmtD(b.end)} ${b.tr}.`); return;
+  }
+  if (f.id === 'qo-form') {
+    const r = $('#qo-ref').value.trim().toUpperCase(); if (!r) { $('#qo-ref').focus(); return; }
+    S.qo.push({ ref: r, qty: Math.max(1, parseInt($('#qo-qty').value, 10) || 1) });
+    $('#qo-ref').value = ''; $('#qo-qty').value = 1; renderQO(); $('#qo-ref').focus(); return;
+  }
+  if (f.id === 'express-form') {
+    const desc = $('#mx-desc'), ph = $('#mx-phone'), msg = $('#mx-msg');
+    [desc, ph].forEach(x => x.classList.remove('err')); msg.textContent = '';
+    if (desc.value.trim().length < 5) { desc.classList.add('err'); msg.textContent = 'Describe la pieza o suministro que buscas.'; desc.focus(); return; }
+    if (ph.value.trim().length < 6) { ph.classList.add('err'); msg.textContent = 'Déjanos un teléfono o correo para contestarte.'; ph.focus(); return; }
+    if (!$('#mx-legal').checked) { msg.textContent = 'Acepta la política de privacidad para enviar la consulta.'; return; }
+    const n = 'MX-' + madridNow().date.slice(2).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 900) + 100);
+    const how = $('input[name="mx-how"]:checked').value, when = $('input[name="mx-when"]:checked').value;
+    sendToSystem('/consultas', { numero: n, busca: desc.value.trim(), referencia: $('#mx-ref').value.trim(), urgencia: when, contacto: how, dato: ph.value.trim(), nombre: $('#mx-name').value.trim() });
+    $('#express-fields').hidden = true;
+    const d = $('#express-done'); d.hidden = false;
+    d.innerHTML = `<div class="done">${icon('check')}<h3>Consulta ${n} preparada</h3><dl><dt>Buscas</dt><dd>${esc(desc.value.trim())}</dd>${$('#mx-ref').value.trim() ? `<dt>Referencia</dt><dd>${esc($('#mx-ref').value.trim())}</dd>` : ''}<dt>Adjuntos</dt><dd>${S.files.length ? S.files.map(f => esc(f.name)).join(', ') : 'Ninguno'}</dd><dt>Urgencia</dt><dd>${when}</dd><dt>Te contestamos por</dt><dd>${how} · ${esc(ph.value.trim())}</dd></dl><p class="note">Prototipo: en la web definitiva esta consulta llega al momento al equipo del mostrador de Rubí. Si es urgente, llama al 93 164 86 03.</p><button class="btn btn-ghost btn-sm" type="button" id="mx-new">Hacer otra consulta</button></div>`;
+    S.files = []; renderThumbs(); f.reset(); return;
+  }
+  if (f.id === 'contact-form') {
+    const name = $('#ct-name'), mail = $('#ct-mail'), m = $('#ct-msg'), err = $('#ct-err');
+    [name, mail, m].forEach(x => x.classList.remove('err')); err.textContent = '';
+    if (!name.value.trim()) { name.classList.add('err'); err.textContent = 'Escribe tu nombre.'; name.focus(); return; }
+    if (!/^\S+@\S+\.\S+$/.test(mail.value.trim())) { mail.classList.add('err'); err.textContent = 'Escribe un correo válido, por ejemplo nombre@empresa.es.'; mail.focus(); return; }
+    if (m.value.trim().length < 5) { m.classList.add('err'); err.textContent = 'Cuéntanos en qué podemos ayudarte.'; m.focus(); return; }
+    if (!$('#ct-legal').checked) { err.textContent = 'Acepta la política de privacidad para enviar el mensaje.'; return; }
+    $('#ct-fields').hidden = true; const d = $('#ct-done'); d.hidden = false;
+    d.innerHTML = `<div class="done">${icon('check')}<h3>Mensaje preparado</h3><p>Gracias, ${esc(name.value.trim())}. Asunto: <b>${esc($('#ct-subject').value)}</b>. En la web definitiva el mensaje llega al correo de la tienda y te contestamos a ${esc(mail.value.trim())}.</p><button class="btn btn-ghost btn-sm" type="button" id="ct-new">Escribir otro mensaje</button></div>`;
+    f.reset(); return;
+  }
+  if (f.id === 'acc-b2c') {
+    const mail = $('#acc-mail');
+    if (!/^\S+@\S+\.\S+$/.test(mail.value.trim()) || !$('#acc-pass').value) { $('#acc-err').textContent = 'Escribe tu correo y contraseña.'; return; }
+    S.b2cUser = mail.value.trim(); $('#account-lbl').textContent = 'Hola'; closeModal(); toast('Sesión iniciada (demostración).'); return;
+  }
+  if (f.id === 'acc-b2b') { S.b2bLogged = true; closeModal(); setMode('b2b'); return; }
+  if (f.id === 'co-form') { confirmOrder(); }
+});
+document.addEventListener('click', e => {
+  if (e.target.id === 'mx-new') { $('#express-done').hidden = true; $('#express-fields').hidden = false; $('#mx-desc').focus(); }
+  if (e.target.id === 'ct-new') { $('#ct-done').hidden = true; $('#ct-fields').hidden = false; $('#ct-name').focus(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'pay') { S.pay = t.value; $('#kpi-pay').textContent = t.value; renderCart(); toast('Forma de pago para este pedido: ' + t.value); }
+  if (t.id === 'bk-start') { fillSlots($('#bk-tp'), t.value, $('#bk-tp').value); if ($('#bk-end').value < t.value) { $('#bk-end').value = t.value; } $('#bk-end').min = t.value; fillSlots($('#bk-tr'), $('#bk-end').value, $('#bk-tr').value); renderBooking(); }
+  if (t.id === 'bk-end') { fillSlots($('#bk-tr'), t.value, $('#bk-tr').value); renderBooking(); }
+  if (t.id === 'bk-start' || t.id === 'bk-end') { S.calStep = 'start'; S.calFrom = mondayOf(t.value || madridNow().date) < mondayOf(madridNow().date) ? null : mondayOf(t.value); renderCal(); }
+  if (t.id === 'bk-tp' || t.id === 'bk-tr') renderBooking();
+  if (t.id === 'cat-sort') { S.sort = t.value; renderCatalog(); }
+  if (t.id === 'cat-stock') { S.stockOnly = t.checked; S.limit = 12; renderCatalog(); }
+  if (t.id === 'mx-file') { addFiles(t.files); t.value = ''; }
+});
+$('#cat-q').addEventListener('input', e => { S.q = e.target.value; S.limit = 12; renderCatalog(); });
+const drop = $('#mx-drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('is-over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('is-over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#modal').hidden) closeModal();
+  else if ($('#cart').classList.contains('is-open')) closeCart();
+  else if (!$('#mega').hidden) closeMega();
+  else closeNav();
+});
+const totop = $('#totop');
+addEventListener('scroll', () => totop.classList.toggle('is-on', scrollY > 700), { passive: true });
+totop.addEventListener('click', () => scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe($('#site-header'));
+addEventListener('resize', measure);
+
+/* ---------------- Datos de ejemplo de ocupación y sincronización ---------------- */
+function seedRental() {
+  const t0 = addWeekdays(madridNow().date, 1), w = n => n ? addWeekdays(t0, n) : t0;
+  [['m1', 1, 4], ['m1', 3, 5], ['m3', 0, 2], ['m4', 6, 9], ['m5', 1, 3], ['m6', 2, 2]].forEach(([mid, a, b]) => RES.push({ mid, start: w(a), end: w(b), demo: true }));
+  S.cart.filter(l => l.type === 'rent').forEach(l => RES.push({ mid: l.mid, start: l.start, end: l.end, key: l.key }));
+}
+function wireCofan() { $$('[data-cofan]').forEach(a => { if (CONFIG.cofanUrl) a.href = CONFIG.cofanUrl; }); }
+function setSync(ok, when) {
+  $$('[data-sync]').forEach(el => { el.classList.toggle('on', ok); el.textContent = ok ? `Stock sincronizado con SQL Pyme · ${when}` : 'Stock de ejemplo · conexión con SQL Pyme pendiente'; });
+  $$('[data-sync-rent]').forEach(el => { el.classList.toggle('on', ok); el.textContent = ok ? 'Disponibilidad en tiempo real' : 'Disponibilidad de ejemplo'; });
+}
+/* Lee artículos, stock y ocupación del alquiler del servicio intermedio (ver INTEGRACION.md). */
+async function syncFromSystem() {
+  setSync(false);
+  if (!CONFIG.api) return;
+  try {
+    const get = path => fetch(CONFIG.api + path).then(r => { if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); });
+    const [arts, maqs, ocup] = await Promise.all([get('/articulos'), get('/alquiler/maquinas'), get('/alquiler/ocupacion')]);
+    PRODUCTS = arts.map(a => ({ id: a.id, ref: a.ref, name: a.nombre, brand: a.marca, cat: a.familia, net: a.precio_neto, unit: a.unidad || 'ud', box: a.caja || 1, stock: a.stock, img: a.imagen || undefined, sizes: a.tallas || undefined }));
+    indexProducts();
+    maqs.forEach(x => { const m = MACH[x.id]; if (m) Object.assign(m, { units: x.unidades, day: x.precio_dia, dep: x.fianza }); });
+    RES.splice(0, RES.length, ...ocup.map(o => ({ mid: o.maquina, start: o.desde, end: o.hasta })));
+    S.cart.filter(l => l.type === 'rent').forEach(l => RES.push({ mid: l.mid, start: l.start, end: l.end, key: l.key }));
+    renderCatalog(); renderWorkwear(); renderMachines(); renderFicha(); renderBooking(); renderCart();
+    setSync(true, new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }));
+  } catch (err) { console.warn('Sin conexión con el sistema, se mantienen los datos de ejemplo:', err); }
+}
+
+/* ---------------- Arranque ---------------- */
+hydrateIcons();
+$('#assist-chips').insertAdjacentHTML('beforeend', CHIPS.map(q => `<button type="button" class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join(''));
+renderCats();
+renderOpen(); setInterval(renderOpen, 60000);
+S.last = { q: CHIPS[0], rec: matchRecipe(CHIPS[0]), example: true };
+renderAssist();
+renderCatalog(); renderWorkwear();
+seedRental();
+initBooking(); renderMachines(); renderFicha(); renderBooking();
+wireCofan(); syncFromSystem();
+renderQO(); renderDocs(); renderCart();
+if (!store.get('okalma-cookies', null)) $('#cookies').hidden = false;
+measure();
+})();
+</script>

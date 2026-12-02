@@ -1,0 +1,538 @@
+{
+ "chips": [
+  "Colgar un soporte pesado en pared de pladur",
+  "Equipamiento de ropa laboral impermeable y botas",
+  "Tornillería inoxidable para terraza de madera"
+ ],
+ "recetas": [
+  {
+   "id": "pladur",
+   "s": [
+    "pladur",
+    "carton yeso",
+    "placa de yeso",
+    "yeso laminado"
+   ],
+   "w": [
+    "colgar",
+    "soporte",
+    "pesado",
+    "tele",
+    "tv",
+    "estanteria",
+    "balda",
+    "mueble",
+    "cuadro",
+    "tabique"
+   ],
+   "title": "Soporte pesado en pared de pladur",
+   "intro": "En pladur el problema nunca es el tornillo, es la placa: si el taco no reparte la carga por detrás, la placa se rompe. Para un soporte pesado (tele, estantería con libros, mueble de baño) olvídate del taco de nylon de toda la vida.",
+   "steps": [
+    "Pasa el detector por la zona. Si encuentras un montante metálico, atornilla ahí al menos uno de los puntos.",
+    "Marca con el nivel y taladra con broca de 8 mm sin percutor: el pladur se desmorona si lo golpeas.",
+    "Mete el taco basculante, tira suave hacia ti para que la palanca se abra detrás de la placa y aprieta sin pasarte.",
+    "Reparte la carga: divide el peso total entre el número de tacos y que te salga como mucho la mitad de lo que marca el fabricante."
+   ],
+   "tip": "Si es para una tele grande o un radiador, ven con la medida de la placa (13 o 15 mm) y te enseñamos el taco en mano.",
+   "items": [
+    [
+     "FIJ-1052",
+     8
+    ],
+    [
+     "ACT-3108",
+     1
+    ],
+    [
+     "EPO-7740",
+     1
+    ],
+    [
+     "HMA-0560",
+     1
+    ],
+    [
+     "EPO-7718",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "ropa",
+   "s": [
+    "ropa",
+    "vestuario",
+    "botas",
+    "bota",
+    "calzado",
+    "impermeable",
+    "uniforme",
+    "parka",
+    "chaqueta"
+   ],
+   "w": [
+    "laboral",
+    "trabajo",
+    "lluvia",
+    "alta visibilidad",
+    "epi",
+    "guantes",
+    "cuadrilla",
+    "talla"
+   ],
+   "title": "Vestuario laboral impermeable y botas",
+   "intro": "Para trabajar con agua o a la intemperie mira dos normas: EN 343 en la ropa impermeable y S3 en el calzado, que además de puntera y plantilla antiperforación es hidrófugo. Si trabajas en vía pública o cerca de maquinaria, que sea de alta visibilidad.",
+   "steps": [
+    "Elige la parka por talla de pecho; si llevas forro polar debajo, coge una talla más.",
+    "En botas S3, pruébalas con el calcetín de obra y deja un dedo de holgura en la puntera.",
+    "Completa con guantes de nitrilo: agarran en mojado y aguantan la abrasión.",
+    "Para una cuadrilla, pídelo desde el Portal Empresas y te lo servimos por tallas en una caja."
+   ],
+   "tip": "La alta visibilidad pierde clase con los lavados. La etiqueta indica el número máximo de ciclos; respétalo.",
+   "items": [
+    [
+     "SEG-9001",
+     1
+    ],
+    [
+     "SEG-9024",
+     1
+    ],
+    [
+     "SEG-9030",
+     1
+    ],
+    [
+     "SEG-9105",
+     2
+    ],
+    [
+     "SEG-9020",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "terraza",
+   "s": [
+    "tarima",
+    "terraza",
+    "deck",
+    "inox",
+    "inoxidable"
+   ],
+   "w": [
+    "madera",
+    "exterior",
+    "piscina",
+    "tornilleria",
+    "tornillo",
+    "tornillos",
+    "pergola"
+   ],
+   "title": "Tornillería inoxidable para terraza de madera",
+   "intro": "En exterior el tornillo zincado acaba manchando la madera de negro. Para tarima, siempre inoxidable: A2 para una terraza normal y A4 si está cerca del mar o de la piscina, porque la sal y el cloro se comen el A2.",
+   "steps": [
+    "Calcula unos 35 tornillos por m² con rastreles cada 40 cm (dos por tabla en cada rastrel).",
+    "Pretaladra y avellana con la broca de tope. En maderas duras como el ipe o el cumarú es obligatorio o partirás la tabla.",
+    "Atornilla con el atornillador de impacto y punta Torx: no se sale de la cabeza ni la redondea.",
+    "Deja 5–6 mm de junta entre tablas para que la madera trabaje y el agua salga.",
+    "Acaba con aceite protector, empezando por cantos y testas."
+   ],
+   "tip": "Para 10 m² de tarima te salen unas dos cajas de 200 tornillos. Mejor que sobre media caja a quedarte a medias un sábado.",
+   "items": [
+    [
+     "TOR-2241",
+     200
+    ],
+    [
+     "ACT-3215",
+     1
+    ],
+    [
+     "EPO-7722",
+     1
+    ],
+    [
+     "HMA-0118",
+     1
+    ],
+    [
+     "PQA-4402",
+     1
+    ]
+   ],
+   "alt": [
+    [
+     "TOR-2246",
+     200
+    ]
+   ]
+  },
+  {
+   "id": "hormigon",
+   "s": [
+    "hormigon",
+    "quimico",
+    "barandilla",
+    "toldo",
+    "ladrillo macizo"
+   ],
+   "w": [
+    "anclaje",
+    "anclar",
+    "fachada",
+    "varilla",
+    "fijar",
+    "muro",
+    "ladrillo",
+    "pergola"
+   ],
+   "title": "Anclaje en hormigón o ladrillo macizo",
+   "intro": "Barandillas, toldos, pérgolas: todo lo que va a trabajar con viento o carga va mejor con anclaje químico, sobre todo si estás cerca del borde del forjado o el soporte es dudoso.",
+   "steps": [
+    "Taladra con broca SDS-plus de 12 mm para varilla M10, a la profundidad que marque el cartucho.",
+    "Limpia el agujero: sopla, cepilla y vuelve a soplar. Sin limpieza la resina pierde buena parte de la adherencia.",
+    "Inyecta desde el fondo y mete la varilla girando.",
+    "Respeta el tiempo de fraguado del cartucho antes de cargar; con frío tarda bastante más."
+   ],
+   "tip": "En ladrillo hueco hace falta tamiz. Dinos qué pared tienes y te damos el que toca.",
+   "items": [
+    [
+     "FIJ-1110",
+     1
+    ],
+    [
+     "TOR-2140",
+     2
+    ],
+    [
+     "ACT-3120",
+     1
+    ],
+    [
+     "EPO-7718",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "pintar",
+   "s": [
+    "pintar",
+    "pintura"
+   ],
+   "w": [
+    "habitacion",
+    "techo",
+    "piso",
+    "rodillo",
+    "pared",
+    "masilla",
+    "blanco"
+   ],
+   "title": "Pintar una habitación o un piso",
+   "intro": "Lo que más tiempo lleva no es pintar, es preparar. Repasa grietas, protege bien y usa un buen rodillo: el resultado cambia más por eso que por la pintura.",
+   "steps": [
+    "Calcula: un litro de plástica cubre unos 10 m² por mano. Para una habitación de 12 m² de suelo, paredes y techo a dos manos, un cubo de 15 L va sobrado.",
+    "Rellena grietas con masilla, deja secar y lija suave.",
+    "Encinta rodapiés, marcos y mecanismos con cinta de carrocero.",
+    "Primero el techo y luego las paredes. Perfila esquinas con brocha y rellena con rodillo."
+   ],
+   "tip": "Retira la cinta con la pintura aún fresca; si la dejas secar, te llevas el borde.",
+   "items": [
+    [
+     "PQA-4210",
+     1
+    ],
+    [
+     "PQA-4230",
+     1
+    ],
+    [
+     "PQA-4251",
+     2
+    ],
+    [
+     "PQA-4262",
+     1
+    ],
+    [
+     "PQA-4300",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "cerradura",
+   "s": [
+    "bombin",
+    "cerradura",
+    "cerrojo"
+   ],
+   "w": [
+    "puerta",
+    "llave",
+    "candado",
+    "seguridad",
+    "antibumping"
+   ],
+   "title": "Cambiar el bombín de la puerta",
+   "intro": "Cambiar un bombín son diez minutos si tienes la medida correcta. Lo que cuenta es la medida de cada lado desde el tornillo central, no la largura total.",
+   "steps": [
+    "Mide desde el tornillo de la cerradura hasta cada extremo del bombín (por ejemplo, 30 × 30).",
+    "Con la llave metida y girada un poco, quita el tornillo central del canto de la puerta.",
+    "Gira la llave hasta alinear la leva y saca el bombín.",
+    "Pon el nuevo, aprieta sin forzar y prueba con la puerta abierta."
+   ],
+   "tip": "Si el bombín sobresale más de 3 mm del escudo es más fácil de romper. Tráenos el viejo y te lo medimos en el mostrador.",
+   "items": [
+    [
+     "CER-6012",
+     1
+    ],
+    [
+     "CER-6040",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "electrico",
+   "s": [
+    "enchufe",
+    "electric",
+    "interruptor",
+    "cable electrico"
+   ],
+   "w": [
+    "luz",
+    "regleta",
+    "toma",
+    "corriente",
+    "cable"
+   ],
+   "title": "Cambiar o añadir un enchufe",
+   "intro": "Es un trabajo sencillo, pero siempre sin tensión. Baja el magnetotérmico del circuito y compruébalo con el comprobador; no te fíes de que la luz se haya apagado.",
+   "steps": [
+    "Corta el circuito en el cuadro y verifica ausencia de tensión en los dos polos.",
+    "Para un enchufe de uso general, cable de 2,5 mm² con su toma de tierra.",
+    "Conecta fase y neutro en los bornes laterales y la tierra (amarillo-verde) en el central.",
+    "Monta, sube el circuito y prueba."
+   ],
+   "tip": "Si es para cocina, horno o termo cambia la sección del cable. Pregúntanos antes de comprar.",
+   "items": [
+    [
+     "ELE-7101",
+     2
+    ],
+    [
+     "ELE-7130",
+     1
+    ],
+    [
+     "ELE-7155",
+     1
+    ],
+    [
+     "ELE-7160",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "jardin",
+   "s": [
+    "jardin",
+    "poda",
+    "podar",
+    "riego",
+    "manguera"
+   ],
+   "w": [
+    "arbol",
+    "cesped",
+    "seto",
+    "planta",
+    "huerto"
+   ],
+   "title": "Poda y riego del jardín",
+   "intro": "Para poda de mantenimiento, una buena tijera bypass es lo que más vas a usar: corta limpio y la planta cicatriza mejor que con una de yunque.",
+   "steps": [
+    "Poda con la hoja hacia la parte que se queda en la planta.",
+    "Limpia la hoja entre plantas si alguna está enferma.",
+    "Para regar con la toma lejos, manguera antitorsión de 19 mm: no se dobla y mueve más caudal."
+   ],
+   "tip": "Engrasa el muelle y el eje de la tijera al acabar la temporada y te durará el doble.",
+   "items": [
+    [
+     "AGR-9510",
+     1
+    ],
+    [
+     "AGR-9530",
+     1
+    ],
+    [
+     "SEG-9105",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "taller",
+   "s": [
+    "engrase",
+    "grasa",
+    "engrasar",
+    "taller",
+    "coche",
+    "neumatic"
+   ],
+   "w": [
+    "rueda",
+    "camion",
+    "tractor",
+    "furgoneta",
+    "automocion",
+    "compresor"
+   ],
+   "title": "Engrase y mantenimiento en taller",
+   "intro": "Para maquinaria, vehículos y remolques: grasa de litio multiuso en cartucho y una bomba manual. Si en el taller tienes compresor, una llave de impacto neumática te ahorra mucho tiempo con las ruedas.",
+   "steps": [
+    "Limpia el engrasador antes de conectar la boquilla.",
+    "Bombea hasta que salga grasa nueva por la junta, no más.",
+    "Con la llave de impacto, el apriete final siempre con dinamométrica al par que indique el fabricante del vehículo."
+   ],
+   "tip": "No mezcles grasas de distinto jabón (litio, calcio, complejo de aluminio). Si no sabes cuál lleva, pregúntanos.",
+   "items": [
+    [
+     "AUT-9201",
+     2
+    ],
+    [
+     "AUT-9210",
+     1
+    ],
+    [
+     "NEU-1210",
+     1
+    ],
+    [
+     "NEU-1204",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "metal",
+   "s": [
+    "amoladora",
+    "radial",
+    "cortar metal",
+    "desbarbar",
+    "soldar"
+   ],
+   "w": [
+    "cortar",
+    "metal",
+    "hierro",
+    "inox",
+    "chapa",
+    "disco",
+    "tubo"
+   ],
+   "title": "Cortar y desbarbar metal",
+   "intro": "Para inox usa disco específico de inox, libre de hierro, o lo contaminarás y saldrá óxido. Disco fino de 1 mm para cortar rápido y disco de láminas para dejar el canto limpio.",
+   "steps": [
+    "Monta siempre la protección de la amoladora orientada hacia ti.",
+    "Corta sin forzar: deja que trabaje el disco.",
+    "Desbarba con el disco de láminas inclinado entre 15 y 25°."
+   ],
+   "tip": "Con amoladora, gafas y protección auditiva no son opcionales. Un disco que se rompe sale disparado.",
+   "items": [
+    [
+     "EPO-7730",
+     1
+    ],
+    [
+     "ACT-3330",
+     10
+    ],
+    [
+     "ACT-3342",
+     3
+    ],
+    [
+     "SEG-9110",
+     1
+    ],
+    [
+     "SEG-9114",
+     1
+    ]
+   ],
+   "alt": []
+  },
+  {
+   "id": "demol",
+   "s": [
+    "demoler",
+    "demolicion",
+    "picar",
+    "alicatado",
+    "azulejo",
+    "martillo demoledor"
+   ],
+   "w": [
+    "reforma",
+    "obra",
+    "tabique",
+    "suelo",
+    "escombro",
+    "cocina",
+    "bano"
+   ],
+   "title": "Picar alicatado o demoler un tabique",
+   "intro": "Para quitar azulejo o abrir un tabique no hace falta comprar martillo: alquílalo. El demoledor de 16 kg te despeja una cocina en una mañana y lo devuelves al acabar.",
+   "steps": [
+    "Reserva el martillo para el día que lo vas a usar, con hora de recogida.",
+    "Protege suelos y señaliza la zona con cinta de balizamiento.",
+    "Trabaja con gafas, orejeras y mascarilla FFP2: el polvo de cerámica y yeso es muy fino."
+   ],
+   "tip": "Devuelve el martillo limpio de polvo; los útiles se revisan a la devolución.",
+   "items": [
+    [
+     "SEG-9110",
+     1
+    ],
+    [
+     "SEG-9114",
+     1
+    ],
+    [
+     "SEG-9118",
+     5
+    ],
+    [
+     "SEG-9001",
+     1
+    ],
+    [
+     "SEN-8520",
+     1
+    ]
+   ],
+   "rent": "ALQ-DEM16",
+   "alt": []
+  }
+ ]
+}

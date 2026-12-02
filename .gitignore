@@ -1,0 +1,14 @@
+# WordPress de desarrollo (se monta con dev/montar.sh)
+/site/
+# Resultados de pruebas y paquetes
+/tests/node_modules/
+/tests/capturas/
+/paquetes/
+# Conector: nunca subir la configuración con claves ni los datos de la tienda
+/conector/config.ini
+/conector/datos/
+/conector/pedidos_web/
+/conector/*.log
+/conector/estructura_*.txt
+__pycache__/
+.DS_Store

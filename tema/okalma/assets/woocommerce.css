@@ -1,0 +1,119 @@
+/* Ajustes de WooCommerce sobre el diseño OKALMA: listados, ficha de producto, cesta, pago y zonas de empresa. */
+
+.shop-main{padding-block:64px 104px}
+.shop-head{margin-bottom:28px}
+.shop-title{font-size:clamp(2.1rem,4.4vw,3.1rem);font-weight:800;text-transform:uppercase;margin-top:8px}
+.woocommerce-breadcrumb{font-size:.86rem;color:var(--muted);margin-bottom:12px}
+.woocommerce-breadcrumb a{color:var(--muted)}
+.woocommerce-result-count{color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.woocommerce-ordering{margin:0 0 18px;float:right}
+.woocommerce-ordering select{min-height:40px;border:1px solid var(--line-2);border-radius:var(--r);padding:0 10px;background:var(--white)}
+
+/* Listado: la rejilla del diseño en lugar de las columnas flotantes de WooCommerce */
+.woocommerce ul.products,ul.products{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px 24px;list-style:none;padding:0;margin:0 0 8px;clear:both}
+.woocommerce ul.products::before,.woocommerce ul.products::after{display:none!important}
+.woocommerce ul.products li.product.pcard{width:auto!important;float:none!important;margin:0!important;padding:0}
+.pcard .pimg{text-decoration:none}
+.pcard .pimg img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;margin:0!important}
+.pcard .pname{font-size:1rem;margin:0 0 6px;padding:0}
+.pcard .pname a{color:inherit;text-decoration:none}
+.pcard .pname a:hover{color:var(--blue)}
+.pcard .price{color:var(--text)!important;font-size:inherit!important}
+.pcard .price b .woocommerce-Price-amount{font:inherit}
+.pcard .btn.added{background:var(--ok);color:var(--white)}
+.pcard .added_to_cart{display:block;text-align:center;font-size:.86rem;margin-top:8px;color:var(--blue)}
+.pcard .btn.loading{opacity:.6}
+.woocommerce-pagination{margin-top:36px;text-align:center}
+.woocommerce-pagination ul{display:inline-flex!important;gap:6px;border:0!important}
+.woocommerce-pagination ul li{border:0!important}
+.woocommerce-pagination a,.woocommerce-pagination span{display:grid!important;place-items:center;min-width:40px;height:40px;border:1px solid var(--line-2)!important;border-radius:var(--r);background:var(--white)}
+.woocommerce-pagination span.current{background:var(--ink)!important;color:var(--white)!important}
+.woocommerce-info,.woocommerce-message,.woocommerce-error{border-top-color:var(--orange)!important;background:var(--white)!important}
+
+/* Ficha de producto */
+.single-product .product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.single-product .product .woocommerce-product-gallery{width:100%!important;float:none!important;background:var(--paper);border-radius:4px;min-height:320px}
+.single-product .product .summary{width:100%!important;float:none!important}
+.single-product .product_title{font-family:var(--f-display);font-size:clamp(2rem,4vw,2.8rem);text-transform:uppercase;font-weight:800;margin-bottom:12px}
+.single-product .summary .price{font-family:var(--f-display);font-size:2.4rem!important;font-weight:800;color:var(--text)!important;margin:0}
+.pd-unit{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
+.single-product form.cart{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.single-product form.cart .qty{height:48px;width:80px;border:1px solid var(--line-2);border-radius:var(--r);text-align:center}
+.single-product form.cart .single_add_to_cart_button{background:var(--orange)!important;color:var(--ink)!important;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;border-radius:var(--r);padding:0 28px;min-height:48px}
+.single-product .stock.in-stock{color:var(--ok)}
+.single-product .stock.out-of-stock{color:var(--muted)}
+.pd-out{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px dashed var(--line-2);border-radius:4px}
+.product_meta{font-size:.88rem;color:var(--muted);display:grid;gap:4px;border-top:1px solid var(--line);padding-top:14px}
+.woocommerce-tabs{grid-column:1/-1}
+.woocommerce-tabs ul.tabs{padding:0!important}
+.related.products{grid-column:1/-1;margin-top:24px}
+.related.products > h2{font-family:var(--f-display);text-transform:uppercase;font-size:1.8rem;margin-bottom:20px}
+@media (max-width:860px){.single-product .product{grid-template-columns:1fr;gap:24px}}
+
+/* Cesta, pago y mi cuenta */
+.page-main{padding-block:56px 96px}
+.page-main h1.page-title{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;text-transform:uppercase;margin-bottom:28px}
+.wc-block-components-button:not(.is-link),.wp-element-button,.woocommerce a.button,.woocommerce button.button{background:var(--orange)!important;color:var(--ink)!important;border-radius:var(--r)!important;font-family:var(--f-display)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.06em}
+.wc-block-components-totals-footer-item .wc-block-components-totals-item__value{font-family:var(--f-display);font-size:1.6rem}
+.entry-content{max-width:860px}
+.entry-content p,.entry-content li{line-height:1.6}
+.woocommerce-MyAccount-navigation ul{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:6px}
+.woocommerce-MyAccount-navigation a{display:block;padding:8px 14px;border:1px solid var(--line-2);border-radius:var(--r);text-decoration:none;background:var(--white)}
+.woocommerce-MyAccount-navigation .is-active a{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.woocommerce-orders-table{width:100%;border-collapse:collapse;background:var(--white)}
+.woocommerce-orders-table th,.woocommerce-orders-table td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+.woocommerce-orders-table .button{display:inline-block;margin:2px 6px 2px 0;padding:6px 12px;text-decoration:none}
+.woocommerce-orders-table .button.view{background:var(--white)!important;border:1px solid var(--line-2)!important}
+.thanks-box{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:4px;padding:24px 26px;margin:0 0 28px;display:grid;gap:10px;justify-items:start}
+.thanks-box h2{font-size:clamp(1.6rem,3vw,2.2rem);text-transform:uppercase}
+
+/* Enlaces de cabecera y pie sin subrayado (WooCommerce los subraya por defecto) */
+.topbar a,.site-header a,.foot a,.mode-tab,.hdr-btn,.mega-link,.cat,.btn,.biz-card{text-decoration:none}
+.tb-track{color:var(--white);font-weight:600}
+.tb-track:hover{color:var(--orange)}
+.hdr-track{border-color:var(--orange)}
+.hdr-track .ico{color:var(--orange)}
+
+/* Franja de seguimiento bajo la portada */
+.track-band{background:var(--ink-2);color:var(--on-dark);border-bottom:1px solid var(--ink-line)}
+.track-in{display:flex;gap:14px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px}
+.track-txt{display:flex;gap:12px;align-items:center}
+.track-txt .ico{width:34px;height:34px;color:var(--orange)}
+.track-txt b{display:block;font-family:var(--f-display);font-size:1.4rem;text-transform:uppercase;letter-spacing:.02em}
+.track-txt span{color:var(--on-dark-muted);font-size:.92rem}
+.track-form{display:flex;gap:8px;flex-wrap:wrap}
+.track-form input{min-height:44px;border:1px solid var(--ink-line);background:var(--ink);color:var(--white);border-radius:var(--r);padding:0 12px;width:200px;font-size:1rem}
+.track-form input::placeholder{color:var(--on-dark-muted)}
+.track-form input:focus{outline:2px solid var(--orange);outline-offset:-1px}
+@media (max-width:620px){.track-form{width:100%}.track-form input{flex:1 1 140px;width:auto}.track-form .btn{flex:1 1 100%}}
+
+/* Zona de empresas */
+.biz{background:var(--white)}
+.biz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.biz-card{display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);border-radius:4px;padding:24px 22px;color:var(--text);background:var(--white);transition:border-color .15s}
+.biz-card:hover{border-color:var(--ink)}
+.biz-card .ico{width:34px;height:34px;color:var(--blue);stroke-width:1.5}
+.biz-card b{font-family:var(--f-display);font-size:1.45rem;text-transform:uppercase;line-height:1.05}
+.biz-card span{color:var(--muted);font-size:.95rem}
+.biz-card em{font-style:normal;margin-top:auto;padding-top:8px;font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+@media (max-width:1100px){.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.biz-grid{grid-template-columns:1fr}}
+.biz-lista{margin-top:40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start;background:var(--paper);border-radius:4px;padding:32px}
+.biz-lista h3{font-size:1.8rem;text-transform:uppercase;font-weight:800}
+.biz-lista p{color:var(--muted);margin-top:10px}
+.biz-lista .express-form{padding:24px}
+@media (max-width:900px){.biz-lista{grid-template-columns:1fr;padding:22px}}
+
+/* Envíos: aviso de envío gratis en cesta y pago, y línea en la ficha de producto */
+.free-ship{position:relative;display:grid;gap:2px;background:var(--white);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:4px;padding:14px 18px 18px;margin:0 0 22px;overflow:hidden}
+.free-ship[hidden]{display:none}
+.free-ship b{font-family:var(--f-display);font-size:1.25rem;text-transform:uppercase;letter-spacing:.02em}
+.free-ship span{color:var(--muted);font-size:.92rem}
+.free-ship i{position:absolute;left:0;bottom:0;height:4px;width:var(--p);background:var(--orange);transition:width .3s}
+.free-ship.is-ok{border-left-color:var(--ok)}
+.free-ship.is-ok i{background:var(--ok)}
+.pd-envio{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.sync.demo{color:#7A4A06;font-weight:600}
+.shop-empty{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:4px;padding:26px 28px;margin:0 0 28px}
+.shop-empty h2{font-size:clamp(1.5rem,3vw,2rem);text-transform:uppercase;margin-bottom:8px}
+.shop-empty p{color:var(--muted);max-width:70ch}

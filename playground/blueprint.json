@@ -1,0 +1,72 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "OKALMA · web de prueba",
+    "description": "Tienda OKALMA con datos de ejemplo: pedido por teléfono, almacén, seguimiento, alquiler y envíos.",
+    "author": "OKALMA",
+    "categories": [
+      "WooCommerce"
+    ]
+  },
+  "landingPage": "/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "login": true,
+  "steps": [
+    {
+      "step": "setSiteLanguage",
+      "language": "es_ES"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "wordpress.org/plugins",
+        "slug": "woocommerce"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/PROPIETARIO/REPOSITORIO",
+        "ref": "main",
+        "path": "plugin/okalma-core"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "okalma-core"
+      }
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/PROPIETARIO/REPOSITORIO",
+        "ref": "main",
+        "path": "tema/okalma"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "okalma"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\n// WordPress Playground: deja la tienda lista con los datos de ejemplo y un cliente de empresa de prueba.\nrequire '/wordpress/wp-load.php';\nWC_Install::install();\nOkalma_Instalar::woocommerce();\nOkalma_Demo::cargar();\nif ( ! username_exists( 'reformas' ) ) {\n\t$id = wc_create_new_customer( 'obras@ejemplo.test', 'reformas', 'cliente-prueba' );\n\tif ( ! is_wp_error( $id ) ) {\n\t\t$c = new WC_Customer( $id );\n\t\t$c->set_billing_first_name( 'Jordi' ); $c->set_billing_last_name( 'Puig' ); $c->set_billing_company( 'Reformas Vallès SL' );\n\t\t$c->set_billing_phone( '612345678' ); $c->set_billing_email( 'obras@ejemplo.test' ); $c->set_billing_address_1( 'C/ Industria, 14' );\n\t\t$c->set_billing_postcode( '08191' ); $c->set_billing_city( 'Rubí' ); $c->set_billing_state( 'B' ); $c->set_billing_country( 'ES' );\n\t\t$c->save();\n\t}\n}\nupdate_option( 'blogname', 'OKALMA Ferretería' );\nupdate_option( 'blogdescription', 'Venta y alquiler de maquinaria · Rubí' );\nflush_rewrite_rules( false );\n"
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/"
+      }
+    }
+  ]
+}

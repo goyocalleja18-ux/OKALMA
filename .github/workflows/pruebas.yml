@@ -1,0 +1,114 @@
+name: Pruebas de la web
+
+# Cada cambio monta un WordPress limpio con WooCommerce, el plugin y el tema, y prueba la web:
+# primero vacía (sin SQL Pyme), luego con los datos del conector de ejemplo.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # para publicar los paquetes al crear una versión (etiqueta v*)
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: okalma
+          MARIADB_USER: okalma
+          MARIADB_PASSWORD: okalma-dev
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      OKALMA_URL: http://localhost:8080
+      DB_HOST: 127.0.0.1
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mysqli, zip, gd, intl, mbstring
+          tools: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Revisar sintaxis (PHP, JavaScript, Python)
+        run: |
+          find plugin tema dev tests -name '*.php' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors' || true
+          ! find plugin tema dev tests -name '*.php' -print0 | xargs -0 -n1 php -l 2>&1 | grep -q 'Parse error'
+          for f in plugin/okalma-core/assets/*.js tema/okalma/assets/*.js tests/*.js; do node --check "$f"; done
+          python -m py_compile conector/okalma_conector.py
+
+      - name: Montar WordPress + WooCommerce + OKALMA
+        run: ./dev/montar.sh
+
+      - name: Arrancar la web
+        run: |
+          php -S localhost:8080 -t site dev/router.php > /tmp/php.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:8080/ && break; sleep 1; done
+
+      - name: Instalar navegador de pruebas
+        working-directory: tests
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+
+      - name: "Prueba 1: web vacía, sin SQL Pyme"
+        run: node tests/vacia.js
+
+      - name: "Prueba 2: conector con los CSV de ejemplo"
+        run: ./tests/conector-ejemplo.sh
+
+      - name: "Prueba 3: pedido por teléfono → almacén → seguimiento del cliente"
+        run: php dev/seed-cliente.php && node tests/e2e.js
+
+      - name: "Prueba 4: envíos y portes"
+        run: node tests/envios.js
+
+      - name: "Prueba 5: recordatorios de alquiler"
+        run: php tests/avisos.php
+
+      - name: Errores de PHP durante las pruebas
+        if: always()
+        run: |
+          if [ -f site/wp-content/debug.log ]; then grep -E 'Fatal|Warning' site/wp-content/debug.log | grep -v '_load_textdomain_just_in_time' | head -50 || true; fi
+          ! grep -q 'PHP Fatal' site/wp-content/debug.log 2>/dev/null
+
+      - name: Capturas de pantalla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: tests/capturas/
+
+      - name: Paquetes para el técnico
+        run: |
+          mkdir -p paquetes
+          (cd plugin && zip -qr ../paquetes/okalma-core.zip okalma-core)
+          (cd tema && zip -qr ../paquetes/okalma-tema.zip okalma)
+          mkdir -p /tmp/c/okalma-conector && cp -r conector/okalma_conector.py conector/config.ejemplo.ini conector/LEEME.md conector/sql conector/ejemplo /tmp/c/okalma-conector/
+          (cd /tmp/c && zip -qr "$GITHUB_WORKSPACE/paquetes/okalma-conector.zip" okalma-conector)
+          cp docs/GUIA-TECNICO.md docs/PREGUNTAS-SQLPYME.md paquetes/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paquetes-okalma
+          path: paquetes/
+
+      - name: Publicar versión (solo con etiqueta v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" paquetes/* --title "OKALMA $GITHUB_REF_NAME" --notes "Paquetes para instalar: plugin, tema y conector. Ver GUIA-TECNICO.md."

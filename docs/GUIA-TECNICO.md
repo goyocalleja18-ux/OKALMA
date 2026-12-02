@@ -1,0 +1,165 @@
+# OKALMA · Guía para el técnico
+
+Web nueva de OKALMA (okalma.es): tienda online con el stock real, zona de empresas, seguimiento de
+pedidos, pedidos por teléfono, tablero de almacén y alquiler de maquinaria conectado a SQL Pyme.
+
+| Paquete | Qué es | Dónde va |
+|---|---|---|
+| `okalma-core.zip` | Plugin con toda la lógica (pedidos, almacén, seguimiento, alquiler, conexión) | WordPress → Plugins → Añadir → Subir |
+| `okalma-tema.zip` | Diseño de la web | WordPress → Apariencia → Temas → Añadir → Subir |
+| `okalma-conector.zip` | Programa que lee SQL Pyme y lo manda a la web | Ordenador de la tienda, `C:\OKALMA\conector` |
+
+---
+
+## 1. Hosting y dominio
+
+- **Dominio okalma.es**: caduca el **16/12/2026**. Renovarlo antes con el agente registrador actual
+  (Acens / Accent Technologies). Titular: Defisoft SL; conviene pasar la titularidad a la empresa.
+- **Hosting**: cualquier WordPress gestionado en España/UE con PHP 8.2 o superior, MySQL/MariaDB,
+  SSL (Let's Encrypt), copias diarias y **cron real** (o un cron externo que llame a `wp-cron.php`
+  cada 5 minutos). Ej.: Raiola, Webempresa, SiteGround, Hostinger Business.
+- Correo saliente: configurar SMTP (plugin «WP Mail SMTP» con la cuenta del dominio) o los avisos
+  de pedido llegarán a spam.
+
+## 2. Instalación en el hosting
+
+1. Instalar WordPress en español y **WooCommerce** (última versión).
+2. Subir y activar `okalma-core.zip` y `okalma-tema.zip`.
+3. **OKALMA → Ajustes y conexión → «Preparar WooCommerce para OKALMA»** (un botón): España y euro,
+   IVA 21 % (precios guardados sin IVA y mostrados con IVA), páginas en español (`/tienda/`, `/cesta/`,
+   `/finalizar-compra/`, `/mi-cuenta/`), pago en tienda al recoger y transferencia, zonas de envío y
+   enlaces permanentes. Se puede pulsar más de una vez. Falta solo el TPV del banco (Redsys) cuando el
+   banco dé los datos.
+   - Opcional: **«Cargar datos de ejemplo»** (58 artículos y 6 máquinas) para probar antes de conectar
+     SQL Pyme. La tienda lo indica («Datos de ejemplo») y se borran solos con la primera sincronización
+     real del conector.
+4. Comprobar en Ajustes → Enlaces permanentes que está en «Nombre de la entrada» (lo deja el botón anterior).
+5. **OKALMA → Ajustes y conexión** (ya viene rellenado; solo revisar):
+   - Correo del mostrador: `okalmainfo@gmail.com` (consultas, reservas, avisos de pedido nuevo y
+     resumen diario de alquileres).
+   - WhatsApp del mostrador: `34695681627`.
+   - Enlace de reseñas de Google (abre directamente «Escribir reseña» de la ficha de OKALMA en Rubí;
+     va en el correo de «pedido entregado»).
+   - Envíos: 8 € de portes, gratis desde 100 € (IVA incluido).
+   - Festivos (un día por línea, AAAA-MM-DD): añadir los locales de Rubí de 2027.
+   - Pulsar **Generar clave** y apuntarla para el conector (solo se muestra una vez).
+6. Crear las páginas legales (aviso legal, privacidad, cookies, condiciones) con los textos de la gestoría.
+
+El plugin crea solo: las 17 familias, la página `/seguimiento/` («¿Dónde está mi pedido?»), los
+estados de pedido y la tarea diaria de avisos (08:30).
+
+## 3. Conector con SQL Pyme (ordenador de la tienda)
+
+Ver `LEEME.md` dentro del conector. Resumen:
+
+1. Python 3 en un PC que vea el servidor `WIN-2CIVAO0JFOM` (por ejemplo OFI3).
+2. `config.ini` con la URL de la web y la clave del paso 2.5.
+3. **Empezar con CSV** (listados exportados de SQL Pyme a Excel) y pasar a **lectura directa Firebird**
+   cuando Distrito K facilite un usuario de solo lectura y la ruta de la base de datos de cada empresa.
+4. `py okalma_conector.py --explorar` → genera la lista de tablas (sin datos); con ella se ajustan las
+   consultas de `sql/` (ahora son plantillas con nombres supuestos).
+5. Programador de tareas de Windows: cada 10 minutos.
+
+Las tres empresas de SQL Pyme: los alquileres salen de **OKALMA ALQUILER DE MAQUINARIA S.L.**
+(sección `[origen_alquiler]`); los artículos de la tienda, de la empresa donde esté el stock de la
+ferretería (`[origen_articulos]`). Mientras la ferretería siga en el sistema antiguo, exportar desde
+él a CSV con las mismas columnas.
+
+**El conector nunca escribe en SQL Pyme.** Los pedidos de la web se dejan en `pedidos_web\` (JSON + CSV)
+para meterlos en SQL Pyme; cuando Distrito K diga cómo importar pedidos, se automatiza ese paso.
+
+## 4. Cómo funciona el día a día
+
+### Estados de un pedido
+
+```
+Recibido → En preparación → Preparado / Listo para recoger → En reparto → Entregado
+                                                (no aplica si recoge en tienda)
+```
+
+- Cada cambio queda con fecha y hora; el cliente lo ve en la web.
+- Correos automáticos al cliente: **Recibido** (con número y botón «Ver por dónde va»),
+  **Preparado / Listo para recoger**, **En reparto**, **Entregado** (con enlace a reseña de Google).
+
+### Dónde lo ve el cliente
+
+- En cualquier página: «¿Dónde está mi pedido?» (barra superior, botón «Mi pedido» y pie).
+- Escribe **número de pedido + correo o teléfono** → ve la línea de tiempo y el contenido.
+- Clientes con cuenta (empresas): **Mi cuenta → Mis pedidos → «Ver por dónde va»**.
+- El enlace del correo abre su pedido directamente, sin escribir nada.
+
+### Envíos
+
+- **Solo a la península.** Pedidos de menos de 100 € (IVA incluido): **8 € de portes**. Desde 100 €: **gratis**.
+- **Recogida en tienda** siempre gratis, también para Baleares, Canarias, Ceuta y Melilla (allí no se envía).
+- Solo se vende a España.
+- En la cesta y en el pago aparece «Te faltan X € para el envío gratis» con una barra de progreso;
+  la ficha de cada artículo y la tienda también lo indican.
+- Los importes se cambian en OKALMA → Ajustes y conexión y se actualizan solos en WooCommerce.
+- Zonas creadas: «Península» (47 provincias: recogida, envío a domicilio, envío gratis) y
+  «Baleares, Canarias, Ceuta y Melilla (solo recogida)».
+
+### Pedido por teléfono — OKALMA → Pedido por teléfono
+
+1. **Cliente**: buscar por nombre, empresa, teléfono, correo o NIF. Salen sus últimos pedidos con
+   botón «Repetir». Si es nuevo, «Cliente nuevo» (puede crearle cuenta en el acto).
+2. **Artículos**: referencia, código de barras o nombre (tecla `/` para ir al buscador, flechas e
+   Intro para elegir). Lo que no está en la web: «Añadir artículo que no está en la web».
+3. **Entrega y pago**: recoge / se lo llevamos (dirección y día), forma de pago. Si se lo llevamos,
+   suma los portes igual que la web (8 € por debajo de 100 €); se pueden perdonar desmarcando
+   «Cobrar portes».
+4. **Notas de la llamada** (solo equipo) y nota para el cliente.
+5. **Crear pedido** (`Ctrl + Intro`). Sale el número, el enlace de seguimiento para copiar y un botón
+   para mandárselo por WhatsApp. El cliente recibe el correo de confirmación.
+
+### Almacén — OKALMA → Almacén
+
+Tablero con cinco columnas. El preparador abre la tarjeta, marca cada línea al cogerla y pulsa el
+botón naranja para pasar al siguiente estado. «Imprimir hoja» saca la hoja de preparación con firma.
+«Pantalla completa (tablet)» deja el tablero fijo en una tablet o televisor del almacén; se actualiza
+solo cada 30 segundos. Los pedidos de recogida no pasan por «En reparto».
+
+También se puede cambiar el estado desde WooCommerce → Pedidos (acciones en lote).
+
+### Alquiler
+
+- La web muestra la disponibilidad por días con lo que manda SQL Pyme. No deja reservar si no hay
+  unidad libre ni en sábados, domingos o festivos.
+- Una reserva web bloquea la unidad **48 horas** mientras el mostrador la confirma y la mete en SQL Pyme.
+- Cada día laborable a las 08:30: recordatorio al cliente que devuelve al día siguiente (el viernes
+  avisa de los del lunes), aviso de alquiler vencido y resumen para el mostrador. Para eso la consulta
+  `ocupacion.sql` tiene que traer el correo del cliente.
+
+### Mostrador Exprés y consultas — OKALMA → Mostrador Exprés
+
+Peticiones de pieza (con foto), contacto, reservas de alquiler y **listas de pedido de empresas**
+(foto de la lista). Llegan por correo al mostrador y quedan guardadas aquí. Una lista se pasa a pedido
+con el botón «Pasarla a pedido».
+
+## 5. Permisos del personal
+
+Crear un usuario para cada persona con el rol **Gestor de la tienda** (Shop manager): ve OKALMA,
+pedidos y productos, pero no puede tocar plugins ni ajustes de WordPress.
+
+## 6. Comprobaciones antes de abrir
+
+- [ ] Dominio renovado y SSL activo.
+- [ ] Correo de prueba recibido (hacer un pedido de 1 €).
+- [ ] Conector sincronizando: OKALMA → Ajustes y conexión muestra la última sincronización.
+- [ ] Pedido por teléfono de prueba → pasar por todo el tablero → ver el seguimiento desde el móvil.
+- [ ] Reserva de alquiler de prueba en un día con la máquina fuera (debe impedirlo).
+- [ ] Textos legales revisados por la gestoría; banner de cookies funcionando.
+- [ ] Redirecciones 301 desde las direcciones de la web antigua más visitadas.
+
+## 7. Datos de la API (por si se integra otra cosa)
+
+Espacio `/wp-json/okalma/v1/`, cabecera `X-Okalma-Key` (la clave se guarda cifrada).
+
+| Método | Ruta | Uso |
+|---|---|---|
+| GET | `/estado` | Comprobar conexión y última sincronización |
+| POST | `/articulos` | Alta/actualización por referencia (máx. 500 por envío) |
+| POST | `/alquiler` | Parque de máquinas y ocupación (sustituye la anterior) |
+| GET | `/alquiler/disponibilidad?ref=&desde=&dias=` | Pública, la usa la web |
+| GET | `/pedidos` | Pedidos pendientes de pasar a SQL Pyme |
+| POST | `/pedidos/{id}/exportado` | Marcar como pasado (`{"erp_ref": "..."}`) |
