@@ -86,7 +86,10 @@ jobs:
       - name: "Prueba 6: pedido de WhatsApp y preparación con pistola"
         run: node tests/whatsapp.js
 
-      - name: "Prueba 7: WhatsApp, correos de prueba y seguridad del acceso (la última: bloquea el acceso 15 min)"
+      - name: "Prueba 7: albaranes y facturas de SQL Pyme unidos a los pedidos"
+        run: php tests/albaranes.php
+
+      - name: "Prueba 8: WhatsApp, correos de prueba y seguridad del acceso (la última: bloquea el acceso 15 min)"
         run: node tests/contacto.js
 
       - name: Errores de PHP durante las pruebas

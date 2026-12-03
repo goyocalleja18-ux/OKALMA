@@ -361,7 +361,9 @@ def sync_documentos(web, origen, carpeta_pdf, prueba):
         d = docs.setdefault((tipo, fila["numero"]), {
             "tipo": tipo, "numero": fila["numero"], "cliente": fila["cliente"], "fecha": fecha_doc,
             "vencimiento": fecha(fila.get("vencimiento", "")) or None, "obra": fila.get("obra", ""),
-            "base": numero(fila.get("base"), 0), "total": numero(fila.get("total"), 0), "estado": fila.get("estado", ""), "lineas": [],
+            "base": numero(fila.get("base"), 0), "total": numero(fila.get("total"), 0), "estado": fila.get("estado", ""),
+            # «Su pedido» de SQL Pyme: si la oficina escribe ahí WEB-1234, el albarán queda unido al pedido de la web.
+            "pedido": fila.get("pedido", ""), "lineas": [],
         })
         # Una fila por línea del documento (si la consulta trae líneas): ref, articulo, cantidad, precio, importe.
         if fila.get("ref") or fila.get("articulo"):

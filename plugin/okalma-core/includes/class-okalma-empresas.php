@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 class Okalma_Empresas {
 
 	const META_CODIGO = 'okalma_codigo';
-	const DB_VERSION  = 4;
+	const DB_VERSION  = 5;
 
 	public static function init() {
 		add_action( 'plugins_loaded', [ __CLASS__, 'upgrade' ], 20 );
@@ -83,10 +83,12 @@ class Okalma_Empresas {
 			estado varchar(40) NULL,
 			lineas longtext NULL,
 			pdf varchar(190) NULL,
+			pedido varchar(20) NULL,
 			actualizado datetime NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY tipo_numero (tipo, numero),
-			KEY cliente_tipo (cliente, tipo, fecha)
+			KEY cliente_tipo (cliente, tipo, fecha),
+			KEY pedido (pedido)
 		) $c;" );
 		Okalma_Alquiler::create_table(); // añade la columna «codigo» a la ocupación
 	}
@@ -259,7 +261,9 @@ class Okalma_Empresas {
 	/**
 	 * { "documentos": [ { "cliente": "004217", "tipo": "factura"|"albaran", "numero": "FV-26/01944", "fecha": "2026-09-30",
 	 *   "vencimiento": "2026-11-29", "obra": "Obra Rubí centro", "base": 2932.40, "total": 3548.20, "estado": "Pendiente",
+	 *   "pedido": "WEB-1234",
 	 *   "lineas": [ { "ref": "TOR-2105", "nombre": "...", "cantidad": 200, "precio": 0.12, "importe": 24.0 } ] } ] }
+	 * «pedido» (opcional) une el documento con su pedido de la web; si no viene, se busca «WEB-1234» en la obra.
 	 */
 	public static function post_documentos( WP_REST_Request $r ) {
 		global $wpdb;
@@ -285,6 +289,7 @@ class Okalma_Empresas {
 				'base'        => (float) ( $d['base'] ?? 0 ),
 				'total'       => (float) ( $d['total'] ?? 0 ),
 				'estado'      => sanitize_text_field( (string) ( $d['estado'] ?? '' ) ) ?: null,
+				'pedido'      => Okalma_Albaranes::numero_pedido( $d['pedido'] ?? '', $d['obra'] ?? '' ),
 				'lineas'      => isset( $d['lineas'] ) ? wp_json_encode( array_slice( (array) $d['lineas'], 0, 300 ) ) : null,
 				'actualizado' => current_time( 'mysql' ),
 			];

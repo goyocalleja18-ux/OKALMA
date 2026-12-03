@@ -77,6 +77,7 @@ class Okalma_Panel {
 				<div>
 					<p><b>Vía:</b> <?php echo esc_html( $origen ); ?></p>
 					<p><b>Entrega:</b> <?php echo Okalma_Estados::es_recogida( $o ) ? 'Recoge en tienda' : 'Reparto con furgoneta'; ?><?php echo $fecha ? ' · ' . esc_html( wp_date( 'l j/m', strtotime( $fecha . ' 12:00' ) ) ) : ''; ?></p>
+					<?php Okalma_Albaranes::caja( $o ); ?>
 					<?php if ( $notas ) : ?><p class="ok-notas"><b>Notas de la llamada:</b><br><?php echo nl2br( esc_html( $notas ) ); ?></p><?php endif; ?>
 					<p class="ok-quick">
 						<a class="button" target="_blank" href="<?php echo esc_url( admin_url( 'admin.php?page=okalma-almacen&imprimir=' . $o->get_id() ) ); ?>">Imprimir hoja</a>
@@ -187,6 +188,7 @@ class Okalma_Panel {
 		$reservas = self::reservas_pendientes();
 		$consult  = self::consultas_nuevas();
 		$sync     = (int) get_option( 'okalma_last_sync_articulos' );
+		$sin_alb  = Okalma_Albaranes::conectado() ? Okalma_Albaranes::entregados_sin_albaran() : null;
 		$alm      = admin_url( 'admin.php?page=okalma-almacen' );
 		$tarjetas = [
 			[ 'processing', 'Nuevos', 'Por empezar a preparar', 'is-new' ],
@@ -272,6 +274,19 @@ class Okalma_Panel {
 
 					<h2 style="margin-top:22px">Conexión con SQL Pyme</h2>
 					<p class="ok-line"><?php echo $sync ? 'Última sincronización de stock: hace ' . esc_html( human_time_diff( $sync ) ) : 'Todavía no se ha conectado el programa de la tienda.'; ?></p>
+
+					<h2 style="margin-top:22px" id="sin-albaran">Entregados sin albarán<?php echo $sin_alb ? ' <span class="ok-count">' . count( $sin_alb ) . '</span>' : ''; ?></h2>
+					<?php if ( $sin_alb === null ) : ?>
+						<p class="ok-none">Cuando el conector envíe los albaranes de SQL Pyme, aquí saldrán los pedidos entregados que aún no tienen albarán.</p>
+					<?php elseif ( ! $sin_alb ) : ?>
+						<p class="ok-none">Todo bien: cada pedido entregado en los últimos <?php echo (int) Okalma_Albaranes::DIAS; ?> días tiene su albarán en SQL Pyme.</p>
+					<?php else : ?>
+						<p class="ok-alert bad">Material entregado sin albarán. Hazlo en SQL Pyme con la referencia indicada en «Su pedido».</p>
+						<?php foreach ( array_slice( $sin_alb, 0, 8 ) as $o ) : ?>
+							<p class="ok-line"><a href="<?php echo esc_url( $o->get_edit_order_url() ); ?>"><b><?php echo esc_html( Okalma_Albaranes::referencia( $o ) ); ?></b></a> · <?php echo esc_html( $o->get_billing_company() ?: $o->get_formatted_billing_full_name() ); ?><small><?php echo esc_html( $o->get_date_completed() ? 'entregado el ' . $o->get_date_completed()->date_i18n( 'd/m' ) : '' ); ?></small></p>
+						<?php endforeach; ?>
+						<?php if ( count( $sin_alb ) > 8 ) : ?><p class="ok-line">y <?php echo count( $sin_alb ) - 8; ?> más.</p><?php endif; ?>
+					<?php endif; ?>
 				</section>
 			</div>
 		</div>

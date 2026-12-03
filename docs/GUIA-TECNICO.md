@@ -208,6 +208,20 @@ Peticiones de pieza (con foto), contacto, reservas de alquiler y **listas de ped
 (foto de la lista). Llegan por correo al mostrador y quedan guardadas aquí. Una lista se pasa a pedido
 con el botón «Pasarla a pedido».
 
+### Albaranes y facturas: SQL Pyme los hace, la web los enseña
+
+- **La web no hace albaranes ni facturas.** Se hacen solo en SQL Pyme (numeración legal, IVA y VERI*FACTU).
+  La hoja que imprime el almacén es una *hoja de preparación*, no un albarán.
+- **Unión pedido ↔ albarán ↔ factura:** cada pedido tiene una referencia `WEB-<número>` (sale en la ficha del
+  pedido, en la tablet y en la hoja impresa). Al hacer el albarán en SQL Pyme, la oficina la escribe en
+  «Su pedido» (o en la referencia / obra). El conector la trae en la columna `pedido` de `documentos`
+  (ver `conector/sql/documentos.sql`; si no hay columna, la web busca `WEB-1234` en la obra).
+- **Resultado:** el número de albarán y de factura sale en la ficha del pedido y en «Mis pedidos» del cliente
+  (con enlace al documento si es cuenta de empresa).
+- **Control diario:** en el Resumen, «Entregados sin albarán» lista los pedidos entregados en los últimos
+  30 días que aún no tienen albarán en SQL Pyme. Sale vacío hasta la primera sincronización de documentos.
+- Prueba automática: `php tests/albaranes.php`.
+
 ## 5. Permisos del personal
 
 Crear un usuario para cada persona con el rol **Gestor de la tienda** (Shop manager): ve OKALMA,

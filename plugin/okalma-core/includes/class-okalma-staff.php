@@ -199,6 +199,8 @@ class Okalma_Staff {
 			'lineas'    => $lineas,
 			'seguimiento' => Okalma_Seguimiento::url( $o ),
 			'editar'    => $o->get_edit_order_url(),
+			'sqlpyme'   => Okalma_Albaranes::referencia( $o ),
+			'documentos'=> Okalma_Albaranes::texto( $o ),
 		];
 	}
 }
