@@ -38,6 +38,8 @@ class Okalma_Whatsapp {
 		add_action( 'okalma_articulos_sincronizados', [ __CLASS__, 'borrar_indice' ] );
 		add_action( 'woocommerce_update_product', [ __CLASS__, 'borrar_indice' ] );
 		add_action( 'woocommerce_new_product', [ __CLASS__, 'borrar_indice' ] );
+		add_action( 'admin_post_okalma_wa_olvidar', [ __CLASS__, 'olvidar' ] );
+		add_action( 'admin_post_okalma_wa_sin_csv', [ __CLASS__, 'csv_sin' ] );
 	}
 
 	public static function menu() {
@@ -51,6 +53,119 @@ class Okalma_Whatsapp {
 			'callback'            => [ __CLASS__, 'leer_rest' ],
 			'permission_callback' => [ 'Okalma_Staff', 'permission' ],
 		] );
+		register_rest_route( Okalma_Sync::NS, '/staff/whatsapp/aprender', [
+			'methods'             => 'POST',
+			'callback'            => [ __CLASS__, 'aprender_rest' ],
+			'permission_callback' => [ 'Okalma_Staff', 'permission' ],
+		] );
+	}
+
+	/* ------------------------------------------------------------------ nombres de obra */
+
+	const NOMBRES = 'okalma_wa_nombres';
+	const SIN     = 'okalma_wa_sin_identificar';
+
+	/**
+	 * Clave de un trozo para recordarlo: sus palabras útiles, sin cantidad, ordenadas.
+	 * «10 setas» y «setas x10» dan la misma clave: «seta».
+	 */
+	public static function clave( $texto ) {
+		[ , , $resto ] = self::cantidad( $texto );
+		$p = array_filter( self::palabras( $resto ), fn( $t ) => ! in_array( $t, self::VACIAS, true ) && ( strlen( $t ) >= 3 || ctype_digit( $t ) ) );
+		$p = array_values( array_unique( $p ) );
+		sort( $p );
+		return implode( ' ', $p );
+	}
+
+	/** Artículo que el equipo ya ha dicho que es para este nombre («setas» → protector de esperas), o null. */
+	public static function nombre_aprendido( $texto, $indice = null ) {
+		$k = self::clave( $texto );
+		if ( $k === '' ) {
+			return null;
+		}
+		$nombres = (array) get_option( self::NOMBRES, [] );
+		$hit     = $nombres[ $k ] ?? null;
+		if ( ! $hit ) {
+			// También dentro de una frase más larga («10 setas para la obra de Rubí»), pero solo si el nombre
+			// aprendido lleva alguna palabra que no sale en ningún artículo: una palabra de obra, no una normal.
+			$i     = $indice ?: self::indice();
+			$mias  = explode( ' ', $k );
+			$largo = 0;
+			foreach ( $nombres as $clave => $n ) {
+				$suyas = explode( ' ', $clave );
+				$jerga = array_filter( $suyas, fn( $t ) => ! ctype_digit( $t ) && ! isset( $i['df'][ $t ] ) );
+				if ( $jerga && ! array_diff( $suyas, $mias ) && count( $suyas ) > $largo ) {
+					$hit   = $n;
+					$largo = count( $suyas );
+				}
+			}
+		}
+		$p = $hit ? wc_get_product( (int) $hit['id'] ) : null;
+		return $p && $p->get_status() === 'publish' ? $p : null;
+	}
+
+	/**
+	 * Al guardar un pedido de WhatsApp: lo que el equipo eligió a mano se recuerda para la próxima vez,
+	 * y lo que se quedó sin identificar se apunta (lo que nos piden y no encontramos).
+	 * { "pares": [ { "texto": "10 setas", "id": 123 } ], "sin": [ "una cosa de esas azules" ], "cliente": "Reformas Vallès" }
+	 */
+	public static function aprender_rest( WP_REST_Request $r ) {
+		$d       = $r->get_json_params();
+		$nombres = (array) get_option( self::NOMBRES, [] );
+		$n       = 0;
+		foreach ( array_slice( (array) ( $d['pares'] ?? [] ), 0, 50 ) as $par ) {
+			$k = self::clave( $par['texto'] ?? '' );
+			$p = wc_get_product( absint( $par['id'] ?? 0 ) );
+			if ( $k === '' || ! $p || mb_strlen( $k ) > 80 ) {
+				continue;
+			}
+			$nombres[ $k ] = [ 'id' => $p->get_id(), 'texto' => sanitize_text_field( mb_substr( $par['texto'], 0, 80 ) ), 'fecha' => wp_date( 'Y-m-d' ), 'por' => wp_get_current_user()->display_name ];
+			$n++;
+		}
+		if ( $n ) {
+			update_option( self::NOMBRES, array_slice( $nombres, -3000, null, true ), false );
+		}
+		$sin = (array) get_option( self::SIN, [] );
+		foreach ( array_slice( (array) ( $d['sin'] ?? [] ), 0, 50 ) as $t ) {
+			$t = sanitize_text_field( mb_substr( (string) $t, 0, 120 ) );
+			if ( $t !== '' ) {
+				$sin[] = [ 'texto' => $t, 'cliente' => sanitize_text_field( mb_substr( (string) ( $d['cliente'] ?? '' ), 0, 80 ) ), 'fecha' => wp_date( 'Y-m-d H:i' ) ];
+			}
+		}
+		update_option( self::SIN, array_slice( $sin, -1000 ), false );
+		return [ 'aprendidos' => $n ];
+	}
+
+	/** Olvidar un nombre aprendido mal (desde Ajustes y conexión). */
+	public static function olvidar() {
+		check_admin_referer( 'okalma_wa_olvidar' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Sin permiso.' );
+		}
+		$nombres = (array) get_option( self::NOMBRES, [] );
+		unset( $nombres[ sanitize_text_field( wp_unslash( $_POST['clave'] ?? '' ) ) ] );
+		update_option( self::NOMBRES, $nombres, false );
+		wp_safe_redirect( admin_url( 'admin.php?page=okalma#nombres' ) );
+		exit;
+	}
+
+	/** Lo que se ha pedido por WhatsApp y no se ha sabido qué artículo era, en CSV. */
+	public static function csv_sin() {
+		check_admin_referer( 'okalma_wa_sin_csv' );
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			wp_die( 'Sin permiso.' );
+		}
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename=pedido-y-no-identificado-' . wp_date( 'Y-m-d' ) . '.csv' );
+		$f = fopen( 'php://output', 'w' );
+		fwrite( $f, "\xEF\xBB\xBF" );
+		fputcsv( $f, [ 'fecha', 'cliente', 'lo_que_pidio' ], ';' );
+		foreach ( (array) get_option( self::SIN, [] ) as $l ) {
+			fputcsv( $f, [ $l['fecha'], $l['cliente'], $l['texto'] ], ';' );
+		}
+		fclose( $f );
+		exit;
 	}
 
 	public static function borrar_indice() {
@@ -266,8 +381,13 @@ class Okalma_Whatsapp {
 		foreach ( self::trozos( $texto ) as $trozo ) {
 			[ $qty, $caja, $resto ] = self::cantidad( $trozo );
 			$cands = self::buscar( $resto, $indice );
+			$aprendido = self::nombre_aprendido( $trozo, $indice );
+			if ( $aprendido ) {
+				// Nombre de obra que ya nos enseñaron: manda sobre la búsqueda normal.
+				$cands = array_merge( [ [ $aprendido->get_id(), 1.0 ] ], array_values( array_filter( $cands, fn( $c ) => $c[0] !== $aprendido->get_id() ) ) );
+			}
 			$mejor = $cands[0] ?? null;
-			$segundo = $cands[1][1] ?? 0;
+			$segundo = $aprendido ? 0 : ( $cands[1][1] ?? 0 );
 			$estado = 'sin';
 			if ( $mejor && $mejor[1] >= 0.55 && ( $mejor[1] - $segundo >= 0.1 || $mejor[1] >= 0.95 ) ) {
 				$estado = 'ok';
@@ -287,6 +407,7 @@ class Okalma_Whatsapp {
 				'cantidad'    => $caja && $ncaja > 1 ? $cant * $ncaja : $cant,
 				'cajas'       => $caja && $ncaja > 1 ? [ 'cajas' => $cant, 'por_caja' => $ncaja ] : null,
 				'estado'      => $prod ? $estado : 'sin',
+				'aprendido'   => (bool) $aprendido,
 				'producto'    => $prod ? Okalma_Staff::product_array( $prod ) : null,
 				'alternativas'=> array_values( array_filter( array_map( function ( $c ) use ( $mejor ) {
 					$p = $c[0] !== ( $mejor[0] ?? 0 ) && $c[1] >= 0.25 ? wc_get_product( $c[0] ) : null;

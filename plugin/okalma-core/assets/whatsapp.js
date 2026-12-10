@@ -17,7 +17,7 @@
     // Sugerencias solo si hay dudas; si está claro, basta con «Es otro».
     const alt = p && l.estado === 'ok' ? [] : (l.alternativas || []).filter(a => !p || a.id !== p.id);
     return `<div class="wa-l is-${p ? l.estado : 'sin'}" data-i="${i}">
-      <div class="wa-orig"><span class="wa-est">${ESTADO[p ? l.estado : 'sin']}</span>${l.texto ? `«${esc(l.texto)}»` : 'Añadido a mano'}</div>
+      <div class="wa-orig"><span class="wa-est">${p && l.aprendido ? 'Nombre de obra conocido' : ESTADO[p ? l.estado : 'sin']}</span>${l.texto ? `«${esc(l.texto)}»` : 'Añadido a mano'}</div>
       <div class="wa-main">
         ${p ? `${p.foto ? `<img src="${esc(p.foto)}" alt="" width="44" height="44">` : ''}<div><b>${esc(p.nombre)}</b><small>${esc(p.sku)}${p.stock !== null ? ` · stock ${num(p.stock)}` : ''}${l.cajas ? ` · ${num(l.cajas.cajas)} caja${l.cajas.cajas > 1 ? 's' : ''} de ${l.cajas.por_caja}` : ''}</small></div>`
           : `<div><b>No sé qué artículo es</b><small>Se prepara leyendo el texto del cliente. Si sabes cuál es, búscalo.</small></div>`}
@@ -90,7 +90,7 @@
     input.addEventListener('keydown', e => { if (e.key === 'Enter' && res.length && !lista.hidden) { e.preventDefault(); elegir(res[0]); lista.hidden = true; input.value = ''; } });
   }
   buscador($('#wa-art-q'), $('#wa-arts'), '/staff/productos', r => `<span>${esc(r.nombre)}<br><small>${esc(r.sku)}</small></span><small>${r.stock !== null ? 'stock ' + num(r.stock) : ''}</small>`, p => {
-    if (S.editando !== null && S.lineas[S.editando]) { Object.assign(S.lineas[S.editando], { producto: p, estado: 'ok' }); S.editando = null; }
+    if (S.editando !== null && S.lineas[S.editando]) { Object.assign(S.lineas[S.editando], { producto: p, estado: 'ok', elegido: true, aprendido: false }); S.editando = null; }
     else S.lineas.push({ texto: '', cantidad: 1, estado: 'ok', producto: p, alternativas: [] });
     $('#wa-art-q').placeholder = 'Añadir otro artículo: referencia, código o nombre';
     render();
@@ -102,7 +102,7 @@
     const i = +box.dataset.i, l = S.lineas[i];
     if (e.target.closest('[data-quitar]')) { S.lineas.splice(i, 1); render(); return; }
     const alt = e.target.closest('[data-alt]');
-    if (alt) { const a = l.alternativas.find(x => x.id === +alt.dataset.alt); l.alternativas = l.producto ? [l.producto, ...l.alternativas.filter(x => x.id !== a.id)] : l.alternativas.filter(x => x.id !== a.id); l.producto = a; l.estado = 'ok'; render(); return; }
+    if (alt) { const a = l.alternativas.find(x => x.id === +alt.dataset.alt); l.alternativas = l.producto ? [l.producto, ...l.alternativas.filter(x => x.id !== a.id)] : l.alternativas.filter(x => x.id !== a.id); l.producto = a; l.estado = 'ok'; l.elegido = true; l.aprendido = false; render(); return; }
     if (e.target.closest('[data-buscar]')) {
       S.editando = i;
       const q = $('#wa-art-q'); q.placeholder = `Buscar para «${l.texto || l.producto?.nombre || ''}»`; q.value = (l.texto || '').replace(/^\d+\s*/, ''); q.focus(); q.dispatchEvent(new Event('input'));
@@ -141,6 +141,12 @@
     const btns = ['#wa-preparar', '#wa-cola'].map(s => $(s)); btns.forEach(b => b.disabled = true);
     try {
       const r = await api('/staff/pedidos', { method: 'POST', data });
+      // Lo elegido a mano se recuerda («setas» → su artículo) y lo que no se sabe qué es se apunta.
+      await api('/staff/whatsapp/aprender', { method: 'POST', data: {
+        pares: S.lineas.filter(l => l.elegido && l.texto && l.producto).map(l => ({ texto: l.texto, id: l.producto.id })),
+        sin: S.lineas.filter(l => !l.producto && l.texto).map(l => l.texto),
+        cliente: c ? (c.empresa || c.nombre) : $('#wa-nombre').value.trim(),
+      } }).catch(() => {});
       if (preparar) {
         location.href = C.preparar + r.id;
         return;

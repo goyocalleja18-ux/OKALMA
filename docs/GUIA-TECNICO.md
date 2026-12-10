@@ -208,6 +208,14 @@ Peticiones de pieza (con foto), contacto, reservas de alquiler y **listas de ped
 (foto de la lista). Llegan por correo al mostrador y quedan guardadas aquí. Una lista se pasa a pedido
 con el botón «Pasarla a pedido».
 
+### WhatsApp: nombres de obra
+
+- Si un cliente pide algo con su nombre de obra («setas») y en la tablet se elige el artículo a mano, al guardar
+  el pedido la web lo recuerda (opción `okalma_wa_nombres`) y la próxima vez lo reconoce solo.
+- Lo que se guarda sin artículo se apunta en «lo que nos piden y no sabemos qué es» (opción
+  `okalma_wa_sin_identificar`), con descarga en CSV. Las dos listas están en Ajustes y conexión.
+- Prueba: `php tests/nombres-obra.php`.
+
 ### Albaranes y facturas: SQL Pyme los hace, la web los enseña
 
 - **La web no hace albaranes ni facturas.** Se hacen solo en SQL Pyme (numeración legal, IVA y VERI*FACTU).

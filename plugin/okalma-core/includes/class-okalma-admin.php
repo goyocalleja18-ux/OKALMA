@@ -226,6 +226,24 @@ class Okalma_Admin {
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:10px"><?php wp_nonce_field( 'okalma_codigos_csv' ); ?><input type="hidden" name="action" value="okalma_codigos_csv"><?php submit_button( 'Descargar la lista completa (Excel / CSV)', 'secondary', 'submit', false ); ?></form>
 			<?php endif; ?>
 
+			<h2 style="margin-top:28px" id="nombres">Nombres de obra que ya conoce la pantalla de WhatsApp</h2>
+			<?php $noms = (array) get_option( Okalma_Whatsapp::NOMBRES, [] ); $sin = (array) get_option( Okalma_Whatsapp::SIN, [] ); ?>
+			<p>Cuando un cliente pide algo con su nombre de obra («setas», «tacos de los gordos») y en la tablet se elige el artículo, la próxima vez ya sale solo. Si alguno se aprendió mal, olvídalo aquí.</p>
+			<?php if ( $noms ) : ?>
+				<table class="widefat striped" style="max-width:820px"><thead><tr><th>El cliente escribe</th><th>Es el artículo</th><th>Aprendido</th><th></th></tr></thead><tbody>
+				<?php foreach ( array_slice( array_reverse( $noms, true ), 0, 30, true ) as $k => $n ) : $p = wc_get_product( (int) $n['id'] ); ?>
+					<tr><td>«<?php echo esc_html( $n['texto'] ); ?>»</td><td><?php echo esc_html( $p ? $p->get_name() . ' (' . $p->get_sku() . ')' : 'artículo borrado' ); ?></td><td><?php echo esc_html( $n['fecha'] . ' · ' . $n['por'] ); ?></td>
+					<td><form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><?php wp_nonce_field( 'okalma_wa_olvidar' ); ?><input type="hidden" name="action" value="okalma_wa_olvidar"><input type="hidden" name="clave" value="<?php echo esc_attr( $k ); ?>"><button class="button-link">Olvidar</button></form></td></tr>
+				<?php endforeach; ?>
+				</tbody></table>
+			<?php else : ?><p><i>Todavía ninguno.</i></p><?php endif; ?>
+			<h3>Lo que nos piden y no sabemos qué es (o no tenemos)</h3>
+			<p>Líneas de pedidos de WhatsApp que se guardaron sin artículo. Sirve para decidir compras: <b><?php echo count( $sin ); ?></b> apuntadas.</p>
+			<?php if ( $sin ) : ?>
+				<ul><?php foreach ( array_slice( array_reverse( $sin ), 0, 8 ) as $l ) : ?><li>«<?php echo esc_html( $l['texto'] ); ?>» · <?php echo esc_html( $l['cliente'] . ' · ' . $l['fecha'] ); ?></li><?php endforeach; ?></ul>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><?php wp_nonce_field( 'okalma_wa_sin_csv' ); ?><input type="hidden" name="action" value="okalma_wa_sin_csv"><?php submit_button( 'Descargar la lista (Excel / CSV)', 'secondary', 'submit', false ); ?></form>
+			<?php endif; ?>
+
 			<h2 style="margin-top:28px" id="correos">Correos: comprobar que llegan</h2>
 			<?php
 			$res = get_transient( 'okalma_correo_res_' . get_current_user_id() );
