@@ -4,7 +4,7 @@
  *
  * - Recordatorio de devolución del alquiler: el día laborable anterior a la fecha prevista de devolución.
  * - Aviso de alquiler vencido: si la máquina sigue fuera pasado el día previsto (una vez por alquiler).
- * - Resumen para la tienda: alquileres que vencen hoy y vencidos, al correo del Mostrador Exprés.
+ * - Resumen para la tienda: alquileres que vencen hoy y vencidos, al correo de pedidos.
  *
  * Los datos salen de la ocupación que envía el conector desde SQL Pyme (cliente, email y documento de cada alquiler).
  */
@@ -127,11 +127,11 @@ class Okalma_Avisos {
 			. ( $r->documento ? '<p><small>Documento: ' . esc_html( $r->documento ) . '</small></p>' : '' )
 			. ( Okalma_Settings::wa_url() ? '<p><a href="' . esc_url( Okalma_Settings::wa_url( 'Hola OKALMA, sobre el alquiler de ' . $maquina . ': ' ) ) . '">Escríbenos por WhatsApp</a> o llámanos al 93 164 86 03.</p>' : '' );
 		$mailer = WC()->mailer();
-		$mailer->send( $r->email, $titulo . ': ' . $maquina . ' · OKALMA', $mailer->wrap_message( $titulo, $body ), "Content-Type: text/html\r\n" );
+		$mailer->send( $r->email, $titulo . ': ' . $maquina . ' · OKALMA', $mailer->wrap_message( $titulo, $body ), Okalma_Correo::cabeceras_cliente() );
 	}
 
 	private static function send_shop_summary( array $t, $hoy ) {
-		$to = Okalma_Settings::get( 'okalma_email_mostrador' );
+		$to = Okalma_Correo::pedidos();
 		if ( ! $to || ( ! $t['vencen'] && ! $t['vencidos'] ) ) {
 			return false;
 		}

@@ -18,8 +18,8 @@ pedidos, pedidos por teléfono, tablero de almacén y alquiler de maquinaria con
 - **Hosting**: cualquier WordPress gestionado en España/UE con PHP 8.2 o superior, MySQL/MariaDB,
   SSL (Let's Encrypt), copias diarias y **cron real** (o un cron externo que llame a `wp-cron.php`
   cada 5 minutos). Ej.: Raiola, Webempresa, SiteGround, Hostinger Business.
-- Correo saliente: configurar SMTP (plugin «WP Mail SMTP» con la cuenta del dominio) o los avisos
-  de pedido llegarán a spam.
+- Correo saliente: configurar SMTP en `wp-config.php` (ver «Correo de la web» más abajo) o los avisos
+  de pedido llegarán a spam. No hace falta ningún plugin.
 
 ## 2. Instalación en el hosting
 
@@ -230,6 +230,47 @@ con el botón «Pasarla a pedido».
   30 días que aún no tienen albarán en SQL Pyme. Sale vacío hasta la primera sincronización de documentos.
 - Prueba automática: `php tests/albaranes.php`.
 
+## Correo de la web
+
+En **OKALMA → Ajustes y conexión**:
+
+| Ajuste | Qué hace | Recomendado |
+|---|---|---|
+| Correo de consultas | El que se ve en la web. Recibe consultas de piezas, contacto y altas de empresa | `info@okalma.es` |
+| Correo de pedidos | Recibe pedidos nuevos, cancelados y fallidos, listas en foto, reservas de alquiler y el resumen diario de alquileres. Vacío = al de consultas | `pedidos@okalma.es` |
+| Los correos salen desde | Remitente de todos los correos de la web (WooCommerce y OKALMA) | `pedidos@okalma.es` |
+| Nombre del remitente | | `OKALMA Ferretería` |
+| Si el cliente responde, va a | `Reply-To` de los correos al cliente. Vacío = al remitente | vacío o `info@okalma.es` |
+
+Los avisos de consultas llevan `Reply-To` con el correo del cliente, si lo dejó: «Responder» le contesta a él.
+
+**Envío por SMTP** — en `wp-config.php` (la contraseña vive solo ahí, nunca en la base de datos ni en el
+repositorio):
+
+```php
+define( 'OKALMA_SMTP_HOST', 'smtp.gmail.com' );   // Google Workspace; o el SMTP del hosting
+define( 'OKALMA_SMTP_PUERTO', 587 );              // 587 con tls · 465 con ssl
+define( 'OKALMA_SMTP_CIFRADO', 'tls' );
+define( 'OKALMA_SMTP_USUARIO', 'pedidos@okalma.es' );
+define( 'OKALMA_SMTP_CLAVE', 'contraseña de aplicación' );
+```
+
+Con Google Workspace: la cuenta necesita verificación en dos pasos y una **contraseña de aplicación**. Si
+«Los correos salen desde» está vacío, sale desde la cuenta del SMTP. Con Gmail, el remitente tiene que ser
+la cuenta o un alias suyo.
+
+**DNS del dominio** (antes de cambiar nada, copiar los registros actuales; hoy el MX es de Acens):
+
+- MX: los del proveedor de correo elegido, cuando los buzones ya estén creados y migrados.
+- SPF, un solo registro: `v=spf1 include:_spf.google.com ~all` (añadir el del hosting solo si la web envía
+  por el hosting).
+- DKIM: activarlo en el panel del correo y publicar el registro que dé.
+- DMARC: empezar con `v=DMARC1; p=none; rua=mailto:dmarc@okalma.es` y pasar a `p=quarantine` cuando los
+  informes salgan limpios.
+- Si SQL Pyme manda albaranes y facturas por correo, que use el SMTP de `facturacion@okalma.es`.
+
+La sección **Correos** de Ajustes muestra el último error de envío, si lo hay.
+
 ## 5. Permisos del personal
 
 Crear un usuario para cada persona con el rol **Gestor de la tienda** (Shop manager): ve OKALMA,
@@ -254,8 +295,8 @@ ven en su barra superior a propósito; en okalma.es no existen.
 
 - [ ] Dominio renovado y SSL activo.
 - [ ] Correos: OKALMA → Ajustes y conexión → **Correos: comprobar que llegan** → «Enviar un correo de
-      prueba» y «Enviar una muestra de los avisos al cliente». Si no llegan o van a spam, configurar el
-      envío por SMTP del hosting (p. ej. con el plugin WP Mail SMTP) y un remitente `@okalma.es`.
+      prueba» y «Enviar una muestra de los avisos al cliente». La misma sección dice cómo envía la web,
+      el remitente, a qué buzón llega cada aviso y si el dominio tiene MX, SPF y DMARC.
 - [ ] Conector sincronizando: OKALMA → Ajustes y conexión muestra la última sincronización.
 - [ ] Pedido por teléfono de prueba → pasar por todo el tablero → ver el seguimiento desde el móvil.
 - [ ] Reserva de alquiler de prueba en un día con la máquina fuera (debe impedirlo).

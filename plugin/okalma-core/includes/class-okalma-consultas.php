@@ -184,7 +184,8 @@ class Okalma_Consultas {
 	}
 
 	private static function notify( $post_id, array $m, array $adjuntos ) {
-		$to = Okalma_Settings::get( 'okalma_email_mostrador' );
+		// Listas de pedido y reservas, al buzón de pedidos; piezas, contacto y altas, al de consultas.
+		$to = in_array( $m['tipo'], [ 'lista', 'reserva' ], true ) ? Okalma_Correo::pedidos() : Okalma_Correo::consultas();
 		if ( ! $to ) {
 			return;
 		}
@@ -201,7 +202,9 @@ class Okalma_Consultas {
 			'',
 			'Ver en el panel: ' . admin_url( 'post.php?post=' . $post_id . '&action=edit' ),
 		];
-		wp_mail( $to, self::TIPOS[ $m['tipo'] ] . " {$m['numero']}: " . wp_trim_words( $m['busca'], 8, '…' ), implode( "\n", $lines ) );
+		// Si el cliente dejó un correo, «Responder» le contesta directamente.
+		$cab = is_email( $m['contacto'] ) ? [ 'Reply-To: ' . ( $m['nombre'] ? str_replace( [ '"', "\r", "\n" ], '', $m['nombre'] ) . ' ' : '' ) . '<' . $m['contacto'] . '>' ] : [];
+		wp_mail( $to, self::TIPOS[ $m['tipo'] ] . " {$m['numero']}: " . wp_trim_words( $m['busca'], 8, '…' ), implode( "\n", $lines ), $cab );
 	}
 
 	public static function columns( $cols ) {

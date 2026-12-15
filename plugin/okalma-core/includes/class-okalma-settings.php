@@ -10,7 +10,11 @@ class Okalma_Settings {
 	public static function defaults() {
 		return [
 			'okalma_cofan_url'       => 'https://www.cofan.es/en/',
-			'okalma_email_mostrador' => 'okalmainfo@gmail.com',
+			'okalma_email_mostrador' => 'okalmainfo@gmail.com', // consultas; es el correo que se ve en la web
+			'okalma_email_pedidos'   => '', // avisos de pedidos y alquileres; vacío = al de consultas
+			'okalma_email_remitente' => '', // desde dónde salen los correos (p. ej. pedidos@okalma.es)
+			'okalma_email_remitente_nombre' => 'OKALMA Ferretería',
+			'okalma_email_responder' => '', // «Responder a» de los correos al cliente; vacío = al remitente
 			'okalma_whatsapp'        => '34695681627',
 			'okalma_envio_gratis_desde' => 100,
 			'okalma_envio_portes'    => 8,

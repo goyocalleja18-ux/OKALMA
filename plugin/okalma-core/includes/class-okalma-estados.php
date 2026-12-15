@@ -158,7 +158,7 @@ class Okalma_Estados {
 			. '<table style="width:100%;border-collapse:collapse;margin:0 0 16px">' . $lineas . '</table>'
 			. self::boton( $url, 'Ver por dónde va mi pedido' );
 		$mailer = WC()->mailer();
-		$ok = $mailer->send( $to, ( $prueba_a ? '[PRUEBA] ' : '' ) . $titulo . ' · pedido nº ' . $order->get_order_number(), $mailer->wrap_message( $titulo, $body ), "Content-Type: text/html\r\n" );
+		$ok = $mailer->send( $to, ( $prueba_a ? '[PRUEBA] ' : '' ) . $titulo . ' · pedido nº ' . $order->get_order_number(), $mailer->wrap_message( $titulo, $body ), Okalma_Correo::cabeceras_cliente() );
 		if ( ! $prueba_a ) {
 			$order->add_order_note( 'Aviso enviado al cliente: «' . $titulo . '».' );
 		}

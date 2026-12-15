@@ -67,9 +67,9 @@ const WA = '34695681627';
 
   await ps.goto(B + '/wp-admin/admin.php?page=okalma');
   await Promise.all([ps.waitForURL(/correo=/), ps.click('button[name="que"][value="prueba"]')]);
-  ok(/Enviado a okalmainfo@gmail\.com/.test(await ps.locator('.notice-success').first().textContent()), 'correo de prueba enviado a la tienda');
+  ok(/Enviado a okalmainfo@gmail\.com/.test(await ps.locator('#correos ~ .notice-success').first().textContent()), 'correo de prueba enviado a la tienda');
   await Promise.all([ps.waitForURL(/correo=/), ps.click('button[name="que"][value="avisos"]')]);
-  const aviso = await ps.locator('.notice-success, .notice-warning').first().textContent();
+  const aviso = await ps.locator('#correos ~ .notice-success, #correos ~ .notice-warning').first().textContent(); // solo los de Correos, no el de «hay una versión nueva de WordPress»
   ok(/Enviados \d+ correos|ningún pedido/.test(aviso), 'muestra de los avisos al cliente: ' + aviso.trim().split('.')[0]);
   await ps.locator('#correos').scrollIntoViewIfNeeded();
   await ps.screenshot({ path: OUT + 'correos-prueba.png' });

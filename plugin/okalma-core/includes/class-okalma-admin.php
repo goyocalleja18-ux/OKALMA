@@ -29,7 +29,11 @@ class Okalma_Admin {
 			wp_die( 'Sin permiso.' );
 		}
 		update_option( 'okalma_cofan_url', esc_url_raw( wp_unslash( $_POST['okalma_cofan_url'] ?? '' ) ) );
-		update_option( 'okalma_email_mostrador', sanitize_email( wp_unslash( $_POST['okalma_email_mostrador'] ?? '' ) ) );
+		foreach ( [ 'okalma_email_mostrador', 'okalma_email_pedidos', 'okalma_email_remitente', 'okalma_email_responder' ] as $k ) {
+			update_option( $k, sanitize_email( wp_unslash( $_POST[ $k ] ?? '' ) ) );
+		}
+		update_option( 'okalma_email_remitente_nombre', sanitize_text_field( wp_unslash( $_POST['okalma_email_remitente_nombre'] ?? '' ) ) ?: 'OKALMA Ferretería' );
+		delete_transient( 'okalma_dns_' . md5( (string) substr( strrchr( (string) Okalma_Correo::remitente(), '@' ), 1 ) ) );
 		update_option( 'okalma_whatsapp', preg_replace( '/\D/', '', wp_unslash( $_POST['okalma_whatsapp'] ?? '' ) ) );
 		update_option( 'okalma_festivos', sanitize_textarea_field( wp_unslash( $_POST['okalma_festivos'] ?? '' ) ) );
 		update_option( 'okalma_resena_url', esc_url_raw( wp_unslash( $_POST['okalma_resena_url'] ?? '' ) ) );
@@ -85,6 +89,9 @@ class Okalma_Admin {
 		} else {
 			$body = '<p>Este es un correo de prueba de la web de OKALMA.</p><p>Si lo estás leyendo, la web envía correos correctamente. Comprueba que no ha llegado a la carpeta de spam.</p><p>Enviado el ' . esc_html( wp_date( 'd/m/Y \a \l\a\s H:i' ) ) . '.</p>';
 			$mailer->send( $dest, '[PRUEBA] Correo de prueba de la web · OKALMA', $mailer->wrap_message( 'Correo de prueba', $body ), "Content-Type: text/html\r\n" );
+		}
+		if ( $enviados && ! $fallo ) {
+			delete_option( Okalma_Correo::FALLO ); // ya envía bien
 		}
 		set_transient( 'okalma_correo_res_' . get_current_user_id(), [ 'dest' => $dest, 'n' => $enviados, 'fallo' => $fallo ], 5 * MINUTE_IN_SECONDS );
 		wp_safe_redirect( add_query_arg( [ 'page' => self::SLUG, 'correo' => 'ok' ], admin_url( 'admin.php' ) ) . '#correos' );
@@ -190,7 +197,11 @@ class Okalma_Admin {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php wp_nonce_field( 'okalma_save' ); ?><input type="hidden" name="action" value="okalma_save">
 				<table class="form-table"><tbody>
-					<tr><th><label for="okalma_email_mostrador">Correo del mostrador</label></th><td><input type="email" class="regular-text" id="okalma_email_mostrador" name="okalma_email_mostrador" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_mostrador' ) ); ?>"><p class="description">Aquí llegan las consultas del Mostrador Exprés, las listas en foto, las reservas y el resumen diario de alquileres.</p></td></tr>
+					<tr><th><label for="okalma_email_mostrador">Correo de consultas</label></th><td><input type="email" class="regular-text" id="okalma_email_mostrador" name="okalma_email_mostrador" placeholder="info@okalma.es" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_mostrador' ) ); ?>"><p class="description">Es el correo que se ve en la web. Aquí llegan las consultas de piezas, los mensajes de contacto y las altas de empresa.</p></td></tr>
+					<tr><th><label for="okalma_email_pedidos">Correo de pedidos</label></th><td><input type="email" class="regular-text" id="okalma_email_pedidos" name="okalma_email_pedidos" placeholder="pedidos@okalma.es" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_pedidos' ) ); ?>"><p class="description">Aquí llegan los pedidos nuevos, cancelados y fallidos, las listas de pedido en foto, las reservas de alquiler y el resumen diario de alquileres. Si lo dejas vacío, llegan al de consultas.</p></td></tr>
+					<tr><th><label for="okalma_email_remitente">Los correos salen desde</label></th><td><input type="email" class="regular-text" id="okalma_email_remitente" name="okalma_email_remitente" placeholder="pedidos@okalma.es" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_remitente' ) ); ?>"><p class="description">La dirección que ve el cliente como remitente. Tiene que ser del dominio de la tienda (@okalma.es) y poder enviar por el SMTP configurado. Vacío: la del servidor.</p></td></tr>
+					<tr><th><label for="okalma_email_remitente_nombre">Nombre del remitente</label></th><td><input type="text" class="regular-text" id="okalma_email_remitente_nombre" name="okalma_email_remitente_nombre" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_remitente_nombre' ) ); ?>"></td></tr>
+					<tr><th><label for="okalma_email_responder">Si el cliente responde, va a</label></th><td><input type="email" class="regular-text" id="okalma_email_responder" name="okalma_email_responder" placeholder="" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_email_responder' ) ); ?>"><p class="description">Opcional. Cuando el cliente pulsa «Responder» en un correo de la web, la respuesta va aquí. Vacío: al remitente.</p></td></tr>
 					<tr><th><label for="okalma_whatsapp">WhatsApp de mostrador</label></th><td><input type="text" class="regular-text" id="okalma_whatsapp" name="okalma_whatsapp" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_whatsapp' ) ); ?>"><p class="description">Con prefijo de país, sin espacios. Ejemplo: 34600000000.</p></td></tr>
 					<tr><th><label for="okalma_resena_url">Enlace para dejar reseña en Google</label></th><td><input type="url" class="regular-text" id="okalma_resena_url" name="okalma_resena_url" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_resena_url' ) ); ?>"><p class="description">Si lo pones, el correo de «Pedido entregado» invita al cliente a dejar su opinión. Se obtiene en el Perfil de Empresa de Google → «Pedir reseñas».</p></td></tr>
 					<tr><th><label for="okalma_envio_portes">Envíos (solo península)</label></th><td><label>Portes <input type="text" inputmode="decimal" class="small-text" id="okalma_envio_portes" name="okalma_envio_portes" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_envio_portes' ) ); ?>"> € con IVA</label> &nbsp; <label>gratis desde <input type="text" inputmode="decimal" class="small-text" name="okalma_envio_gratis_desde" value="<?php echo esc_attr( Okalma_Settings::get( 'okalma_envio_gratis_desde' ) ); ?>"> € con IVA</label><p class="description">Se aplica en la web y en los pedidos por teléfono con entrega. La recogida en tienda siempre es gratis.</p></td></tr>
@@ -245,6 +256,28 @@ class Okalma_Admin {
 			<?php endif; ?>
 
 			<h2 style="margin-top:28px" id="correos">Correos: comprobar que llegan</h2>
+			<?php
+			$dns   = Okalma_Correo::dominio( isset( $_GET['dns'] ) );
+			$fallo = get_option( Okalma_Correo::FALLO );
+			$si    = fn( $b, $t ) => '<span style="color:' . ( $b ? '#1C7A3B' : '#B42318' ) . ';font-weight:600">' . ( $b ? '✓ ' : '✗ ' ) . esc_html( $t ) . '</span>';
+			?>
+			<table class="widefat striped" style="max-width:860px;margin-bottom:14px"><tbody>
+				<tr><th style="width:190px">Cómo envía la web</th><td><?php echo esc_html( Okalma_Correo::como_envia() ); ?></td></tr>
+				<tr><th>Remitente</th><td><?php echo esc_html( Okalma_Settings::get( 'okalma_email_remitente_nombre' ) . ' <' . ( Okalma_Correo::remitente() ?: 'la del servidor' ) . '>' ); ?></td></tr>
+				<tr><th>Pedidos y alquileres llegan a</th><td><?php echo esc_html( Okalma_Correo::pedidos() ?: '—' ); ?></td></tr>
+				<tr><th>Consultas llegan a</th><td><?php echo esc_html( Okalma_Correo::consultas() ?: '—' ); ?></td></tr>
+				<?php if ( $dns['propio'] ) : ?>
+				<tr><th>Dominio <?php echo esc_html( $dns['dominio'] ); ?></th><td>
+					<?php echo $si( (bool) $dns['mx'], $dns['mx'] ? 'recibe correo (' . implode( ', ', $dns['mx'] ) . ')' : 'no tiene MX: no recibe correo' ); // phpcs:ignore ?><br>
+					<?php echo $si( (bool) $dns['spf'], $dns['spf'] ? 'SPF: ' . $dns['spf'] : 'sin SPF: los correos pueden ir a spam' ); // phpcs:ignore ?><br>
+					<?php echo $si( (bool) $dns['dmarc'], $dns['dmarc'] ? 'DMARC: ' . $dns['dmarc'] : 'sin DMARC: Gmail y Outlook lo piden' ); // phpcs:ignore ?><br>
+					<span class="description">El SPF tiene que incluir el servidor que envía (con Google Workspace: <code>include:_spf.google.com</code>). DKIM se activa en el panel del correo. Lo hace el técnico. <a href="<?php echo esc_url( add_query_arg( [ 'page' => self::SLUG, 'dns' => 1 ], admin_url( 'admin.php' ) ) . '#correos' ); ?>">Volver a comprobar</a></span>
+				</td></tr>
+				<?php else : ?>
+				<tr><th>Dominio</th><td><?php echo $si( false, 'Los correos salen de una dirección ' . ( $dns['dominio'] ?: 'sin dominio' ) . '. Para que no vayan a spam, usad una dirección @okalma.es.' ); // phpcs:ignore ?></td></tr>
+				<?php endif; ?>
+				<?php if ( $fallo ) : ?><tr><th>Último fallo de envío</th><td><?php echo esc_html( mysql2date( 'd/m/Y H:i', $fallo['fecha'] ) . ' · ' . $fallo['mensaje'] ); ?></td></tr><?php endif; ?>
+			</tbody></table>
 			<?php
 			$res = get_transient( 'okalma_correo_res_' . get_current_user_id() );
 			delete_transient( 'okalma_correo_res_' . get_current_user_id() );

@@ -18,6 +18,7 @@ en okalma.es con los datos reales hacen falta **cuatro piezas**:
 - Conviene que el **titular** sea OKALMA y no Defisoft SL (cambio de titular en el mismo registrador).
 - Al publicar solo hay que cambiar a dónde apunta (las «DNS»): lo hace el técnico o el hosting en 5 minutos.
   **El correo @okalma.es, si lo usáis, se mantiene**: hay que copiar sus registros (MX) antes de cambiar nada.
+  El plan del correo (direcciones, proveedor, DNS y SMTP) está en la guía del técnico, «Correo de la web».
 
 ## 2. Hosting — dónde vive la web
 

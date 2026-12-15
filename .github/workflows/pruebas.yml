@@ -92,6 +92,9 @@ jobs:
       - name: "Prueba 7b: WhatsApp aprende los nombres de obra"
         run: php tests/nombres-obra.php
 
+      - name: "Prueba 7c: correo de la web (remitente, buzones, SMTP)"
+        run: php tests/correo.php
+
       - name: "Prueba 8: WhatsApp, correos de prueba y seguridad del acceso (la última: bloquea el acceso 15 min)"
         run: node tests/contacto.js
 

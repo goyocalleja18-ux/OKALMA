@@ -465,6 +465,6 @@ class Okalma_Panel {
 			. '<p>Te esperamos en Avda de Castellbisbal, 60 (Rubí), de 08:00 a 13:00 y de 15:00 a 19:00. Trae el DNI/NIE o CIF del titular.' . esc_html( $fianza ) . '</p>'
 			. '<p>¿Algún cambio? Llámanos al 93 164 86 03.</p>';
 		$mailer = WC()->mailer();
-		$mailer->send( $to, 'Reserva confirmada: ' . $m['nombre'] . ' · OKALMA', $mailer->wrap_message( 'Reserva confirmada', $body ), "Content-Type: text/html\r\n" );
+		$mailer->send( $to, 'Reserva confirmada: ' . $m['nombre'] . ' · OKALMA', $mailer->wrap_message( 'Reserva confirmada', $body ), Okalma_Correo::cabeceras_cliente() );
 	}
 }

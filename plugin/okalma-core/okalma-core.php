@@ -39,6 +39,7 @@ require_once OKALMA_DIR . '/includes/class-okalma-whatsapp.php';
 require_once OKALMA_DIR . '/includes/class-okalma-codigos.php';
 require_once OKALMA_DIR . '/includes/class-okalma-productos.php';
 require_once OKALMA_DIR . '/includes/class-okalma-albaranes.php';
+require_once OKALMA_DIR . '/includes/class-okalma-correo.php';
 
 register_activation_hook( __FILE__, 'okalma_activate' );
 register_deactivation_hook( __FILE__, [ 'Okalma_Avisos', 'unschedule' ] );
@@ -86,12 +87,7 @@ add_action( 'plugins_loaded', function () {
 	Okalma_Panel::init();
 	Okalma_Empresas::init();
 	Okalma_Area_Empresa::init();
-	// Los avisos de WooCommerce para la tienda (pedido nuevo, cancelado, fallido) llegan también al correo del mostrador.
-	foreach ( [ 'new_order', 'cancelled_order', 'failed_order' ] as $email_id ) {
-		add_filter( 'woocommerce_email_recipient_' . $email_id, function ( $to ) {
-			$mostrador = Okalma_Settings::get( 'okalma_email_mostrador' );
-			return $mostrador && ! str_contains( (string) $to, $mostrador ) ? trim( $to . ',' . $mostrador, ',' ) : $to;
-		} );
-	}
+	// Remitente, buzón de pedidos y de consultas, SMTP (los avisos de pedido nuevo, cancelado y fallido van al de pedidos).
+	Okalma_Correo::init();
 	Okalma_Admin::init();
 } );
